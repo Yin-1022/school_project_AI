@@ -91,8 +91,11 @@ class ExecutionController:
         self,
         reason: ExecutionEndReason,
     ) -> ExecutionResult | None:
-        if reason != ExecutionEndReason.REJECTED:
-            raise ValueError("Abort reason must be REJECTED")
+        if reason not in {
+            ExecutionEndReason.REJECTED,
+            ExecutionEndReason.INTERRUPTED,
+        }:
+            raise ValueError(f"Invalid abort reason: {reason}")
 
         if not self.state.busy:
             return None
@@ -103,7 +106,7 @@ class ExecutionController:
 
         result = ExecutionResult(
             action=action,
-            reason=ExecutionEndReason.REJECTED,
+            reason=reason,
             command_id=self.state.command_id,
         )
 

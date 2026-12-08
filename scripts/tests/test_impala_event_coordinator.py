@@ -9,6 +9,9 @@ import numpy as np
 import pytest
 import torch
 
+from collections import deque
+from time import monotonic
+
 import transition_tracker as tracker_module
 
 from constant import PLAYER_MAX_HP, BOSS_MAX_HP
@@ -17,12 +20,14 @@ from ground_truth_audit import GroundTruthAudit
 from impala_event_coordinator import (
     handle_rejection_pulse,
     finalize_terminal_episode,
+    consume_action_events
 )
 from observation_builder import ACTION_NAME_TO_ID
 from runtime.adapters.impala_adapter import to_runtime_action
 from runtime.controller import RuntimeController
 from runtime.types import ActionSource
 from transition_tracker import TransitionTracker
+from stream_io import ActionEvent
 
 
 def make_cache(action="Advance"):
@@ -382,3 +387,177 @@ def test_main_terminal_call_sites_use_correct_results():
         "episode_result",      # Early
         "ue_episode_result",   # Normal
     ]
+
+def consume_test_events(env, events):
+    env["state"]["action_events"] = deque(events)
+
+    return consume_action_events(
+        runtime=env["runtime"],
+        tracker=env["tracker"],
+        ground_truth_audit=env["gt"],
+        event_lock=env["lock"],
+        event_state=env["state"],
+    )
+
+
+def make_event(kind, cid, payload=()):
+    return ActionEvent(
+        event_type=kind,
+        command_id=cid,
+        payload=payload,
+        received_at=monotonic(),
+    )
+
+
+def send_id_policy(env, action_name, cid):
+    action = to_runtime_action(action_name)
+
+    env["runtime"].on_action_sent(
+        action,
+        command_id=cid,
+    )
+
+    env["tracker"].record_policy_sent(
+        make_cache(action_name)
+    )
+
+    env["gt"].begin_action(
+        action=action_name,
+        source="policy",
+        expected_runtime_action=action,
+    )
+
+    env["gt"].current.command_id = cid
+
+    return action
+
+def test_stale_action_end_is_ignored(env):
+    send_id_policy(env, "Advance", 18)
+
+    consume_test_events(
+        env,
+        [make_event("actend", 17)],
+    )
+
+    assert env["runtime"].execution.state.busy
+    assert env["runtime"].execution.state.command_id == 18
+
+    consume_test_events(
+        env,
+        [
+            make_event("actstart", 18),
+            make_event("actend", 18),
+        ],
+    )
+
+    assert not env["runtime"].execution.state.busy
+
+def test_stale_rejection_is_ignored(env):
+    send_id_policy(env, "StrafeLeft", 18)
+
+    consume_test_events(
+        env,
+        [make_event("notseeplayer", 17)],
+    )
+
+    assert env["runtime"].execution.state.busy
+    assert not env["runtime"].fallback.pending
+
+    assert not env["tracker"]._last_step_cache[
+        "action_rejected"
+    ]
+
+def test_abort_records_final_ground_truth(env):
+    send_id_policy(env, "Advance", 18)
+
+    consume_test_events(
+        env,
+        [
+            make_event("actstart", 18),
+            make_event("enemy/status", 18, (True, 500.0)),
+            make_event("act_abort", 18, (False, 300.0)),
+        ],
+    )
+
+    assert not env["runtime"].execution.state.busy
+
+    record = env["gt"].records[-1]
+
+    assert record.command_id == 18
+    assert record.gt_distance_start == 500.0
+    assert record.gt_distance_end == 300.0
+    assert record.gt_can_see_end is False
+    assert record.aborted_reason == "interrupted"
+
+def test_attack_end_after_action_end(env):
+    send_id_policy(env, "Advance", 18)
+
+    consume_test_events(
+        env,
+        [
+            make_event("actstart", 18),
+            make_event("att1start", 18),
+            make_event("actend", 18),
+        ],
+    )
+
+    assert not env["runtime"].execution.state.busy
+    assert env["runtime"].attack.is_attacking()
+    assert not env["runtime"].can_send()
+
+    consume_test_events(
+        env,
+        [make_event("att1end", 18)],
+    )
+
+    assert env["runtime"].can_send()
+
+def test_terminal_consumes_queued_rejection(env):
+    send_id_policy(env, "StrafeLeft", 18)
+
+    env["state"]["action_events"] = deque([
+        make_event("notseeplayer", 18)
+    ])
+
+    summary = finish(env, result=-1)
+
+    step = env["saved"][0][0]
+
+    assert summary["steps"] == 1
+    assert int(step["action_rejected"]) == 1
+    assert int(step["done"]) == 1
+
+    assert float(step["reward_low"]) == pytest.approx(-0.03)
+    assert float(step["reward_high"]) == pytest.approx(-5.0)
+
+    assert not env["state"]["action_events"]
+
+def test_late_status_is_matched_to_previous_command(env):
+    send_id_policy(env, "Advance", 18)
+
+    consume_test_events(
+        env,
+        [
+            make_event("actstart", 18),
+            make_event("enemy/status", 18, (True, 500.0)),
+            make_event("actend", 18),
+        ],
+    )
+
+    env["tracker"].rotate_at_decision_boundary()
+    send_id_policy(env, "Advance", 19)
+
+    consume_test_events(
+        env,
+        [
+            make_event("enemy/status", 19, (True, 300.0)),
+            make_event("enemy/status", 18, (True, 310.0)),
+        ],
+    )
+
+    previous = env["gt"].find_command_record(18)
+    current = env["gt"].current
+
+    assert previous.gt_distance_end == 310.0
+    assert current.gt_distance_start == 300.0
+    assert current.gt_distance_end is None

@@ -31,6 +31,7 @@ class ExecutionEndReason(str, Enum):
     START_TIMEOUT = "actstart_timeout"
     END_TIMEOUT = "actend_timeout"
     REJECTED = "rejected"
+    INTERRUPTED = "interrupted"
 
 
 @dataclass(frozen=True)

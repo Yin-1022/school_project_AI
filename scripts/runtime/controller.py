@@ -76,13 +76,27 @@ class RuntimeController:
 
         return result
 
-    def on_attack_start(self, attack_type: str) -> None:
-        self.attack.on_attack_start(attack_type)
+    def on_attack_start(self, attack_type: str, command_id: int | None = None,) -> bool:
+        if command_id is not None and not self.execution.matches_command(command_id):
+            return False
 
+        return self.attack.on_attack_start(attack_type, command_id=command_id)
 
-    def on_attack_end(self, attack_type: str) -> None:
-        self.attack.on_attack_end(attack_type)
+    def on_attack_end(self, attack_type: str, command_id: int | None = None,) -> bool:
+        return self.attack.on_attack_end(attack_type, command_id=command_id)
 
+    def on_action_aborted(self, command_id: int,) -> ExecutionResult | None:
+        if not self.execution.matches_command(command_id):
+            return None
+
+        result = self.execution.abort(
+            ExecutionEndReason.INTERRUPTED,
+        )
+
+        if result is not None:
+            self.recovery.on_action_failed(result)
+
+        return result
 
     def on_visibility_updated(self, visible: bool) -> None:
         self.hit_reaction.on_visible_update(visible)

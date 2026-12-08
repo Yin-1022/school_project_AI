@@ -46,6 +46,8 @@ class GroundTruthActionRecord:
     completed: bool = False
     aborted_reason: str | None = None
 
+    command_id: int | None = None
+
 @dataclass
 class GroundTruthAudit:
     current: GroundTruthActionRecord | None = None
@@ -81,23 +83,47 @@ class GroundTruthAudit:
             policy_step=policy_step,
         )
 
-    def record_enemy_status(self, can_see: bool, distance: float):
-        if self.current is None:
+    def record_enemy_status(self, can_see: bool, distance: float, command_id: int | None = None,):
+        record = (
+            self.current
+            if command_id is None
+            else self.find_command_record(command_id)
+        )
+
+        if record is None:
             self.unmatched_status += 1
             return
-        if self.current.action not in BEFORE_AFTER_STATUS_ACTIONS:
+
+        if record.action not in BEFORE_AFTER_STATUS_ACTIONS:
             self.unmatched_status += 1
             return
-        if self.current.gt_can_see_start is None:
-            self.current.gt_can_see_start = can_see
-            self.current.gt_distance_start = distance
+
+        if record.gt_can_see_start is None:
+            record.gt_can_see_start = can_see
+            record.gt_distance_start = distance
             return
-        if self.current.gt_can_see_end is None:
-            self.current.gt_can_see_end = can_see
-            self.current.gt_distance_end = distance
+
+        if record.gt_can_see_end is None:
+            record.gt_can_see_end = can_see
+            record.gt_distance_end = distance
             return
 
         self.unmatched_status += 1
+
+    def record_abort_status(
+        self,
+        command_id: int,
+        can_see: bool,
+        distance: float,
+    ) -> None:
+        record = self.find_command_record(command_id)
+
+        if record is None:
+            self.unmatched_status += 1
+            return
+
+        record.gt_can_see_end = can_see
+        record.gt_distance_end = distance
 
     def record_enemy_distance(self, distance: float):
         if self.current is None or self.current.action not in MOVEMENT_ACTIONS:
@@ -105,6 +131,22 @@ class GroundTruthAudit:
             return
         if self.current.action in MOVEMENT_ACTIONS:
             self.current.gt_distance_end = distance
+
+    def find_command_record(
+        self,
+        command_id: int,
+    ) -> GroundTruthActionRecord | None:
+        if (
+            self.current is not None
+            and self.current.command_id == command_id
+        ):
+            return self.current
+
+        for record in reversed(self.records):
+            if record.command_id == command_id:
+                return record
+
+        return None
 
     def finish_action(self, action: str | RuntimeAction):
         if self.current is None:

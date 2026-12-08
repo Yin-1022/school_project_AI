@@ -37,7 +37,7 @@ from constant import (
 from behavior_policy import compute_behavior_probs
 from episode_metrics import EpisodeEventAudit, PendingCombatEvents
 from ground_truth_audit import GroundTruthAudit
-from impala_event_coordinator import handle_rejection_pulse, finalize_terminal_episode
+from impala_event_coordinator import consume_action_events, finalize_terminal_episode
 from transition_tracker import TransitionTracker
 from runtime.controller import RuntimeController
 from runtime.types import ExecutionResult, RuntimeAction, ActionSource, ExecutionEndReason
@@ -76,6 +76,7 @@ UE_EVENT_STATE = {
     "notseeplayer_pulse": False,
 
     "action_events": collections.deque(maxlen=2048),
+    "action_event_overflow": 0,
 
     "current_map": "unknown",
 }
@@ -308,68 +309,28 @@ def main(config: ActorConfig):
             pushed_frames += 1
 
             # =====================================
-            # Lightweight Execution Event Polling
-            # 每張 frame 都檢查，不等 CLIP_STRIDE
+            # ID-aware Action Event Processing
             # =====================================
-            with UE_EVENT_LOCK:
-                ue_act_start_now = UE_EVENT_STATE["act_start_pulse"]
-                ue_act_end_now = UE_EVENT_STATE["act_end_pulse"]
-                cantmove_now = UE_EVENT_STATE["cantmove_pulse"]
-                notseeplayer_now = UE_EVENT_STATE["notseeplayer_pulse"]
 
-                UE_EVENT_STATE["act_start_pulse"] = False
-                UE_EVENT_STATE["act_end_pulse"] = False
-                UE_EVENT_STATE["cantmove_pulse"] = False
-                UE_EVENT_STATE["notseeplayer_pulse"] = False
-
-            expired_attacks = runtime.attack.check_timeouts(now=monotonic())
-            current_action = runtime.execution.state.current_action
-            current_name = current_action.name if current_action else None
-
-            for attack in expired_attacks:
-                print(f"[attack watchdog] {attack} timeout -> auto unfreeze")
-
-            # =====================================
-            # Shared Runtime Execution Lifecycle
-            # =====================================
-            now = monotonic()
-
-            # Action Start
-            if ue_act_start_now:
-                runtime.on_action_started()
-            
-            # Strafe rejection is reconciled immediately.
-            rejected_this_poll = handle_rejection_pulse(
-                pulse=notseeplayer_now,
+            event_force_decision = consume_action_events(
                 runtime=runtime,
                 tracker=tracker,
                 ground_truth_audit=ground_truth_audit,
                 event_lock=UE_EVENT_LOCK,
+                event_state=UE_EVENT_STATE,
             )
 
-            if rejected_this_poll:
-                force_decision = True
+            force_decision |= event_force_decision
 
-            if cantmove_now and not rejected_this_poll:
-                runtime.on_cantmove()
-                force_decision = True
+            now = monotonic()
 
-            # Action End
-            if ue_act_end_now and not rejected_this_poll:
-                result = runtime.on_action_ended()
+            expired_attacks = runtime.attack.check_timeouts(now=now)
 
-                if result is not None:
-                    finished_action = result.action.name
-
-                    print(
-                        f"[execution] {finished_action} finished by /actend"
-                    )
-
-                    # 保留 Ground Truth Audit 的原始 Policy Name
-                    with UE_EVENT_LOCK:
-                        ground_truth_audit.finish_action(result.action)
-
-                    force_decision = True
+            for attack in expired_attacks:
+                print(
+                    f"[attack watchdog] "
+                    f"{attack} timeout -> auto unfreeze"
+                )
 
             # Execution Timeout
             timeout_result = runtime.tick(now=now)
@@ -446,14 +407,6 @@ def main(config: ActorConfig):
             now = monotonic()
 
             with UE_EVENT_LOCK:
-                ue_att1_active = UE_EVENT_STATE["att1_active"]
-                ue_att1_start = UE_EVENT_STATE["att1_start_pulse"]
-                ue_att1_end = UE_EVENT_STATE["att1_end_pulse"]
-
-                ue_att2_active = UE_EVENT_STATE["att2_active"]
-                ue_att2_start = UE_EVENT_STATE["att2_start_pulse"]
-                ue_att2_end = UE_EVENT_STATE["att2_end_pulse"]
-
                 ue_boss_hit_count = pending_combat.boss_hit_count
                 ue_player_hit_count = pending_combat.player_hit_count
                 ue_boss_damage = pending_combat.boss_damage
@@ -461,51 +414,21 @@ def main(config: ActorConfig):
                 ue_episode_done = UE_EVENT_STATE["episode_done_flag"]
                 ue_episode_result = UE_EVENT_STATE["episode_result"]
 
-                # pulse 讀完就清掉
-                UE_EVENT_STATE["att1_start_pulse"] = False
-                UE_EVENT_STATE["att1_end_pulse"] = False
-                UE_EVENT_STATE["att2_start_pulse"] = False
-                UE_EVENT_STATE["att2_end_pulse"] = False
                 pending_combat.reset()
-
-            for attack_type, started, ended, active in [
-                ("att1", ue_att1_start, ue_att1_end, ue_att1_active),
-                ("att2", ue_att2_start, ue_att2_end, ue_att2_active),
-            ]:
-                if started and ended:
-                    # 同一批次同時收到 start/end，依最後 active 狀態決定結果
-                    if active:
-                        runtime.on_attack_end(attack_type)
-                        runtime.on_attack_start(attack_type)
-                    else:
-                        runtime.on_attack_start(attack_type)
-                        runtime.on_attack_end(attack_type)
-                elif started:
-                    runtime.on_attack_start(attack_type)
-                elif ended:
-                    runtime.on_attack_end(attack_type)
 
             tracker.record_frame_events(
                 boss_hit_count=ue_boss_hit_count,
                 player_hit_count=ue_player_hit_count,
                 boss_damage=ue_boss_damage,
                 player_damage=ue_player_damage,
-                att1_start=ue_att1_start,
-                att1_end=ue_att1_end,
-                att2_start=ue_att2_start,
-                att2_end=ue_att2_end,
+                att1_start=False,
+                att1_end=False,
+                att2_start=False,
+                att2_end=False,
                 episode_done=ue_episode_done,
                 episode_result=ue_episode_result,
             )
             
-            if ue_att1_start:
-                print("[UE event] boss normal attack start")
-            if ue_att1_end:
-                print("[UE event] boss normal attack end")
-            if ue_att2_start:
-                print("[UE event] boss skill attack1 start")
-            if ue_att2_end:
-                print("[UE event] boss skill attack1 end")
             if ue_boss_hit_count>0:
                 print(f"[UE event] boss hit x {ue_boss_hit_count}")
                 runtime.on_boss_hit(visible=bool(info["visible"]))
@@ -562,11 +485,14 @@ def main(config: ActorConfig):
                         policy_step=loaded_step,
                     )
 
-                send_runtime_action(
+                command_id = send_runtime_action(
                     runtime_action,
                     action_client,
                     runtime,
                 )
+
+                with UE_EVENT_LOCK:
+                    ground_truth_audit.current.command_id = command_id
 
                 continue
 
@@ -743,11 +669,14 @@ def main(config: ActorConfig):
 
             tracker.record_policy_sent(policy_cache)
 
-            send_runtime_action(
+            command_id = send_runtime_action(
                 selected_action,
                 action_client,
                 runtime,
             )
+
+            with UE_EVENT_LOCK:
+                ground_truth_audit.current.command_id = command_id
 
             print(
                 f"[execution] sent {action}, waiting for /actstart"

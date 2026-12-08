@@ -54,7 +54,13 @@ def append_action_event(
         received_at=time.monotonic(),
     )
 
-    event_state["action_events"].append(event)
+    queue = event_state["action_events"]
+    if queue.maxlen is not None and len(queue) >= queue.maxlen:
+        event_state["action_event_overflow"] = (
+            event_state.get("action_event_overflow", 0) + 1
+        )
+
+    queue.append(event)
 
     return event
 
@@ -67,13 +73,6 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
                 args,
             )
                         
-            UE_EVENT_STATE["att1_active"] = True
-            UE_EVENT_STATE["att1_start_pulse"] = True
-            UE_EVENT_STATE["att1_deadline"] = (
-                time.monotonic()
-                + ATT1_DURATION_SEC
-                + ATTACK_TIMEOUT_MARGIN_SEC
-            )
         print(f"[← UE] #{event.command_id}Boss普攻開始！args: {event.payload}\n")
 
     def on_att1_end(address, *args):
@@ -84,9 +83,6 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
                 args,
             )
                         
-            UE_EVENT_STATE["att1_active"] = False
-            UE_EVENT_STATE["att1_end_pulse"] = True
-            UE_EVENT_STATE["att1_deadline"] = None
         print(f"[← UE] #{event.command_id} Boss普攻結束！args: {event.payload}\n")
 
     def on_att2_start(address, *args):
@@ -97,13 +93,6 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
                 args,
             )
                         
-            UE_EVENT_STATE["att2_active"] = True
-            UE_EVENT_STATE["att2_start_pulse"] = True
-            UE_EVENT_STATE["att2_deadline"] = (
-                time.monotonic()
-                + ATT2_DURATION_SEC
-                + ATTACK_TIMEOUT_MARGIN_SEC
-            )
         print(
             f"[← UE] #{event.command_id} "
             f"Boss技能1開始！args: {event.payload}\n"
@@ -116,9 +105,7 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
                 "att2end",
                 args,
             )
-            UE_EVENT_STATE["att2_active"] = False
-            UE_EVENT_STATE["att2_end_pulse"] = True
-            UE_EVENT_STATE["att2_deadline"] = None
+
         print(
             f"[← UE] #{event.command_id} "
             f"Boss技能1結束！args: {event.payload}\n"
@@ -177,7 +164,8 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
         )
 
     def on_enemy_status(address, *args):
-        if len(args) < 2:
+        if len(args) < 3:
+            print(f"[GT warning] Missing command ID: {args}")
             return
 
         can_see = bool(args[0])
@@ -189,11 +177,6 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
                 "enemy/status",
                 args,
             )
-                        
-            ground_truth_audit.record_enemy_status(
-                can_see=can_see,
-                distance=distance,
-            )
 
         print(
             f"[GT] #{event.command_id} "
@@ -202,17 +185,7 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
         )
 
     def on_enemy_distance(address, *args):
-        if not args:
-            return
-
-        distance = float(args[0])
-
-        with UE_EVENT_LOCK:
-            ground_truth_audit.record_enemy_distance(
-                distance=distance,
-            )
-
-        print(f"[GT] end_distance={distance:.2f}")
+        print(f"[GT legacy distance] args: {args}")
 
     def on_episode_done(address, *args):
         print(f"[← UE] 回合結束！args: {args}\n")
@@ -256,8 +229,6 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
                 args,
             )
                         
-            UE_EVENT_STATE["cantmove_pulse"] = True
-            ground_truth_audit.record_failure_signal("cantmove")
         print(f"[← UE] #{event.command_id} Boss cant move! args: {args}")
 
     def on_act_start(address, *args):
@@ -267,9 +238,6 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
                 "actstart",
                 args,
             )
-
-            UE_EVENT_STATE["act_active"] = True
-            UE_EVENT_STATE["act_start_pulse"] = True
 
         print(
             f"[← UE] #{event.command_id} "
@@ -283,9 +251,6 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
                 "actend",
                 args,
             )
-
-            UE_EVENT_STATE["act_active"] = False
-            UE_EVENT_STATE["act_end_pulse"] = True
 
         print(
             f"[← UE] #{event.command_id} "
@@ -327,8 +292,6 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
                 args,
             )
 
-            UE_EVENT_STATE["notseeplayer_pulse"] = True
-
         print(f"[← UE] #{event.command_id} Strafe rejected: player not seen! args: {event.payload}")
 
     def on_strafeleftfail(address, *args):
@@ -339,8 +302,6 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
                 args,
             )
                       
-            ground_truth_audit.record_failure_signal("strafeleftfail")
-
         print(f"[← UE] #{event.command_id} Strafe left failed! args: {event.payload}")
 
     def on_map1(address, *args):
@@ -497,3 +458,4 @@ def reset_ue_episode_state(UE_EVENT_LOCK, UE_EVENT_STATE):
         UE_EVENT_STATE["act_end_pulse"] = False
         UE_EVENT_STATE["notseeplayer_pulse"] = False
         UE_EVENT_STATE["action_events"].clear()
+        UE_EVENT_STATE["action_event_overflow"] = 0

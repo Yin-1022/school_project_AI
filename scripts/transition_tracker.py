@@ -57,6 +57,8 @@ class TransitionTracker:
         episode_result: int,
     ) -> None:
         cache = self._last_step_cache
+        if cache is not None and cache["action_rejected"]:
+            cache = None
 
         attribute_combat_events(
             last_step_cache=cache,

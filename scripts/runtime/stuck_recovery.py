@@ -128,7 +128,11 @@ class StuckRecoveryController:
 
 
     def on_action_failed(self, result: ExecutionResult) -> None:
-        if result.reason == ExecutionEndReason.START_TIMEOUT or result.reason == ExecutionEndReason.END_TIMEOUT:
+        if result.reason in {
+            ExecutionEndReason.START_TIMEOUT,
+            ExecutionEndReason.END_TIMEOUT,
+            ExecutionEndReason.INTERRUPTED,
+        }:
             if self.stage == RecoveryStage.TURN_EXECUTING:
                 if (
                     result.action.name == "SearchTurn"

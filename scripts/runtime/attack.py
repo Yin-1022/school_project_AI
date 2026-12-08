@@ -14,17 +14,28 @@ class AttackGuard:
         self.duration = duration
         self.margin = margin
         self.active_deadline: dict[str, float] = {}
+        self.active_command_ids: dict[str, int | None] = {}
 
-    def on_attack_start(self, attack_type: str) -> None:
+    def on_attack_start(self, attack_type: str, command_id: int | None = None,) -> bool:
         if attack_type not in self.duration:
             raise ValueError(f"Unknown attack type: {attack_type}")
         if attack_type in self.active_deadline:
-            return
+            return False
         self.active_deadline[attack_type] = monotonic() + self.duration[attack_type] + self.margin
+        self.active_command_ids[attack_type] = command_id
+        return True
 
-    def on_attack_end(self, attack_type: str) -> None:
-        if attack_type in self.active_deadline:
-            del self.active_deadline[attack_type]
+    def on_attack_end(self, attack_type: str, command_id: int | None = None,) -> bool:
+        if attack_type not in self.active_deadline:
+            return False
+
+        if self.active_command_ids.get(attack_type) != command_id:
+            return False
+
+        del self.active_deadline[attack_type]
+        self.active_command_ids.pop(attack_type, None)
+
+        return True
 
     def is_attacking(self) -> bool:
         return bool(self.active_deadline)
@@ -38,8 +49,10 @@ class AttackGuard:
 
         for attack in expired_attacks:
             del self.active_deadline[attack]
+            self.active_command_ids.pop(attack, None)
 
         return expired_attacks
 
     def reset(self) -> None:
         self.active_deadline.clear()
+        self.active_command_ids.clear()

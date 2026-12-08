@@ -58,6 +58,35 @@ def test_no_extending_deadline_on_repeated_start():
     guard.on_attack_start("att1")  # Repeated start should not extend the deadline
     assert guard.active_deadline["att1"] == first_deadline
 
+def test_stale_attack_end_does_not_unlock_current_attack():
+    guard = AttackGuard()
+
+    guard.on_attack_start("att1", command_id=18)
+
+    assert guard.on_attack_end(
+        "att1", command_id=17
+    ) is False
+
+    assert guard.is_attacking()
+
+    assert guard.on_attack_end(
+        "att1", command_id=18
+    ) is True
+
+    assert not guard.is_attacking()
+
+def test_attack_timeout_clears_command_id():
+    guard = AttackGuard()
+
+    guard.on_attack_start("att1", command_id=18)
+
+    deadline = guard.active_deadline["att1"]
+
+    guard.check_timeouts(now=deadline)
+
+    assert not guard.is_attacking()
+    assert guard.active_command_ids == {}
+
 def test_reset():
     guard = AttackGuard()
     guard.on_attack_start("att1")
