@@ -370,7 +370,7 @@ def send_action(msg, action_client=None) -> int:
     elif action_name == "PatrolStepLeft":
         action_name = "PatrolStep"
         angle = -50.0
-    elif action_name == "PatrolStep" and "angle" in msg:
+    elif (action_name in {"PatrolStep","PatrolStep_noatt",} and "angle" in msg):
         angle = float(msg["angle"])
 
     command_id = next_command_id()

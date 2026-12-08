@@ -24,6 +24,8 @@ class ExecutionState:
     sent_at: float | None = None
     started_at: float | None = None
     command_id: int | None = None
+    last_running_at: float | None = None
+    decision_ready: bool = False
 
 
 class ExecutionEndReason(str, Enum):
@@ -32,6 +34,7 @@ class ExecutionEndReason(str, Enum):
     END_TIMEOUT = "actend_timeout"
     REJECTED = "rejected"
     INTERRUPTED = "interrupted"
+    SUPERSEDED = "superseded"
 
 
 @dataclass(frozen=True)

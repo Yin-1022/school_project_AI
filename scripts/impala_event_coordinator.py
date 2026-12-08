@@ -194,6 +194,38 @@ def consume_action_events(
 
             continue
 
+        if runtime.execution.matches_retiring_command(cid):
+            if kind in {"act_abort", "actend"}:
+                if kind == "act_abort":
+                    status = parse_status_payload(
+                        event.payload
+                    )
+
+                    if status is not None:
+                        with event_lock:
+                            ground_truth_audit.record_abort_status(
+                                command_id=cid,
+                                can_see=status[0],
+                                distance=status[1],
+                            )
+
+                result = runtime.on_action_superseded(cid)
+
+                if result is not None:
+                    with event_lock:
+                        ground_truth_audit.finish_superseded_action(
+                            command_id=cid,
+                        )
+
+                    print(
+                        f"[execution] #{cid} "
+                        f"{result.action.name} superseded"
+                    )
+
+                    force_decision = True
+
+            continue
+
         # 其他事件必須屬於目前 Command。
         if not runtime.execution.matches_command(cid):
             print(
@@ -206,8 +238,10 @@ def consume_action_events(
             runtime.on_action_started()
 
         elif kind == "actrunning":
-            # 17-A-3 才啟用重新決策。
-            pass
+            accepted = runtime.on_action_running(cid)
+
+            if accepted:
+                force_decision = True
 
         elif kind in {"att1start", "att2start"}:
             attack_type = kind[:4]

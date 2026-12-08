@@ -10,10 +10,16 @@ from .adapters.factory import create_adapter
 
 
 class RuntimeController:
-    def __init__(self, model: str="IMPALA", *, action_values: Mapping[str, float] | None = None,) -> None:
+    def __init__(
+        self,
+        model: str = "IMPALA",
+        *,
+        action_values: Mapping[str, float] | None = None,
+        persistent_movement: bool = False,
+    ) -> None:
         self.model = model
         self.adapter = create_adapter(model, action_values=action_values)
-        self.execution = ExecutionController()
+        self.execution = ExecutionController(persistent_movement=persistent_movement)
         self.attack = AttackGuard()
         self.recovery = StuckRecoveryController()
         self.hit_reaction = HitReactionController()
@@ -56,7 +62,13 @@ class RuntimeController:
         return policy_action
 
     def on_action_sent(self, action: RuntimeAction, command_id: int | None = None,) -> None:
+        previous = self.execution.state.current_action
+        replacing = (self.execution.state.busy and self.execution.is_persistent(previous))
+
         self.execution.on_action_sent(action, command_id=command_id)
+
+        if replacing:
+            self.recovery.on_action_finished(previous)
 
         self.recovery.on_action_sent(action)
         self.hit_reaction.on_action_sent(action)
@@ -64,6 +76,12 @@ class RuntimeController:
 
     def on_action_started(self) -> None:
         self.execution.on_action_started()
+
+    def on_action_running(self,command_id: int,) -> bool:
+        return self.execution.on_action_running(command_id)
+
+    def on_action_superseded(self, command_id: int,) -> ExecutionResult | None:
+        result = self.execution.finish_retiring_command(command_id)
 
     def on_action_ended(self) -> ExecutionResult | None:
         result = self.execution.on_action_end()

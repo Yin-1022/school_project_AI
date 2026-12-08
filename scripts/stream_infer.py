@@ -125,7 +125,9 @@ def main(config: ActorConfig):
 
         vis_state = None                    
         pol_state = policy_init() 
-        runtime = RuntimeController(model="IMPALA")
+        ENABLE_PERSISTENT_MOVEMENT = True
+        runtime = RuntimeController(model="IMPALA", persistent_movement=ENABLE_PERSISTENT_MOVEMENT)
+        
 
         frame_ring_buffer = collections.deque(maxlen=CLIP_FRAMES)
         pushed_frames = 0
@@ -461,8 +463,6 @@ def main(config: ActorConfig):
                         f"at t={frame_id_end:05d}, skip new inference"
                     )
                 continue
-
-            tracker.rotate_at_decision_boundary()
  
             # Shared Runtime Pending Actions
             runtime_action = runtime.next_action()
@@ -474,7 +474,12 @@ def main(config: ActorConfig):
                     ActionSource.RUNTIME_HIT_REACTION: "hit_reaction",
                 }
 
+                tracker.rotate_at_decision_boundary()
+
                 with UE_EVENT_LOCK:
+                    if runtime.execution.state.busy:
+                        ground_truth_audit.retire_current_action()
+
                     ground_truth_audit.begin_action(
                         action=runtime_action.name,
                         source=source_map[runtime_action.source],
@@ -621,7 +626,11 @@ def main(config: ActorConfig):
             ):
                 raise RuntimeError("Policy dispatch was unexpectedly preempted")
 
+            tracker.rotate_at_decision_boundary()
             with UE_EVENT_LOCK:
+                if runtime.execution.state.busy:
+                    ground_truth_audit.retire_current_action()
+
                 ground_truth_audit.begin_action(
                     action=action,
                     source="policy",
@@ -765,6 +774,14 @@ def send_runtime_action(
     runtime: RuntimeController,
 ) -> int:
     payload = to_osc_payload(action)
+
+    if runtime.execution.is_persistent(action):
+        if action.name == "Advance":
+            payload["action"] = "advance_noatt"
+
+        elif action.name == "PatrolStep":
+            payload["action"] = "PatrolStep_noatt"
+            payload["angle"] = action.value
 
     command_id = send_action(
         payload,

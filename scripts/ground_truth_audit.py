@@ -197,6 +197,31 @@ class GroundTruthAudit:
             return
         self.current.failure_signals.add(reason)
 
+    def retire_current_action(self) -> None:
+        if self.current is None:
+            return
+
+        self.records.append(self.current)
+        self.current = None
+
+    def finish_superseded_action(self,command_id: int) -> None:
+        record = self.find_command_record(command_id)
+
+        if record is None:
+            self.action_mismatch += 1
+            return
+
+        record.completed = True
+        record.aborted_reason = None
+
+    def finalize_unclosed_records(self) -> None:
+        for record in self.records:
+            if (
+                not record.completed
+                and record.aborted_reason is None
+            ):
+                record.aborted_reason = "episode_terminal"
+
     def reset(self):
         self.current = None
         self.records.clear()
