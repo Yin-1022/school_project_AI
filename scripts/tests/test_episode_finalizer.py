@@ -8,7 +8,7 @@ import pytest
 import torch
 
 import transition_tracker as tracker_module
-from constant import BOSS_MAX_HP, PLAYER_MAX_HP
+from constant import BOSS_MAX_HP, PLAYER_MAX_HP, EXTRA_DIM
 from episode_finalizer import (
     build_terminal_event_audit_snapshot,
     capture_terminal_combat_state,
@@ -27,7 +27,7 @@ def make_policy_cache(action="Advance", frame_id=8):
 
     return {
         "frames": torch.zeros((1, 3, 2, 2, 2)),
-        "extra": torch.zeros((1, 24)),
+        "extra": torch.zeros((1, EXTRA_DIM)),
         "logits": torch.zeros((1, num_actions)),
         "probs": torch.full((1, num_actions), 1.0 / num_actions),
         "behavior_probs": np.full(

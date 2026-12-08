@@ -2,22 +2,30 @@ import torch
 from models import TeacherPolicyNet, Small3DNet, TeacherActorCriticNet
 from constant import (
     ACTION_ID_TO_NAME,
+    NUM_ACTIONS,
+    EXTRA_DIM,
+    ACTION_SPACE_VERSION,
 )
 from read_datasets import CLASS_TO_ID
 
 def load_model(weights_path:str, device:str ="cuda"):
-    model = TeacherPolicyNet(in_ch=3, extra_dim=24, num_actions=10)
+    model = TeacherPolicyNet(in_ch=3, extra_dim=EXTRA_DIM, num_actions=NUM_ACTIONS)
     model.to(device)
     model.load_state_dict(torch.load(weights_path, map_location=device))
     model.eval()
     return model
 
 def load_actor_critic_model(weights_path:str, device:str ="cuda"):
-    model = TeacherActorCriticNet(in_ch=3, extra_dim=24, num_actions=10)
+    model = TeacherActorCriticNet(in_ch=3, extra_dim=EXTRA_DIM, num_actions=NUM_ACTIONS)
     checkpoint = torch.load(
         weights_path,
         map_location=device,
     )
+
+    if (checkpoint.get("action_space_version")!= ACTION_SPACE_VERSION):
+        raise RuntimeError(
+            "Incompatible actor checkpoint version"
+        )
 
     loaded_step = checkpoint["training_step"]
     model.load_state_dict(

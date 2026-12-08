@@ -1,6 +1,7 @@
 import torch, torch.nn as nn
 import numpy as np
 
+from constant import NUM_ACTIONS
 from vtrace import compute_importance_ratios, compute_vtrace_value_targets, compute_policy_gradient_advantages, prepare_vtrace_weights
 from impala_loss import compute_impala_loss
 from reward_priority import (
@@ -214,7 +215,7 @@ def train_impala_batch(model, optimizer, batch_unrolls, max_grad_norm=40.0):
 
     action_counts = torch.bincount(
         valid_actions,
-        minlength=10,
+        minlength=NUM_ACTIONS,
     )
 
     return {

@@ -31,8 +31,9 @@ POLICY_MODE = "impala"
 # "bc"
 # "impala"
 
-LEARNER_CHECKPOINT_PATH = Path("data/meta/impala_learner_smoke.pt")
-ACTOR_CHECKPOINT_PATH = Path("data/meta/impala_actor_smoke.pt")
+LEARNER_CHECKPOINT_PATH = Path("data/meta/impala_learner_explicit_attack_v1.pt")
+ACTOR_CHECKPOINT_PATH = Path("data/meta/impala_actor_explicit_attack_v1.pt")
+ACTION_SPACE_VERSION = "explicit_attack_v1"
 
 ACTION_MASK_MODE = "masked"
 # "baseline"
@@ -53,7 +54,7 @@ elif ROLLOUT_PROFILE == "train":
     
 
 if POLICY_MODE in ["bc", "impala"]:
-    ROLLOUT_DIR = Path("data/rollouts/rollouts_damage_v1")
+    ROLLOUT_DIR = Path("data/rollouts/rollouts_explicit_attack_v1")
 else:
     ROLLOUT_DIR = Path("data/rollouts/rollouts_rule")
 
@@ -68,7 +69,12 @@ ACTION_ID_TO_NAME: dict[int, str] = {
     7: "SearchTurnRight",
     8: "PatrolStepLeft",
     9: "PatrolStepRight",
+    10: "Attack1",
+    11: "Attack2",
 }
+
+NUM_ACTIONS = len(ACTION_ID_TO_NAME)
+EXTRA_DIM = 14 + NUM_ACTIONS
 
 BLOCKING_ACTIONS = {
     "EvadeBack",
@@ -77,6 +83,8 @@ BLOCKING_ACTIONS = {
     "Retreat",
     "PatrolStepLeft",
     "PatrolStepRight",
+    "Attack1",
+    "Attack2",
 }
 
 obs_features = {
@@ -86,7 +94,7 @@ obs_features = {
         "range": [0.0, 1.0]
     },
     "extra": {
-        "shape": (24,),
+        "shape": (EXTRA_DIM,),
         "dtype": "float32",
         "features": {
             "visible": {
@@ -117,19 +125,14 @@ obs_features = {
             },
             "last_action": {
                 "type": "one_hot",
-                "size": 10,
+                "size": NUM_ACTIONS,
                 "mapping": {
-                    "Hold":             [1,0,0,0,0,0,0,0,0,0],
-                    "Advance":          [0,1,0,0,0,0,0,0,0,0],
-                    "StrafeLeft":       [0,0,1,0,0,0,0,0,0,0],
-                    "StrafeRight":      [0,0,0,1,0,0,0,0,0,0],
-                    "EvadeBack":        [0,0,0,0,1,0,0,0,0,0],
-                    "Retreat":          [0,0,0,0,0,1,0,0,0,0],
-                    "SearchTurnLeft":   [0,0,0,0,0,0,1,0,0,0],
-                    "SearchTurnRight":  [0,0,0,0,0,0,0,1,0,0],
-                    "PatrolStepLeft":   [0,0,0,0,0,0,0,0,1,0],
-                    "PatrolStepRight":  [0,0,0,0,0,0,0,0,0,1]
-                }
+                    name: [
+                        int(i == action_id)
+                        for i in range(NUM_ACTIONS)
+                    ]
+                    for action_id, name in ACTION_ID_TO_NAME.items()
+                },
             },
             "time_since_last_action": {
                 "type": "scalar",
@@ -188,6 +191,8 @@ extra_feature_order = [
     "last_action_SearchTurnRight",
     "last_action_PatrolStepLeft",
     "last_action_PatrolStepRight",
+    "last_action_Attack1",
+    "last_action_Attack2",
     "time_since_last_action",
     "hold_active",
     "evade_ready",

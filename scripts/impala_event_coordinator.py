@@ -190,6 +190,22 @@ def consume_action_events(
 
             if accepted:
                 record_attack_event(tracker, kind)
+
+                if runtime.is_explicit_attack(cid):
+                    result = runtime.on_action_ended()
+
+                    if result is not None:
+                        with event_lock:
+                            ground_truth_audit.finish_action(
+                                result.action
+                            )
+
+                        print(
+                            f"[execution] #{cid} "
+                            f"{result.action.name} completed "
+                            f"by {kind}"
+                        )
+
                 force_decision = True
 
             continue
@@ -305,6 +321,9 @@ def consume_action_events(
             continue
 
         if kind == "actend":
+            if runtime.is_explicit_attack(cid):
+                continue  # Explicit Attack 由 Attack End 正式結算。
+            
             result = runtime.on_action_ended()
 
             if result is not None:

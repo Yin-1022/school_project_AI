@@ -11,7 +11,7 @@ import pytest
 import torch
 
 import transition_tracker as tracker_module
-from constant import BOSS_MAX_HP, PLAYER_MAX_HP
+from constant import BOSS_MAX_HP, PLAYER_MAX_HP, EXTRA_DIM
 from episode_metrics import EpisodeEventAudit
 from observation_builder import ACTION_NAME_TO_ID
 from transition_tracker import TransitionTracker
@@ -24,7 +24,7 @@ def make_policy_cache(action="Advance", frame_id=8):
 
     return {
         "frames": torch.zeros((1, 3, 2, 2, 2), dtype=torch.float32),
-        "extra": torch.zeros((1, 24), dtype=torch.float32),
+        "extra": torch.zeros((1, EXTRA_DIM), dtype=torch.float32),
         "logits": torch.zeros((1, num_actions), dtype=torch.float32),
         "probs": probs,
         "behavior_probs": np.full(num_actions, 1.0 / num_actions, dtype=np.float32),

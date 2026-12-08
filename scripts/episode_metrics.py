@@ -285,6 +285,8 @@ def format_summary(summary: dict) -> str:
         f"  EvadeBack: {summary['action_counts'].get('EvadeBack', 0)}\n"
         f"  PatrolRight: {summary['action_counts'].get('PatrolStepRight', 0)}\n"
         f"  PatrolLeft: {summary['action_counts'].get('PatrolStepLeft', 0)}\n"
+        f"  Attack1: {summary['action_counts'].get('Attack1', 0)}\n"
+        f"  Attack2: {summary['action_counts'].get('Attack2', 0)}\n"
         "====================================="
 
         "\nAttributed Hits:\n"

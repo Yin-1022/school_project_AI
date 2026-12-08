@@ -103,7 +103,8 @@ def finalize_episode(
     with event_lock:
         if ground_truth_audit.current is not None:
             ground_truth_audit.abort_action("episode_terminal")
-            ground_truth_audit.finalize_unclosed_records()
+        ground_truth_audit.finalize_unclosed_records()
+        ground_truth_audit.resolve_continuation_proxies()
 
     tracker.finalize_transitions(episode_result)
 

@@ -48,6 +48,13 @@ class GroundTruthActionRecord:
 
     command_id: int | None = None
 
+    continuation_from: int | None = None
+
+    proxy_can_see_start: bool | None = None
+    proxy_distance_start: float | None = None
+
+    end_status_from_abort: bool = False
+
 @dataclass
 class GroundTruthAudit:
     current: GroundTruthActionRecord | None = None
@@ -124,6 +131,7 @@ class GroundTruthAudit:
 
         record.gt_can_see_end = can_see
         record.gt_distance_end = distance
+        record.end_status_from_abort = True
 
     def record_enemy_distance(self, distance: float):
         if self.current is None or self.current.action not in MOVEMENT_ACTIONS:
@@ -214,6 +222,38 @@ class GroundTruthAudit:
         record.completed = True
         record.aborted_reason = None
 
+    def resolve_continuation_proxies(self):
+        records_by_id = {
+            record.command_id: record
+            for record in self.records
+            if record.command_id is not None
+        }
+
+        for record in self.records:
+            if record.continuation_from is None:
+                continue
+
+            previous = records_by_id.get(
+                record.continuation_from
+            )
+
+            if (
+                previous is None
+                or not previous.completed
+                or not previous.end_status_from_abort
+                or previous.expected_runtime_action != record.expected_runtime_action
+                or record.gt_distance_start is not None
+            ):
+                continue
+
+            record.proxy_can_see_start = (
+                previous.gt_can_see_end
+            )
+
+            record.proxy_distance_start = (
+                previous.gt_distance_end
+            )
+
     def finalize_unclosed_records(self) -> None:
         for record in self.records:
             if (
@@ -285,6 +325,48 @@ class GroundTruthAudit:
         )
 
         compared = len(perception_records)
+
+        coverage = {}
+        for action in MOVEMENT_ACTIONS | SEARCH_ACTIONS:
+            records = [
+                r for r in self.records
+                if r.source == "policy"
+                and r.action == action
+                and r.completed
+            ]
+
+            measured = [
+                r for r in records
+                if r.gt_distance_start is not None
+                and r.gt_distance_end is not None
+            ]
+
+            proxy_measured = [
+                r for r in records
+                if r.gt_distance_start is None
+                and r.proxy_distance_start is not None
+                and r.gt_distance_end is not None
+            ]
+
+            proxy_deltas = [
+                r.proxy_distance_start - r.gt_distance_end
+                for r in proxy_measured
+            ]
+
+            coverage[action] = {
+                "completed": len(records),
+                "measured": len(measured),
+                "proxy_measured": len(proxy_measured),
+                "missing": (
+                    len(records)
+                    - len(measured)
+                    - len(proxy_measured)
+                ),
+                "proxy_mean_delta": (
+                    sum(proxy_deltas) / len(proxy_deltas)
+                    if proxy_deltas else 0.0
+                ),
+            }
 
         movement_summary = {}
         for action in MOVEMENT_ACTIONS:
@@ -435,6 +517,7 @@ class GroundTruthAudit:
             "perception": perception_summary,
             "movement": movement_summary,
             "search": search_summary,
+            "coverage": coverage,
 
             "diagnostics": {
                 "unmatched_status": self.unmatched_status,
@@ -449,6 +532,20 @@ def format_gt_summary(summary: dict) -> str:
     movement = summary["movement"]
     search = summary["search"]
     diagnostics = summary["diagnostics"]
+
+    coverage_text = "Ground Truth Coverage:\n"
+
+    for action, stats in sorted(summary.get("coverage", {}).items()):
+        if not stats["completed"]:
+            continue
+
+        coverage_text += (
+            f"  {action}: "
+            f"Measured={stats['measured']} | "
+            f"Proxy={stats['proxy_measured']} | "
+            f"Missing={stats['missing']} | "
+            f"Completed={stats['completed']}\n"
+        )
 
     return (
         "========== Ground Truth Audit ==========\n"
@@ -554,6 +651,8 @@ def format_gt_summary(summary: dict) -> str:
         f"    Reacquire Rate: {search['PatrolStepRight']['reacquire_rate']:.2%}\n"
         f"    Mean Start Distance: {search['PatrolStepRight']['mean_start_distance']:.2f}\n"
         f"    Mean End Distance: {search['PatrolStepRight']['mean_end_distance']:.2f}\n"
+
+        f"\n{coverage_text}"
 
         "\nDiagnostics:\n"
         f"  Unmatched Status: "

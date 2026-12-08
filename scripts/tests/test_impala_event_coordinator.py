@@ -14,7 +14,7 @@ from time import monotonic
 
 import transition_tracker as tracker_module
 
-from constant import PLAYER_MAX_HP, BOSS_MAX_HP
+from constant import PLAYER_MAX_HP, BOSS_MAX_HP, EXTRA_DIM, NUM_ACTIONS
 from episode_metrics import EpisodeEventAudit, PendingCombatEvents
 from ground_truth_audit import GroundTruthAudit
 from impala_event_coordinator import (
@@ -35,7 +35,7 @@ def make_cache(action="Advance"):
 
     return {
         "frames": torch.zeros((1, 3, 2, 2, 2)),
-        "extra": torch.zeros((1, 24)),
+        "extra": torch.zeros((1, EXTRA_DIM)),
         "logits": torch.zeros((1, n)),
         "probs": torch.full((1, n), 1.0 / n),
         "behavior_probs": np.full(n, 1.0 / n, dtype=np.float32),

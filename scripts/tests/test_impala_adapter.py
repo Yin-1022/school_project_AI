@@ -53,6 +53,8 @@ def test_all_policy_actions_covered():
         "SearchTurnRight",
         "PatrolStepLeft",
         "PatrolStepRight",
+        "Attack1",
+        "Attack2",
     }
 
     assert set(ACTION_ID_TO_NAME.values()) == expected_actions
@@ -69,7 +71,7 @@ def test_all_policy_actions_covered():
 @pytest.mark.parametrize(
     "invalid_name",
     [
-        "Attack1",
+        "Attack3",
         "SearchTurn",
         "PatrolStep",
         "UnknownAction",

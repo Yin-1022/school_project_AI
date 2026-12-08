@@ -8,12 +8,18 @@ ACTION_NAME_TO_ID = {
     for action_id, name in ACTION_ID_TO_NAME.items()
 }
 
+ATTACK_ACTIONS = {"Attack1", "Attack2"}
+
 def build_action_mask(pol_state, frame_id_end, info, mode="masked"):
     mask = np.ones(len(ACTION_ID_TO_NAME), dtype=np.bool_,)
 
     # 永久 legality：
     # 新遊戲版本已經不存在 Retreat
     mask[ACTION_NAME_TO_ID["Retreat"]] = False
+
+    if not info.get("visible", 0):
+        for action in ATTACK_ACTIONS:
+            mask[ACTION_NAME_TO_ID[action]] = False
 
     if mode == "baseline":
         if not mask.any():

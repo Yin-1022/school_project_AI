@@ -256,7 +256,16 @@ def apply_action_with_state(pol_state, proposed_action, topk_actions, frame_id_e
         if frame_id_end >= hold_until_frame:
             pol_state["hold_until_frame"] = frame_id_end
 
-        return "Hold", pol_state, None
+        if info.get("persistent_active", False):
+            fire_frame = frame_id_end + RT_FRAMES
+
+            pol_state["last_action"] = "Hold"
+            pol_state["last_action_at_frame"] = frame_id_end
+            pol_state["hold_until_frame"] = (
+                fire_frame + MIN_HOLD_FRAMES
+            )
+
+            return "Hold", pol_state, fire_frame
 
     if action == last_action:
         last_fire_at = pol_state.get("last_action_at_frame", -1)

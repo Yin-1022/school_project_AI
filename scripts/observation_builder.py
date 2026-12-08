@@ -5,6 +5,7 @@ from constant import (
     ACTION_ID_TO_NAME,
     PHASE_TO_ONEHOT,
     SEARCH_HINT_TO_ONEHOT,
+    EXTRA_DIM
 )
 
 def one_hot_action(action_name: str) -> list[float]:
@@ -61,8 +62,8 @@ def build_extra_tensor(info, pol_state, frame_id_end):
     ]
     extra = np.asarray(extra, dtype=np.float32)
 
-    assert extra.shape == (24,), f"extra feature shape mismatch: got {extra.shape}, expected (24,)"
-    extra_tensor = torch.from_numpy(extra).unsqueeze(0)   # shape = (1, 24)
+    assert extra.shape == (EXTRA_DIM,), f"extra feature shape mismatch: got {extra.shape}, expected ({EXTRA_DIM},)"
+    extra_tensor = torch.from_numpy(extra).unsqueeze(0)   # shape = (1, EXTRA_DIM)
     return extra_tensor
 
 ACTION_NAME_TO_ID = {v: k for k, v in ACTION_ID_TO_NAME.items()}

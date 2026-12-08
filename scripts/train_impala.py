@@ -6,7 +6,15 @@ import time
 from models import (TeacherActorCriticNet, TeacherPolicyNet)
 from impala_unroll import build_unrolls
 from impala_learner import train_impala_batch, warmstart_actor_critic_from_bc, set_impala_train_mode
-from constant import LEARNER_CHECKPOINT_PATH, ACTOR_CHECKPOINT_PATH, ROLLOUT_DIR
+from constant import (
+    NUM_ACTIONS,
+    EXTRA_DIM,
+    ACTION_SPACE_VERSION,
+    LEARNER_CHECKPOINT_PATH, 
+    ACTOR_CHECKPOINT_PATH, 
+    ROLLOUT_DIR
+)
+
 
 BC_WEIGHTS_PATH = Path("data/meta/best_teacher_policy.pt")
 UNROLL_LENGTH = 20
@@ -18,8 +26,8 @@ MAX_GRAD_NORM = 40.0
 
 actor_critic = TeacherActorCriticNet(
     in_ch=3,
-    extra_dim=24,
-    num_actions=10,
+    extra_dim=EXTRA_DIM,
+    num_actions=NUM_ACTIONS,
 )
 
 optimizer = torch.optim.Adam(actor_critic.parameters(), lr=LEARNING_RATE)
@@ -32,6 +40,12 @@ def atomic_torch_save(payload, path):
 def main() -> None:
     if LEARNER_CHECKPOINT_PATH.exists():
         checkpoint = torch.load(LEARNER_CHECKPOINT_PATH, map_location="cpu")
+
+        if (checkpoint.get("action_space_version")!= ACTION_SPACE_VERSION):
+            raise RuntimeError(
+                "Incompatible learner checkpoint version"
+            )
+
         actor_critic.load_state_dict(checkpoint["model_state_dict"])
         optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
         global_step = checkpoint["training_step"]
@@ -39,48 +53,10 @@ def main() -> None:
         print(f"Resuming training step: {global_step}")
 
     else:
-        bc_model = TeacherPolicyNet(
-            in_ch=3,
-            extra_dim=24,
-            num_actions=10,
+        raise RuntimeError(
+            "Explicit attack checkpoint not found. "
+            "Run migrate_explicit_attack_checkpoint.py first."
         )
-
-        bc_state = torch.load(
-            BC_WEIGHTS_PATH,
-            map_location="cpu",
-        )
-
-        bc_model.load_state_dict(bc_state)
-
-        warmstart_actor_critic_from_bc(
-            actor_critic,
-            bc_model,
-        )
-
-        global_step = 0
-
-        learner_payload = {
-            "model_state_dict": actor_critic.state_dict(),
-            "optimizer_state_dict": optimizer.state_dict(),
-            "training_step": global_step,
-        }
-
-        atomic_torch_save(
-            learner_payload,
-            LEARNER_CHECKPOINT_PATH,
-        )
-
-        actor_payload = {
-            "model_state_dict": actor_critic.state_dict(),
-            "training_step": global_step,
-        }
-
-        atomic_torch_save(
-            actor_payload,
-            ACTOR_CHECKPOINT_PATH,
-        )
-
-        print("Initialized IMPALA from BC at step 0")
         
     pending_items = []
     queued_paths = set()
@@ -135,6 +111,29 @@ def main() -> None:
                         "min_policy_step": min_policy_step,
                         "max_policy_step": max_policy_step,
                     })
+
+            if (
+                "action_space_version" not in data.files
+                or data["action_space_version"].item() != ACTION_SPACE_VERSION
+            ):
+                raise RuntimeError(
+                    f"Incompatible rollout version: {path}"
+                )
+
+            if data["extra"].shape[-1] != EXTRA_DIM:
+                raise RuntimeError(
+                    f"Invalid extra dimension: {path}"
+                )
+
+            for key in (
+                "probs",
+                "behavior_probs",
+                "action_mask",
+            ):
+                if data[key].shape[-1] != NUM_ACTIONS:
+                    raise RuntimeError(
+                        f"Invalid {key} dimension: {path}"
+                    )
 
             if not unrolls:
                 print(f"No valid unrolls found in {path}")
@@ -208,6 +207,7 @@ def main() -> None:
                     "model_state_dict": actor_critic.state_dict(),
                     "optimizer_state_dict": optimizer.state_dict(),
                     "training_step": global_step,
+                    "action_space_version": ACTION_SPACE_VERSION,
                 }
 
                 atomic_torch_save(learner_payload, LEARNER_CHECKPOINT_PATH)
@@ -215,6 +215,7 @@ def main() -> None:
                 actor_payload = {
                     "model_state_dict": actor_critic.state_dict(),
                     "training_step": global_step,
+                    "action_space_version": ACTION_SPACE_VERSION,
                 }
 
                 atomic_torch_save(actor_payload, ACTOR_CHECKPOINT_PATH)

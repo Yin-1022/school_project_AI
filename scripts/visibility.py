@@ -1,5 +1,5 @@
 import torch
-from constant import ms_per_frame, delta_t_ms
+from constant import EXTRA_DIM, ms_per_frame, delta_t_ms
 
 def update(state, frames, pred_name, visible, frame_id_end):
     if state is None:
@@ -160,7 +160,7 @@ obs_features = {
         "range" : [0, 1]
     },
     "extra" : {
-        "shape" : (24,),
+        "shape" : (EXTRA_DIM,),
         "dtype" : "float32",
         "features" : {
             "visible" : [0,1],

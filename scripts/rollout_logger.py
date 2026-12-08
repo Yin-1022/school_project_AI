@@ -23,7 +23,7 @@ def append_rollout_step(buffer, frames, extra, logits, probs, behavior_probs,
                         action_rejected, rejection_reason, map_id,
                         action_mask=None, actor_policy_step=0):
     step = {
-        "extra": extra.squeeze(0).detach().cpu().numpy(),     # shape (24,)
+        "extra": extra.squeeze(0).detach().cpu().numpy(),     # shape (EXTRA_DIM,)
         "logits": logits.squeeze(0).detach().cpu().numpy(),   # shape
         "probs": probs.squeeze(0).detach().cpu().numpy(),     # shape (num_actions,)
         "behavior_probs": np.asarray(behavior_probs, dtype=np.float32),

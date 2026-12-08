@@ -404,6 +404,12 @@ def main(config: ActorConfig):
             )
 
             runtime.on_visibility_updated(bool(info["visible"]))
+            info["persistent_active"] = (
+                runtime.execution.state.busy
+                and runtime.execution.is_persistent(
+                    runtime.execution.state.current_action
+                )
+            )
 
             extra_tensor = build_extra_tensor(info, pol_state, frame_id_end)
             now = monotonic()
@@ -474,6 +480,16 @@ def main(config: ActorConfig):
                     ActionSource.RUNTIME_HIT_REACTION: "hit_reaction",
                 }
 
+                continuation_from = None
+                previous_action = (runtime.execution.state.current_action)
+
+                if (
+                    runtime.execution.state.busy
+                    and runtime.execution.is_persistent(previous_action)
+                    and previous_action == selected_action
+                ):
+                    continuation_from = runtime.execution.state.command_id
+
                 tracker.rotate_at_decision_boundary()
 
                 with UE_EVENT_LOCK:
@@ -541,8 +557,22 @@ def main(config: ActorConfig):
             if POLICY_MODE in ["bc", "impala"]:
                 proposed_action = policy_out["action_name"]
                 action_conf = policy_out["conf"]
-                topk_actions = [ACTION_ID_TO_NAME[id] for id in policy_out["topk_ids"][0]]
-                topk_confs = policy_out["topk_probs"][0]
+                valid_topk = [
+                    (int(action_id), float(prob))
+                    for action_id, prob in zip(
+                        policy_out["topk_ids"][0],
+                        policy_out["topk_probs"][0],
+                    )
+                    if action_mask[int(action_id)] and prob > 0
+                ]
+                topk_actions = [
+                    ACTION_ID_TO_NAME[action_id]
+                    for action_id, _ in valid_topk
+                ]
+                topk_confs = [
+                    prob for _, prob in valid_topk
+                ]
+
                 logits_for_log = policy_out["logits"]
                 probs_for_log = policy_out["probs"]
 
@@ -775,13 +805,22 @@ def send_runtime_action(
 ) -> int:
     payload = to_osc_payload(action)
 
-    if runtime.execution.is_persistent(action):
-        if action.name == "Advance":
-            payload["action"] = "advance_noatt"
+    osc_action_map = {
+        "Advance": "advance_noatt",
+        "StrafeLeft": "StrafeLeft_noatt",
+        "StrafeRight": "StrafeRight_noatt",
+        "PatrolStep": "PatrolStep_noatt",
+        "Attack1": "attack1",
+        "Attack2": "attack2",
+    }
 
-        elif action.name == "PatrolStep":
-            payload["action"] = "PatrolStep_noatt"
-            payload["angle"] = action.value
+    payload["action"] = osc_action_map.get(
+        action.name,
+        action.name,
+    )
+
+    if action.name in {"PatrolStep", "SearchTurn"}:
+        payload["angle"] = action.value
 
     command_id = send_action(
         payload,

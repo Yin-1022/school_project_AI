@@ -8,6 +8,10 @@ from .action_fallback import ActionFallbackController
 from .types import RuntimeAction, ExecutionResult, ExecutionEndReason, ActionSource
 from .adapters.factory import create_adapter
 
+EXPLICIT_ATTACK_EVENTS = {
+    "Attack1": "att1",
+    "Attack2": "att2",
+}
 
 class RuntimeController:
     def __init__(
@@ -98,10 +102,36 @@ class RuntimeController:
         if command_id is not None and not self.execution.matches_command(command_id):
             return False
 
-        return self.attack.on_attack_start(attack_type, command_id=command_id)
+        action = self.execution.state.current_action
+
+        expected_attack = EXPLICIT_ATTACK_EVENTS.get(action.name) if action is not None else None
+
+        if expected_attack is not None and expected_attack != attack_type:
+            return False
+
+        accepted = self.attack.on_attack_start(
+            attack_type,
+            command_id=command_id,
+        )
+
+        if accepted and expected_attack is not None:
+            self.execution.on_action_started()
+
+        return accepted
 
     def on_attack_end(self, attack_type: str, command_id: int | None = None,) -> bool:
         return self.attack.on_attack_end(attack_type, command_id=command_id)
+
+    def is_explicit_attack(self,command_id: int | None,) -> bool:
+        if not self.execution.matches_command(command_id):
+            return False
+
+        action = self.execution.state.current_action
+
+        return (
+            action is not None
+            and action.name in EXPLICIT_ATTACK_EVENTS
+        )
 
     def on_action_aborted(self, command_id: int,) -> ExecutionResult | None:
         if not self.execution.matches_command(command_id):

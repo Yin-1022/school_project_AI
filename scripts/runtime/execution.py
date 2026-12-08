@@ -207,15 +207,16 @@ class ExecutionController:
         self,
         action: RuntimeAction | None,
     ) -> bool:
-        return (
-            self.persistent_movement
-            and action is not None
-            and action.source == ActionSource.POLICY
-            and action.name in {
-                "Advance",
-                "PatrolStep",
-            }
-        )
+        if not self.persistent_movement or action is None:
+            return False
+
+        if action.source == ActionSource.POLICY:
+            return action.name in {"Advance","PatrolStep",}
+
+        if action.source == ActionSource.RUNTIME_FALLBACK:
+            return action.name == "Advance"
+
+        return False
 
     def matches_retiring_command(
         self,
