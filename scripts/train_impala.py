@@ -91,6 +91,19 @@ def main() -> None:
                 if "actor_policy_step" not in data.files:
                     continue
 
+                if (
+                    "action_space_version" not in data.files
+                    or data["action_space_version"].item() != ACTION_SPACE_VERSION
+                ):
+                    raise RuntimeError(
+                        f"Incompatible rollout version: {path}"
+                    )
+
+                if data["extra"].shape[-1] != EXTRA_DIM:
+                    raise RuntimeError(
+                        f"Invalid extra dimension: {path}"
+                    )
+
                 processed_any = True
                 actor_id = data["actor_id"].item()
                 policy_steps = data["actor_policy_step"]
@@ -112,28 +125,15 @@ def main() -> None:
                         "max_policy_step": max_policy_step,
                     })
 
-            if (
-                "action_space_version" not in data.files
-                or data["action_space_version"].item() != ACTION_SPACE_VERSION
-            ):
-                raise RuntimeError(
-                    f"Incompatible rollout version: {path}"
-                )
-
-            if data["extra"].shape[-1] != EXTRA_DIM:
-                raise RuntimeError(
-                    f"Invalid extra dimension: {path}"
-                )
-
-            for key in (
-                "probs",
-                "behavior_probs",
-                "action_mask",
-            ):
-                if data[key].shape[-1] != NUM_ACTIONS:
-                    raise RuntimeError(
-                        f"Invalid {key} dimension: {path}"
-                    )
+                for key in (
+                    "probs",
+                    "behavior_probs",
+                    "action_mask",
+                ):
+                    if data[key].shape[-1] != NUM_ACTIONS:
+                        raise RuntimeError(
+                            f"Invalid {key} dimension: {path}"
+                        )
 
             if not unrolls:
                 print(f"No valid unrolls found in {path}")

@@ -480,16 +480,6 @@ def main(config: ActorConfig):
                     ActionSource.RUNTIME_HIT_REACTION: "hit_reaction",
                 }
 
-                continuation_from = None
-                previous_action = (runtime.execution.state.current_action)
-
-                if (
-                    runtime.execution.state.busy
-                    and runtime.execution.is_persistent(previous_action)
-                    and previous_action == selected_action
-                ):
-                    continuation_from = runtime.execution.state.command_id
-
                 tracker.rotate_at_decision_boundary()
 
                 with UE_EVENT_LOCK:
@@ -656,6 +646,16 @@ def main(config: ActorConfig):
             ):
                 raise RuntimeError("Policy dispatch was unexpectedly preempted")
 
+            continuation_from = None
+            previous_action = (runtime.execution.state.current_action)
+
+            if (
+                runtime.execution.state.busy
+                and runtime.execution.is_persistent(previous_action)
+                and previous_action == selected_action
+            ):
+                continuation_from = runtime.execution.state.command_id
+
             tracker.rotate_at_decision_boundary()
             with UE_EVENT_LOCK:
                 if runtime.execution.state.busy:
@@ -671,6 +671,7 @@ def main(config: ActorConfig):
                     policy_step=loaded_step,
                 )
                 current_map = UE_EVENT_STATE["current_map"]
+                ground_truth_audit.current.continuation_from = continuation_from
 
             policy_cache = {
                 "frames": frames,

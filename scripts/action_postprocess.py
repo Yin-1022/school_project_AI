@@ -266,6 +266,7 @@ def apply_action_with_state(pol_state, proposed_action, topk_actions, frame_id_e
             )
 
             return "Hold", pol_state, fire_frame
+        return "Hold", pol_state, None
 
     if action == last_action:
         last_fire_at = pol_state.get("last_action_at_frame", -1)

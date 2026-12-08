@@ -40,6 +40,8 @@ def reload_AC_if_newer(model, current_step, checkpoint_path, device):
             checkpoint_path,
             map_location=device,
         )
+    if checkpoint.get("action_space_version") != ACTION_SPACE_VERSION:
+        raise RuntimeError("Incompatible actor checkpoint version")
     new_step = checkpoint["training_step"]
 
     if new_step > current_step:

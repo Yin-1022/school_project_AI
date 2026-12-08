@@ -20,9 +20,12 @@ SEARCH_ACTIONS = {
     "PatrolStep",
 }
 
+ATTACK_ACTIONS = {"Attack1", "Attack2"}
+
 BEFORE_AFTER_STATUS_ACTIONS = (
     MOVEMENT_ACTIONS
     | SEARCH_ACTIONS
+    | ATTACK_ACTIONS
 )
 
 @dataclass
@@ -533,7 +536,7 @@ def format_gt_summary(summary: dict) -> str:
     search = summary["search"]
     diagnostics = summary["diagnostics"]
 
-    coverage_text = "Ground Truth Coverage:\n"
+    coverage_text = f"Ground Truth Coverage:\n"
 
     for action, stats in sorted(summary.get("coverage", {}).items()):
         if not stats["completed"]:
@@ -544,7 +547,8 @@ def format_gt_summary(summary: dict) -> str:
             f"Measured={stats['measured']} | "
             f"Proxy={stats['proxy_measured']} | "
             f"Missing={stats['missing']} | "
-            f"Completed={stats['completed']}\n"
+            f"Completed={stats['completed']} | "
+            f"Proxy Mean ΔDistance={stats['proxy_mean_delta']:+.2f}\n"
         )
 
     return (
