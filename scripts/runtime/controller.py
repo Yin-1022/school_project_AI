@@ -81,7 +81,7 @@ class RuntimeController:
         return self.execution.on_action_running(command_id)
 
     def on_action_superseded(self, command_id: int,) -> ExecutionResult | None:
-        result = self.execution.finish_retiring_command(command_id)
+        return self.execution.finish_retiring_command(command_id)
 
     def on_action_ended(self) -> ExecutionResult | None:
         result = self.execution.on_action_end()

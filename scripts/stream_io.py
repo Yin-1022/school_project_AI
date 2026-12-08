@@ -332,7 +332,7 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
     dp.map("/actstart", on_act_start)
     dp.map("/actend", on_act_end)
     dp.map("/actrunning", on_act_running)
-    dp.map("/act_abort", on_act_abort)
+    dp.map("/actabort", on_act_abort)
     dp.map("/cantmove", on_cantmove)
     dp.map("/notseeplayer", on_notseeplayer)
     dp.map("/strafeleftfail", on_strafeleftfail)
