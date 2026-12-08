@@ -46,6 +46,9 @@ def make_policy_cache(action="Advance", frame_id=8):
         "ue_episode_result": 0,
         "action_mask": np.ones(num_actions, dtype=np.bool_),
         "actor_policy_step": 42,
+        "action_rejected": False,
+        "rejection_reason": "",
+        "map_id": "castle",
     }
 
 
@@ -114,9 +117,11 @@ def test_two_policy_actions_rotate_and_terminal_reward(env):
     assert audit.unattributed_boss_hits_on_player == 0
 
 
-def test_rejected_policy_dropped_and_combat_becomes_unattributed(env, capsys):
+def test_rejected_policy_retained_and_combat_becomes_unattributed(env):
     tracker, audit, saved = env
+
     tracker.record_policy_sent(make_policy_cache("StrafeLeft"))
+
     record_events(
         tracker,
         boss_hit_count=1,
@@ -125,39 +130,74 @@ def test_rejected_policy_dropped_and_combat_becomes_unattributed(env, capsys):
         player_damage=5.0,
     )
 
-    tracker.discard_rejected_policy()
-    tracker.finalize_transitions(episode_result=-1)
-    tracker.flush()
-
-    assert saved == []  # Rejected step cannot receive a fabricated terminal reward.
-    assert tracker.episode_metrics.episode_steps == 0
-    assert audit.unattributed_player_hits_on_boss == 1
-    assert audit.unattributed_boss_hits_on_player == 2
-    assert audit.unattributed_player_damage_to_boss == pytest.approx(30.0)
-    assert audit.unattributed_boss_damage_to_player == pytest.approx(5.0)
-    assert "without any trainable policy transition" in capsys.readouterr().out
-
-
-def test_rejection_preserves_previous_valid_anchor_for_terminal(env):
-    tracker, audit, saved = env
-
-    tracker.record_policy_sent(make_policy_cache("Advance", 8))
-    tracker.rotate_at_decision_boundary()
-    tracker.record_policy_sent(make_policy_cache("StrafeLeft", 12))
-    record_events(tracker, boss_hit_count=1, boss_damage=20.0)
-    tracker.discard_rejected_policy()
+    tracker.mark_rejected_policy(reason="notseeplayer")
 
     tracker.finalize_transitions(episode_result=-1)
     tracker.flush()
 
     assert len(saved) == 1
     assert len(saved[0]["steps"]) == 1
+
     step = saved[0]["steps"][0]
-    assert int(step["final_action_id"]) == ACTION_NAME_TO_ID["Advance"]
+
+    assert int(step["final_action_id"]) == ACTION_NAME_TO_ID["StrafeLeft"]
+    assert int(step["action_rejected"]) == 1
+    assert step["rejection_reason"] == "notseeplayer"
+
     assert int(step["done"]) == 1
     assert float(step["reward_high"]) == pytest.approx(-5.0)
     assert float(step["reward_medium"]) == pytest.approx(0.0)
-    assert int(step["ue_boss_hit_count"]) == 0
+    assert float(step["reward_low"]) == pytest.approx(-0.03)
+
+    assert tracker.episode_metrics.episode_steps == 1
+
+    assert audit.unattributed_player_hits_on_boss == 1
+    assert audit.unattributed_boss_hits_on_player == 2
+
+    assert audit.unattributed_player_damage_to_boss == pytest.approx(30.0)
+    assert audit.unattributed_boss_damage_to_player == pytest.approx(5.0)
+
+
+def test_rejection_retains_both_policy_transitions_for_terminal(env):
+    tracker, audit, saved = env
+
+    tracker.record_policy_sent(make_policy_cache("Advance", 8))
+    tracker.rotate_at_decision_boundary()
+
+    tracker.record_policy_sent(make_policy_cache("StrafeLeft", 12))
+
+    record_events(
+        tracker,
+        boss_hit_count=1,
+        boss_damage=20.0,
+    )
+
+    tracker.mark_rejected_policy(reason="notseeplayer")
+
+    tracker.finalize_transitions(episode_result=-1)
+    tracker.flush()
+
+    assert len(saved) == 1
+    assert len(saved[0]["steps"]) == 2
+
+    first, last = saved[0]["steps"]
+
+    assert int(first["final_action_id"]) == ACTION_NAME_TO_ID["Advance"]
+    assert int(first["done"]) == 0
+    assert int(first["action_rejected"]) == 0
+
+    assert float(first["reward_high"]) == pytest.approx(0.0)
+
+    assert int(last["final_action_id"]) == ACTION_NAME_TO_ID["StrafeLeft"]
+    assert int(last["done"]) == 1
+    assert int(last["action_rejected"]) == 1
+
+    assert float(last["reward_high"]) == pytest.approx(-5.0)
+    assert float(last["reward_medium"]) == pytest.approx(0.0)
+    assert float(last["reward_low"]) == pytest.approx(-0.03)
+
+    assert int(last["ue_boss_hit_count"]) == 0
+
     assert audit.unattributed_player_damage_to_boss == pytest.approx(20.0)
 
 

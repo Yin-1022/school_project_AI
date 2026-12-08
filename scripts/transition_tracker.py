@@ -84,8 +84,13 @@ class TransitionTracker:
             cache["ue_episode_result"] = episode_result
 
     def record_terminal_combat(self, snapshot: dict) -> None:
+        cache = self._last_step_cache
+
+        if cache is not None and cache["action_rejected"]:
+            cache = None
+
         attribute_combat_events(
-            last_step_cache=self._last_step_cache,
+            last_step_cache=cache,
             event_audit=self.event_audit,
             boss_hit_count=snapshot["pending_boss_hits"],
             player_hit_count=snapshot["pending_player_hits"],

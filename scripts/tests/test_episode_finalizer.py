@@ -56,6 +56,9 @@ def make_policy_cache(action="Advance", frame_id=8):
         "ue_episode_result": 0,
         "action_mask": np.ones(num_actions, dtype=np.bool_),
         "actor_policy_step": 42,
+        "action_rejected": False,
+        "rejection_reason": "",
+        "map_id": "castle",
     }
 
 

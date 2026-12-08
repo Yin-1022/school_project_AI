@@ -57,6 +57,9 @@ def make_cache(action="Advance"):
         "ue_episode_result": 0,
         "action_mask": np.ones(n, dtype=np.bool_),
         "actor_policy_step": 42,
+        "action_rejected": False,
+        "rejection_reason": "",
+        "map_id": "castle",
     }
 
 
@@ -168,7 +171,14 @@ def test_rejection_is_immediate_and_preserves_anchor(env):
     )
 
     assert reject(env) is True
-    assert tracker._last_step_cache is None
+
+    cache = tracker._last_step_cache
+
+    assert cache is not None
+    assert cache["action_rejected"] is True
+    assert cache["rejection_reason"] == "notseeplayer"
+    assert cache["ue_boss_damage"] == pytest.approx(0.0)
+
     assert env["runtime"].fallback.pending is True
 
     assert env["gt"].records[-1].aborted_reason == (
@@ -182,13 +192,21 @@ def test_rejection_is_immediate_and_preserves_anchor(env):
     finish(env, result=-1)
 
     assert len(env["saved"]) == 1
-    assert len(env["saved"][0]) == 1
+    assert len(env["saved"][0]) == 2
 
-    step = env["saved"][0][0]
-    assert int(step["final_action_id"]) == ACTION_NAME_TO_ID["Advance"]
-    assert int(step["done"]) == 1
-    assert float(step["reward_high"]) == pytest.approx(-5.0)
-    assert float(step["reward_medium"]) == pytest.approx(0.0)
+    first, last = env["saved"][0]
+
+    assert int(first["final_action_id"]) == ACTION_NAME_TO_ID["Advance"]
+    assert int(first["done"]) == 0
+
+    assert int(last["final_action_id"]) == ACTION_NAME_TO_ID["StrafeLeft"]
+    assert int(last["done"]) == 1
+    assert int(last["action_rejected"]) == 1
+    assert last["rejection_reason"] == "notseeplayer"
+
+    assert float(last["reward_high"]) == pytest.approx(-5.0)
+    assert float(last["reward_medium"]) == pytest.approx(0.0)
+    assert float(last["reward_low"]) == pytest.approx(-0.03)
 
 
 def test_non_strafe_notseeplayer_does_not_discard_policy(env):
@@ -247,7 +265,7 @@ def test_rejection_does_not_bypass_attack_guard(env):
     "terminal_path",
     ["early", "normal", "disconnect"],
 )
-def test_terminal_pending_rejection_drops_strafe(
+def test_terminal_pending_rejection_retains_strafe(
     env, terminal_path
 ):
     tracker = env["tracker"]
@@ -264,15 +282,28 @@ def test_terminal_pending_rejection_drops_strafe(
     summary = finish(env, result=-1)
 
     assert len(env["saved"]) == 1
-    assert len(env["saved"][0]) == 1
+    assert len(env["saved"][0]) == 2
 
-    step = env["saved"][0][0]
-    assert int(step["final_action_id"]) == ACTION_NAME_TO_ID["Advance"]
-    assert int(step["done"]) == 1
-    assert float(step["reward_high"]) == pytest.approx(-5.0)
+    first, last = env["saved"][0]
 
-    assert summary["steps"] == 1
+    assert int(first["final_action_id"]) == ACTION_NAME_TO_ID["Advance"]
+    assert int(first["done"]) == 0
+
+    assert int(last["final_action_id"]) == ACTION_NAME_TO_ID["StrafeRight"]
+    assert int(last["done"]) == 1
+    assert int(last["action_rejected"]) == 1
+    assert last["rejection_reason"] == "notseeplayer"
+
+    assert float(last["reward_high"]) == pytest.approx(-5.0)
+    assert float(last["reward_low"]) == pytest.approx(-0.03)
+    assert float(last["reward_medium"]) == pytest.approx(0.0)
+    assert float(last["ue_boss_damage"]) == pytest.approx(0.0)
+
+    assert summary["steps"] == 2
+    assert summary["selected_return"] == pytest.approx(-5.0)
+
     assert summary["unattributed_player_hits_on_boss"] == 1
+
     assert (
         summary["unattributed_player_damage_to_boss"]
         == pytest.approx(30.0)
@@ -282,7 +313,6 @@ def test_terminal_pending_rejection_drops_strafe(
     assert env["runtime"].execution.state.busy is False
     assert env["runtime"].fallback.pending is False
 
-    # Preserve terminal latch until the next episode starts.
     assert env["state"]["episode_done_flag"] is True
     assert env["state"]["episode_result"] == -1
 
