@@ -12,7 +12,7 @@ class ExecutionController:
     def can_send(self) -> bool:
         return not self.state.busy
 
-    def on_action_sent(self, action: RuntimeAction) -> None:
+    def on_action_sent(self, action: RuntimeAction, command_id: int | None = None,) -> None:
         if self.state.busy:
             raise RuntimeError("Cannot send action while busy")
 
@@ -21,6 +21,7 @@ class ExecutionController:
         self.state.current_action = action
         self.state.sent_at = monotonic()
         self.state.started_at = None
+        self.state.command_id = command_id
 
     def on_action_started(self) -> None:
         if not self.state.busy or not self.state.waiting_start:
@@ -40,6 +41,7 @@ class ExecutionController:
         result = ExecutionResult(
             action=action,
             reason=ExecutionEndReason.COMPLETED,
+            command_id=self.state.command_id,
         )
 
         self.reset()
@@ -61,6 +63,7 @@ class ExecutionController:
                 result = ExecutionResult(
                     action=action,
                     reason=ExecutionEndReason.START_TIMEOUT,
+                    command_id=self.state.command_id,
                 )
                 self.reset()
                 return result
@@ -70,12 +73,19 @@ class ExecutionController:
                 result = ExecutionResult(
                     action=action,
                     reason=ExecutionEndReason.END_TIMEOUT,
+                    command_id=self.state.command_id,
                 )
                 self.reset()
                 return result
 
         return None
 
+    def matches_command(self, command_id: int | None) -> bool:
+        return (
+            self.state.busy
+            and command_id is not None
+            and self.state.command_id == command_id
+        )
 
     def abort(
         self,
@@ -94,6 +104,7 @@ class ExecutionController:
         result = ExecutionResult(
             action=action,
             reason=ExecutionEndReason.REJECTED,
+            command_id=self.state.command_id,
         )
 
         self.reset()

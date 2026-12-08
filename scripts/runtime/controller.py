@@ -55,8 +55,8 @@ class RuntimeController:
 
         return policy_action
 
-    def on_action_sent(self, action: RuntimeAction) -> None:
-        self.execution.on_action_sent(action)
+    def on_action_sent(self, action: RuntimeAction, command_id: int | None = None,) -> None:
+        self.execution.on_action_sent(action, command_id=command_id)
 
         self.recovery.on_action_sent(action)
         self.hit_reaction.on_action_sent(action)

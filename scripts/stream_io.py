@@ -2,7 +2,6 @@ import time
 
 from pythonosc import dispatcher, osc_server
 from pythonosc.udp_client import SimpleUDPClient
-from collections import deque
 from dataclasses import dataclass
 import threading
 import socket

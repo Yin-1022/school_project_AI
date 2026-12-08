@@ -286,3 +286,71 @@ def test_reset():
     assert controller.can_send()
     assert controller.state.current_action is None
     assert controller.state.started_at is None
+
+def test_execution_tracks_command_id():
+    execution = ExecutionController()
+
+    action = RuntimeAction(
+        "Advance",
+        0.0,
+        ActionSource.POLICY,
+    )
+
+    execution.on_action_sent(action, command_id=18)
+
+    assert execution.state.command_id == 18
+    assert execution.matches_command(18) is True
+    assert execution.matches_command(17) is False
+    assert execution.matches_command(19) is False
+    assert execution.matches_command(None) is False
+
+    execution.on_action_started()
+    result = execution.on_action_end()
+
+    assert result is not None
+    assert result.command_id == 18
+
+    assert execution.state.command_id is None
+    assert execution.matches_command(18) is False
+
+def test_timeout_preserves_command_id():
+    execution = ExecutionController(start_timeout=1.0)
+
+    action = RuntimeAction(
+        "Advance",
+        0.0,
+        ActionSource.POLICY,
+    )
+
+    execution.on_action_sent(action, command_id=20)
+
+    result = execution.check_timeout(
+        now=execution.state.sent_at + 1.1,
+    )
+
+    assert result is not None
+    assert result.reason == ExecutionEndReason.START_TIMEOUT
+    assert result.command_id == 20
+
+    assert execution.state.command_id is None
+
+def test_rejection_preserves_command_id():
+    execution = ExecutionController()
+
+    action = RuntimeAction(
+        "StrafeLeft",
+        0.0,
+        ActionSource.POLICY,
+    )
+
+    execution.on_action_sent(action, command_id=21)
+
+    result = execution.abort(
+        ExecutionEndReason.REJECTED,
+    )
+
+    assert result is not None
+    assert result.command_id == 21
+    assert result.reason == ExecutionEndReason.REJECTED
+
+    assert execution.state.command_id is None

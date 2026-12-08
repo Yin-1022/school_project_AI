@@ -830,10 +830,24 @@ def derive_rule_pred_name(info):
 
     return "idle", 0.6
 
-def send_runtime_action(action: RuntimeAction, action_client, runtime: RuntimeController) -> None:
+def send_runtime_action(
+    action: RuntimeAction,
+    action_client,
+    runtime: RuntimeController,
+) -> int:
     payload = to_osc_payload(action)
-    send_action(payload, action_client=action_client)
-    runtime.on_action_sent(action)
+
+    command_id = send_action(
+        payload,
+        action_client=action_client,
+    )
+
+    runtime.on_action_sent(
+        action,
+        command_id=command_id,
+    )
+
+    return command_id
 
 # def save_teacher_sample(frames, extra, action_name, frame_id_end):
 #     out_dir = Path("data/teacher_samples")
