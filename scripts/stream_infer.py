@@ -75,6 +75,8 @@ UE_EVENT_STATE = {
     "cantmove_pulse": False,
     "notseeplayer_pulse": False,
 
+    "action_events": collections.deque(maxlen=2048),
+
     "current_map": "unknown",
 }
 UE_EVENT_LOCK = threading.Lock()
