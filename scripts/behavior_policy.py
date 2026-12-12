@@ -4,7 +4,7 @@ from action_postprocess import simulate_action_with_state
 from constant import ACTION_ID_TO_NAME
 from observation_builder import ACTION_NAME_TO_ID
 
-def compute_behavior_probs(prob, pol_state, topk_actions, frame_id_end, info, action_mask):
+def compute_behavior_probs(prob, pol_state, topk_actions, frame_id_end, info, action_mask, mode="masked"):
     num_actions = len(ACTION_ID_TO_NAME)
     behavior_probs = np.zeros(num_actions, dtype=np.float32)
     action_mapping = {}
@@ -22,6 +22,7 @@ def compute_behavior_probs(prob, pol_state, topk_actions, frame_id_end, info, ac
             topk_actions=topk_actions,
             frame_id_end=frame_id_end,
             info=info,
+            mode=mode,
         )
 
         final_action_id = ACTION_NAME_TO_ID[final_action]

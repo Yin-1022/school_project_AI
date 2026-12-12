@@ -2,7 +2,41 @@ from constant import SAME_ACTION_REFIRE_FRAMES, RT_FRAMES, MIN_HOLD_FRAMES, CD_E
 from policy import is_ready, arm_cooldown
 from copy import deepcopy
 
-def apply_action_with_state(pol_state, proposed_action, topk_actions, frame_id_end, info):
+def apply_rl_action_with_state(
+    pol_state, proposed_action, frame_id_end
+):
+    action = proposed_action
+
+    fire_frame = frame_id_end + RT_FRAMES
+
+    pol_state["last_action"] = action
+    pol_state["last_action_at_frame"] = frame_id_end
+    pol_state["hold_until_frame"] = fire_frame + MIN_HOLD_FRAMES
+
+    pol_state["last_proposed_action"] = action
+    pol_state["last_non_hold_action"] = action
+    pol_state["hold_streak"] = 0
+
+    cooldowns = {
+        "EvadeBack": ("EvadeBack", CD_EVADE),
+        "SearchTurnLeft": ("SearchTurn", CD_TURN),
+        "SearchTurnRight": ("SearchTurn", CD_TURN),
+        "PatrolStepLeft": ("PatrolStep", CD_PATROL),
+        "PatrolStepRight": ("PatrolStep", CD_PATROL),
+    }
+
+    if action in cooldowns:
+        key, duration = cooldowns[action]
+        arm_cooldown(pol_state, key, fire_frame, duration)
+
+    return action, pol_state, fire_frame
+
+def apply_action_with_state(pol_state, proposed_action, topk_actions, frame_id_end, info, mode="masked"):
+    if mode == "rl_v2":
+        return apply_rl_action_with_state(
+            pol_state, proposed_action, frame_id_end
+        )
+
     hold_until_frame = pol_state.get("hold_until_frame", -1)
     last_action = pol_state.get("last_action", "Hold")
     last_proposed_action = pol_state.get("last_proposed_action", None)
@@ -311,13 +345,17 @@ def apply_action_with_state(pol_state, proposed_action, topk_actions, frame_id_e
 
     return action, pol_state, fire_frame
 
-def simulate_action_with_state(pol_state, proposed_action, topk_actions, frame_id_end, info):
+def simulate_action_with_state(
+    pol_state, proposed_action, topk_actions,
+    frame_id_end, info, mode="masked"
+):
     pol_state_copy = deepcopy(pol_state)
-    action, simulated_state, fire_frame = apply_action_with_state(
+
+    return apply_action_with_state(
         pol_state_copy,
         proposed_action,
         topk_actions,
         frame_id_end,
-        info
+        info,
+        mode=mode,
     )
-    return action, simulated_state, fire_frame

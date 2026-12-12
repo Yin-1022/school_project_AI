@@ -11,6 +11,11 @@ ACTION_NAME_TO_ID = {
 ATTACK_ACTIONS = {"Attack1", "Attack2"}
 
 def build_action_mask(pol_state, frame_id_end, info, mode="masked"):
+    if mode == "rl_v2":
+        return build_rl_action_mask(
+            pol_state, frame_id_end, info
+        )
+
     mask = np.ones(len(ACTION_ID_TO_NAME), dtype=np.bool_,)
 
     # 永久 legality：
@@ -59,3 +64,66 @@ def build_action_mask(pol_state, frame_id_end, info, mode="masked"):
         )
 
     return mask
+
+def build_rl_action_mask(pol_state, frame_id_end, info):
+    visible = bool(info.get("visible", 0))
+    phase = info.get("phase", "patrol")
+
+    if visible:
+        allowed_actions = {
+            "Advance",
+            "StrafeLeft",
+            "StrafeRight",
+            "EvadeBack",
+            "Attack1",
+            "Attack2",
+        }
+
+        if phase != "track":
+            allowed_actions.update({
+                "SearchTurnLeft",
+                "SearchTurnRight",
+                "PatrolStepLeft",
+                "PatrolStepRight",
+            })
+    else:
+        allowed_actions = {
+            "SearchTurnLeft",
+            "SearchTurnRight",
+            "PatrolStepLeft",
+            "PatrolStepRight",
+        }
+
+    cooldown_actions = {
+        "EvadeBack": {"EvadeBack"},
+        "SearchTurn": {"SearchTurnLeft", "SearchTurnRight"},
+        "PatrolStep": {"PatrolStepLeft", "PatrolStepRight"},
+    }
+
+    for cooldown, actions in cooldown_actions.items():
+        if not is_ready(pol_state, cooldown, frame_id_end):
+            allowed_actions.difference_update(actions)
+
+    if info.get("strafe_rejection_active", False):
+        allowed_actions.difference_update({
+            "StrafeLeft", "StrafeRight",
+            "Attack1", "Attack2",
+        })
+
+        if is_ready(pol_state, "SearchTurn", frame_id_end):
+            allowed_actions.update({
+                "SearchTurnLeft", "SearchTurnRight"
+            })
+
+        if is_ready(pol_state, "PatrolStep", frame_id_end):
+            allowed_actions.update({
+                "PatrolStepLeft", "PatrolStepRight"
+            })
+
+    if info.get("evade_recovery_active", False):
+        allowed_actions.discard("EvadeBack")
+
+    return np.asarray([
+        action in allowed_actions
+        for action in ACTION_ID_TO_NAME.values()
+    ], dtype=np.bool_)

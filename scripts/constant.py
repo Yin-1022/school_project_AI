@@ -19,6 +19,10 @@ CD_PATROL = round(0.5 * TARGET_FPS)
 CD_STRAFE = round(0.6 * TARGET_FPS)
 SAME_ACTION_REFIRE_FRAMES = 4
 MAX_SEARCH_TURNS = 4
+CD_STRAFE_REJECT_SEC = 2.0
+CD_EVADE_AFTER_END_SEC = 1.5
+EVADE_END_TIMEOUT_SEC = 8.0
+ATOMIC_END_TIMEOUT_SEC = 5.0
 
 TEACHER_DATA_MODE = False
 TEACHER_EVADE_PROB = 0.25   
@@ -35,9 +39,10 @@ LEARNER_CHECKPOINT_PATH = Path("data/meta/impala_learner_explicit_attack_v1.pt")
 ACTOR_CHECKPOINT_PATH = Path("data/meta/impala_actor_explicit_attack_v1.pt")
 ACTION_SPACE_VERSION = "explicit_attack_v1"
 
-ACTION_MASK_MODE = "masked"
+ACTION_MASK_MODE = "rl_v2"
 # "baseline"
 # "masked"
+# "rl_v2"
 
 MAP_VERSION = "new_map_v1"
 
@@ -52,7 +57,7 @@ elif ROLLOUT_PROFILE == "train":
     
 
 if POLICY_MODE in ["bc", "impala"]:
-    ROLLOUT_DIR = Path("data/rollouts/rollouts_explicit_attack_v1")
+    ROLLOUT_DIR = Path(f"data/rollouts/rollouts_explicit_attack_v1_{ACTION_MASK_MODE}")
 else:
     ROLLOUT_DIR = Path("data/rollouts/rollouts_rule")
 

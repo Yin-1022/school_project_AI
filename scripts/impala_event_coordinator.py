@@ -317,6 +317,12 @@ def consume_action_events(
                 event_lock=event_lock,
             )
 
+            if rejected:
+                with event_lock:
+                    ground_truth_audit.record_action_ended(
+                        cid, event.received_at
+                    )
+
             force_decision |= rejected
             continue
 

@@ -32,7 +32,11 @@ from constant import (
     PLAYER_MAX_HP,
     BOSS_MAX_HP,
     LEARNER_CHECKPOINT_PATH,
-    ACTOR_CHECKPOINT_PATH
+    ACTOR_CHECKPOINT_PATH,
+    CD_STRAFE_REJECT_SEC,
+    CD_EVADE_AFTER_END_SEC,
+    EVADE_END_TIMEOUT_SEC,
+    ATOMIC_END_TIMEOUT_SEC
 )
 from behavior_policy import compute_behavior_probs
 from episode_metrics import EpisodeEventAudit, PendingCombatEvents
@@ -335,6 +339,14 @@ def main(config: ActorConfig):
                 )
 
             # Execution Timeout
+            current_action = runtime.execution.state.current_action
+
+            runtime.execution.end_timeout = (
+                EVADE_END_TIMEOUT_SEC
+                if current_action is not None
+                and current_action.name == "EvadeBack"
+                else ATOMIC_END_TIMEOUT_SEC
+            )
             timeout_result = runtime.tick(now=now)
 
             if timeout_result is not None:
@@ -349,6 +361,9 @@ def main(config: ActorConfig):
                     )
 
                     with UE_EVENT_LOCK:
+                        ground_truth_audit.record_action_ended(
+                            timeout_result.command_id, now
+                        )
                         ground_truth_audit.abort_action(
                             timeout_result.reason.value
                         )
@@ -507,7 +522,43 @@ def main(config: ActorConfig):
 
                 continue
 
-            action_mask = build_action_mask(pol_state, frame_id_end, info, mode=ACTION_MASK_MODE)
+            if ACTION_MASK_MODE == "rl_v2":
+                if frame_id_end < pol_state["hold_until_frame"]:
+                    continue
+                              
+                now = time.monotonic()
+
+                last_strafe_rejection = next((
+                    r for r in reversed(ground_truth_audit.records)
+                    if r.source == "policy"
+                    and r.aborted_reason == "notseeplayer_rejected"
+                    and r.ended_at is not None
+                ), None)
+
+                last_evade_end = next((
+                    r for r in reversed(ground_truth_audit.records)
+                    if r.source == "policy"
+                    and r.action == "EvadeBack"
+                    and r.ended_at is not None
+                ), None)
+
+                info["strafe_rejection_active"] = (
+                    last_strafe_rejection is not None
+                    and now - last_strafe_rejection.ended_at < CD_STRAFE_REJECT_SEC
+                )
+
+                info["evade_recovery_active"] = (
+                    last_evade_end is not None
+                    and now - last_evade_end.ended_at < CD_EVADE_AFTER_END_SEC
+                )
+
+            action_mask = build_action_mask(
+                pol_state, frame_id_end, info,
+                mode=ACTION_MASK_MODE,
+            )
+
+            if not action_mask.any():
+                continue
 
             if POLICY_MODE == "bc":
                 policy_out = infer_action(frames, extra_tensor, model, sample=True, action_mask=action_mask)
@@ -574,7 +625,8 @@ def main(config: ActorConfig):
                     topk_actions=topk_actions,
                     frame_id_end=frame_id_end,
                     info=info,
-                    action_mask=action_mask
+                    action_mask=action_mask,
+                    mode=ACTION_MASK_MODE
                 )
 
                 action, pol_state, fire_frame = apply_action_with_state(
@@ -582,7 +634,8 @@ def main(config: ActorConfig):
                     proposed_action=proposed_action,
                     topk_actions=topk_actions,
                     frame_id_end=frame_id_end,
-                    info=info
+                    info=info,
+                    mode=ACTION_MASK_MODE,
                 )
 
                 proposed_action_id = ACTION_NAME_TO_ID[proposed_action]
