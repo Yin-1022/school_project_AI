@@ -1,4 +1,4 @@
-"""Read-only analysis of explicit_attack_v1 / rl_v2 / reward_v2 rollouts."""
+"""Read-only analysis of explicit_attack_v1 / rl_v2 rollouts."""
 import argparse
 import csv
 from collections import Counter, defaultdict
@@ -16,7 +16,7 @@ FIELDS = ('final_action_id', 'actor_policy_step', 'frame_id_end', 'done',
           'ue_player_damage', 'ue_boss_damage', 'reward_high', 'reward_medium', 'reward_low')
 
 
-def load_chunks(root):
+def load_chunks(root, reward_version):
     paths = list(root.glob('*.npz')) + list((root / 'processed').glob('*.npz'))
     if len({p.name for p in paths}) != len(paths):
         raise ValueError('Duplicate filenames in root/processed; resolve before analysis')
@@ -25,8 +25,11 @@ def load_chunks(root):
     chunks = defaultdict(list)
     for path in paths:
         with np.load(path, allow_pickle=False) as d:
-            for key, expected in [('action_space_version', 'explicit_attack_v1'),
-                                  ('action_mask_mode', 'rl_v2'), ('reward_version', 'reward_v2')]:
+            for key, expected in [
+                ('action_space_version', 'explicit_attack_v1'),
+                ('action_mask_mode', 'rl_v2'),
+                ('reward_version', reward_version),
+            ]:
                 if key not in d.files or d[key].item() != expected:
                     raise ValueError(f'{path}: incompatible {key}')
             actor = str(d['actor_id'].item())
@@ -184,14 +187,43 @@ def analyze(episodes, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=Path('data/rollouts/rollouts_explicit_attack_v1_rl_v2_reward_v2'))
-    parser.add_argument('--out', type=Path, default=Path('logs/action_transition_analysis'))
+
+    parser.add_argument(
+        '--reward-version',
+        choices=['reward_v2', 'reward_v3'],
+        default='reward_v3',
+    )
+    parser.add_argument('--root', type=Path)
+    parser.add_argument('--out', type=Path)
+
     args = parser.parse_args()
-    episodes, incomplete = build_episodes(load_chunks(args.root))
-    print(f'Terminal-ended segments: {len(episodes)} | rows: {sum(map(len,episodes))} | discarded unclosed rows: {incomplete}')
-    print('Note: segment starts are not independently verified (no episode ID/start marker).')
-    analyze(episodes, args.out)
-    print(f'CSV output: {args.out}')
+
+    root = args.root or Path(
+        f'data/rollouts/rollouts_explicit_attack_v1_rl_v2_'
+        f'{args.reward_version}'
+    )
+
+    out = args.out or Path(
+        f'logs/action_transition_analysis_{args.reward_version}'
+    )
+
+    episodes, incomplete = build_episodes(
+        load_chunks(root, args.reward_version)
+    )
+
+    print(f'Reward version: {args.reward_version}')
+    print(
+        f'Terminal-ended segments: {len(episodes)} | '
+        f'rows: {sum(map(len, episodes))} | '
+        f'discarded unclosed rows: {incomplete}'
+    )
+    print(
+        'Note: segment starts are not independently verified '
+        '(no episode ID/start marker).'
+    )
+
+    analyze(episodes, out)
+    print(f'CSV output: {out}')
 
 
 if __name__ == '__main__':

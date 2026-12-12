@@ -271,8 +271,10 @@ def test_rejection_does_not_bypass_attack_guard(env):
     ["early", "normal", "disconnect"],
 )
 def test_terminal_pending_rejection_retains_strafe(
-    env, terminal_path
+    env, terminal_path, monkeypatch
 ):
+    monkeypatch.setattr(tracker_module, "monotonic", lambda: 100.0)
+
     tracker = env["tracker"]
 
     tracker.record_policy_sent(make_cache("Advance"))

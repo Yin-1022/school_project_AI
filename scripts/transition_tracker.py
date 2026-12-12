@@ -1,5 +1,5 @@
 from time import monotonic
-from constant import ROLLOUT_SAVE_EVERY, REWARD_VERSION
+from constant import ROLLOUT_SAVE_EVERY, REWARD_VERSION, ADDITIVE_REWARD_VERSIONS
 from episode_metrics import (
     EpisodeEventAudit,
     EpisodeMetrics,
@@ -48,7 +48,7 @@ class TransitionTracker:
             self._rollout_buffer.clear()
 
     def record_policy_sent(self, cache: dict) -> None:
-        if REWARD_VERSION == "reward_v2":
+        if REWARD_VERSION in ADDITIVE_REWARD_VERSIONS:
             now = monotonic()
 
             if self._terminal_anchor_cache is not None:
@@ -136,7 +136,7 @@ class TransitionTracker:
         boss_damage: float,
         player_damage: float,
     ) -> None:
-        if REWARD_VERSION != "reward_v2":
+        if REWARD_VERSION not in ADDITIVE_REWARD_VERSIONS:
             return
 
         cache = self._last_step_cache
@@ -255,7 +255,7 @@ class TransitionTracker:
             cache["ue_episode_result"] = episode_result
 
             if (
-                REWARD_VERSION == "reward_v2"
+                REWARD_VERSION in ADDITIVE_REWARD_VERSIONS
                 and "decision_started_at" in cache
             ):
                 cache["decision_elapsed_sec"] = (
@@ -293,7 +293,7 @@ class TransitionTracker:
         *,
         done: int,
     ) -> None:
-        if REWARD_VERSION == "reward_v2":
+        if REWARD_VERSION in ADDITIVE_REWARD_VERSIONS:
             self._attach_action_outcome(cache)
 
         rewards = append_cached_step(
@@ -307,7 +307,7 @@ class TransitionTracker:
 
         resolver = (
             resolve_additive_reward
-            if REWARD_VERSION == "reward_v2"
+            if REWARD_VERSION in ADDITIVE_REWARD_VERSIONS
             else resolve_priority_reward
         )
 

@@ -256,8 +256,11 @@ def test_terminal_uses_previous_valid_anchor(env):
     assert int(step["done"]) == 1
     assert float(step["reward_high"]) == pytest.approx(-5.0)
 
-    # Runtime interval damage is not assigned to previous Policy.
-    assert float(step["reward_medium"]) == pytest.approx(0.0)
+    # Runtime interval damage contributes to the anchor's reward,
+    # but remains unattributed in action-level combat metrics.
+    assert float(step["reward_medium"]) == pytest.approx(
+        15.0 / PLAYER_MAX_HP
+    )
     assert int(step["ue_player_hit_count"]) == 0
 
     assert env["event_audit"].unattributed_boss_hits_on_player == 1

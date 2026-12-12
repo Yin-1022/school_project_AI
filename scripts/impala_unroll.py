@@ -4,7 +4,7 @@ from reward_priority import (
     resolve_priority_reward,
     resolve_additive_reward,
 )
-from constant import ROLLOUT_DIR
+from constant import ROLLOUT_DIR, ADDITIVE_REWARD_VERSIONS
 
 def pad_first_dim(array, target_length):
     current_length = len(array)
@@ -53,7 +53,7 @@ def compute_selected_reward(data, start, valid_length):
 
     resolver = (
         resolve_additive_reward
-        if reward_version == "reward_v2"
+        if reward_version in ADDITIVE_REWARD_VERSIONS
         else resolve_priority_reward
     )
 

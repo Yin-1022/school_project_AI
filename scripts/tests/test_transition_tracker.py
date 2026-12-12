@@ -215,7 +215,9 @@ def test_runtime_interval_combat_unattributed_but_anchor_retained(env):
     step = saved[0]["steps"][0]
     assert int(step["done"]) == 1
     assert float(step["reward_high"]) == pytest.approx(5.0)
-    assert float(step["reward_medium"]) == pytest.approx(0.0)
+    assert float(step["reward_medium"]) == pytest.approx(
+        15.0 / PLAYER_MAX_HP
+    )
     assert int(step["ue_player_hit_count"]) == 0
     assert audit.unattributed_boss_hits_on_player == 1
     assert audit.unattributed_boss_damage_to_player == pytest.approx(15.0)

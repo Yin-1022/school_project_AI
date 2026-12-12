@@ -10,7 +10,8 @@ from constant import (
     ROLLOUT_PROFILE,
     PLAYER_MAX_HP,
     BOSS_MAX_HP,
-    REWARD_VERSION
+    REWARD_VERSION,
+    ADDITIVE_REWARD_VERSIONS
 )
 
 def append_rollout_step(buffer, frames, extra, logits, probs, behavior_probs,
@@ -238,7 +239,7 @@ def append_cached_step(rollout_buffer, cache, done=0):
     if cache is None:
         return None
 
-    if REWARD_VERSION == "reward_v2":
+    if REWARD_VERSION in ADDITIVE_REWARD_VERSIONS:
         rewards = compute_reward_v2(cache)
     else:
         rewards = compute_reward_channels(
