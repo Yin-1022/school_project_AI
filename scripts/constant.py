@@ -54,10 +54,25 @@ if ROLLOUT_PROFILE == "eval":
     ROLLOUT_SAVE_EVERY = 1000
 elif ROLLOUT_PROFILE == "train":
     ROLLOUT_SAVE_EVERY = 20
-    
+
+REWARD_VERSION = "reward_v2"
+
+TERMINAL_REWARD = 5.0
+
+REJECTED_ACTION_PENALTY = 0.08
+ATTACK_MISS_PENALTY = 0.03
+SEARCH_REACQUIRE_REWARD = 0.04
+SEARCH_LOST_PENALTY = 0.02
+ACTION_TIMEOUT_PENALTY = 0.05
+
+TIME_COST_PER_SEC = 0.005
+MAX_TIME_COST_PER_STEP = 0.05
 
 if POLICY_MODE in ["bc", "impala"]:
-    ROLLOUT_DIR = Path(f"data/rollouts/rollouts_explicit_attack_v1_{ACTION_MASK_MODE}")
+    ROLLOUT_DIR = Path(
+        f"data/rollouts/rollouts_explicit_attack_v1_"
+        f"{ACTION_MASK_MODE}_{REWARD_VERSION}"
+    )
 else:
     ROLLOUT_DIR = Path("data/rollouts/rollouts_rule")
 

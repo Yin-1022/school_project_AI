@@ -146,8 +146,8 @@ def test_rejected_policy_retained_and_combat_becomes_unattributed(env):
 
     assert int(step["done"]) == 1
     assert float(step["reward_high"]) == pytest.approx(-5.0)
-    assert float(step["reward_medium"]) == pytest.approx(0.0)
-    assert float(step["reward_low"]) == pytest.approx(-0.03)
+    assert float(step["reward_medium"]) == pytest.approx(-0.01)
+    assert float(step["reward_low"]) == pytest.approx(-0.08)
 
     assert tracker.episode_metrics.episode_steps == 1
 
@@ -193,8 +193,8 @@ def test_rejection_retains_both_policy_transitions_for_terminal(env):
     assert int(last["action_rejected"]) == 1
 
     assert float(last["reward_high"]) == pytest.approx(-5.0)
-    assert float(last["reward_medium"]) == pytest.approx(0.0)
-    assert float(last["reward_low"]) == pytest.approx(-0.03)
+    assert float(last["reward_medium"]) == pytest.approx(-0.04)
+    assert float(last["reward_low"]) == pytest.approx(-0.08)
 
     assert int(last["ue_boss_hit_count"]) == 0
 

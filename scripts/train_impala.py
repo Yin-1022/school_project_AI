@@ -12,7 +12,8 @@ from constant import (
     ACTION_SPACE_VERSION,
     LEARNER_CHECKPOINT_PATH, 
     ACTOR_CHECKPOINT_PATH, 
-    ROLLOUT_DIR
+    ROLLOUT_DIR,
+    REWARD_VERSION
 )
 
 
@@ -44,6 +45,14 @@ def main() -> None:
         if (checkpoint.get("action_space_version")!= ACTION_SPACE_VERSION):
             raise RuntimeError(
                 "Incompatible learner checkpoint version"
+            )
+
+        if (
+            "reward_version" not in data.files
+            or data["reward_version"].item() != REWARD_VERSION
+        ):
+            raise RuntimeError(
+                f"Incompatible reward version: {path}"
             )
 
         actor_critic.load_state_dict(checkpoint["model_state_dict"])

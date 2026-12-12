@@ -1,4 +1,3 @@
-
 """Regression tests for Step 4-2C-3B Episode Finalization Extraction."""
 
 import threading
@@ -216,8 +215,10 @@ def test_pending_combat_attributed_to_last_policy(env):
     assert float(step["reward_medium"]) == pytest.approx(expected_medium)
     assert float(step["reward_high"]) == pytest.approx(5.0)
 
-    # High priority wins when terminal is present.
-    assert summary["selected_return"] == pytest.approx(5.0)
+    # Terminal and damage rewards are additive.
+    assert summary["selected_return"] == pytest.approx(
+        5.0 + expected_medium
+    )
 
     assert summary["raw_player_hits_on_boss"] == 2
     assert summary["raw_boss_hits_on_player"] == 1

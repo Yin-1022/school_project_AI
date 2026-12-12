@@ -1,6 +1,9 @@
 import numpy as np
 from pathlib import Path
-from reward_priority import resolve_priority_reward
+from reward_priority import (
+    resolve_priority_reward,
+    resolve_additive_reward,
+)
 from constant import ROLLOUT_DIR
 
 def pad_first_dim(array, target_length):
@@ -42,12 +45,24 @@ def compute_behavior_log_prob(probs, proposed_action_id):
     return np.log(action_probs).astype(np.float32)
 
 def compute_selected_reward(data, start, valid_length):
+    reward_version = (
+        data["reward_version"].item()
+        if "reward_version" in data.files
+        else "reward_v1"
+    )
+
+    resolver = (
+        resolve_additive_reward
+        if reward_version == "reward_v2"
+        else resolve_priority_reward
+    )
+
     selected_reward = np.zeros(valid_length, dtype=np.float32)
     reward_priority = np.zeros(valid_length, dtype=np.int64)
 
     for i in range(valid_length):
         data_index = start + i
-        resolved = resolve_priority_reward(
+        resolved = resolver(
             reward_high=float(data["reward_high"][data_index]),
             reward_medium=float(data["reward_medium"][data_index]),
             reward_low=float(data["reward_low"][data_index]),

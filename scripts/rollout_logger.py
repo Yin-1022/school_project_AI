@@ -1,6 +1,7 @@
 import time
 import numpy as np
 from observation_builder import ACTION_NAME_TO_ID
+from reward_shaping import compute_reward_v2
 from constant import (
     ROLLOUT_DIR,
     ACTION_MASK_MODE,
@@ -9,6 +10,7 @@ from constant import (
     ROLLOUT_PROFILE,
     PLAYER_MAX_HP,
     BOSS_MAX_HP,
+    REWARD_VERSION
 )
 
 def append_rollout_step(buffer, frames, extra, logits, probs, behavior_probs,
@@ -110,6 +112,7 @@ def flush_rollout_buffer(buffer, actor_id, bootstrap_cathe=None):
         "search_hint": np.asarray([x["search_hint"] for x in buffer]),
         "motion": np.asarray([x["motion"] for x in buffer],dtype=np.float32),
 
+        "reward_version": np.asarray(REWARD_VERSION),
         "reward_high": np.asarray([x["reward_high"] for x in buffer],dtype=np.float32),
         "reward_medium": np.asarray([x["reward_medium"] for x in buffer],dtype=np.float32),
         "reward_low": np.asarray([x["reward_low"] for x in buffer],dtype=np.float32),
@@ -235,21 +238,24 @@ def append_cached_step(rollout_buffer, cache, done=0):
     if cache is None:
         return None
 
-    rewards = compute_reward_channels(
-        info=cache["info"],
-        final_action=cache["final_action"],
-        ue_att1_start=cache["ue_att1_start"],
-        ue_att1_end=cache["ue_att1_end"],
-        ue_att2_start=cache["ue_att2_start"],
-        ue_att2_end=cache["ue_att2_end"],
-        ue_boss_hit_count=cache["ue_boss_hit_count"],
-        ue_player_hit_count=cache["ue_player_hit_count"],
-        ue_boss_damage=cache["ue_boss_damage"],
-        ue_player_damage=cache["ue_player_damage"],
-        ue_episode_result=cache["ue_episode_result"],
-        action_rejected=cache["action_rejected"],
-        rejection_reason=cache["rejection_reason"],
-    )
+    if REWARD_VERSION == "reward_v2":
+        rewards = compute_reward_v2(cache)
+    else:
+        rewards = compute_reward_channels(
+            info=cache["info"],
+            final_action=cache["final_action"],
+            ue_att1_start=cache["ue_att1_start"],
+            ue_att1_end=cache["ue_att1_end"],
+            ue_att2_start=cache["ue_att2_start"],
+            ue_att2_end=cache["ue_att2_end"],
+            ue_boss_hit_count=cache["ue_boss_hit_count"],
+            ue_player_hit_count=cache["ue_player_hit_count"],
+            ue_boss_damage=cache["ue_boss_damage"],
+            ue_player_damage=cache["ue_player_damage"],
+            ue_episode_result=cache["ue_episode_result"],
+            action_rejected=cache["action_rejected"],
+            rejection_reason=cache["rejection_reason"],
+        )
 
     append_rollout_step(
         buffer=rollout_buffer,

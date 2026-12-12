@@ -42,3 +42,32 @@ def resolve_priority_reward(
         "priority": PRIORITY_NONE,
         "reward": 0.0,
     }
+
+def resolve_additive_reward(
+    reward_high: float,
+    reward_medium: float,
+    reward_low: float,
+    ue_player_damage: float,
+    ue_boss_damage: float,
+    ue_episode_result: int,
+) -> dict:
+    resolved = resolve_priority_reward(
+        reward_high=reward_high,
+        reward_medium=reward_medium,
+        reward_low=reward_low,
+        ue_player_damage=ue_player_damage,
+        ue_boss_damage=ue_boss_damage,
+        ue_episode_result=ue_episode_result,
+    )
+
+    resolved["reward"] = (
+        reward_high
+        + reward_medium
+        + reward_low
+    )
+
+    if resolved["priority"] == PRIORITY_NONE:
+        if abs(reward_medium) > 1e-8:
+            resolved["priority"] = PRIORITY_MEDIUM
+
+    return resolved

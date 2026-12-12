@@ -210,8 +210,8 @@ def test_rejection_is_immediate_and_preserves_anchor(env):
     assert last["rejection_reason"] == "notseeplayer"
 
     assert float(last["reward_high"]) == pytest.approx(-5.0)
-    assert float(last["reward_medium"]) == pytest.approx(0.0)
-    assert float(last["reward_low"]) == pytest.approx(-0.03)
+    assert float(last["reward_medium"]) == pytest.approx(-0.04)
+    assert float(last["reward_low"]) == pytest.approx(-0.08)
 
 
 def test_non_strafe_notseeplayer_does_not_discard_policy(env):
@@ -300,12 +300,12 @@ def test_terminal_pending_rejection_retains_strafe(
     assert last["rejection_reason"] == "notseeplayer"
 
     assert float(last["reward_high"]) == pytest.approx(-5.0)
-    assert float(last["reward_low"]) == pytest.approx(-0.03)
-    assert float(last["reward_medium"]) == pytest.approx(0.0)
+    assert float(last["reward_low"]) == pytest.approx(-0.08)
+    assert float(last["reward_medium"]) == pytest.approx(-0.06)
     assert float(last["ue_boss_damage"]) == pytest.approx(0.0)
 
     assert summary["steps"] == 2
-    assert summary["selected_return"] == pytest.approx(-5.0)
+    assert summary["selected_return"] == pytest.approx(-5.14)
 
     assert summary["unattributed_player_hits_on_boss"] == 1
 
@@ -527,8 +527,9 @@ def test_terminal_consumes_queued_rejection(env):
     assert int(step["action_rejected"]) == 1
     assert int(step["done"]) == 1
 
-    assert float(step["reward_low"]) == pytest.approx(-0.03)
+    assert float(step["reward_low"]) == pytest.approx(-0.08)
     assert float(step["reward_high"]) == pytest.approx(-5.0)
+    assert summary["selected_return"] == pytest.approx(-5.08)
 
     assert not env["state"]["action_events"]
 

@@ -1,20 +1,28 @@
-
-from constant import ROLLOUT_SAVE_EVERY
+from time import monotonic
+from constant import ROLLOUT_SAVE_EVERY, REWARD_VERSION
 from episode_metrics import (
     EpisodeEventAudit,
     EpisodeMetrics,
     attribute_combat_events,
 )
 from rollout_logger import append_cached_step, flush_rollout_buffer
-from reward_priority import resolve_priority_reward
+from reward_priority import resolve_priority_reward, resolve_additive_reward
 from runtime.types import ActionSource, RuntimeAction
 
 class TransitionTracker:
     """IMPALA transition state owner."""
 
-    def __init__(self, *, actor_id: str, event_audit: EpisodeEventAudit):
+    def __init__(
+        self,
+        *,
+        actor_id: str,
+        event_audit: EpisodeEventAudit,
+        ground_truth_audit=None,
+    ):
         self.actor_id = actor_id
         self.event_audit = event_audit
+        self.ground_truth_audit = ground_truth_audit
+
         self.episode_metrics = EpisodeMetrics(actor_id=actor_id)
 
         self._rollout_buffer: list[dict] = []
@@ -40,6 +48,19 @@ class TransitionTracker:
             self._rollout_buffer.clear()
 
     def record_policy_sent(self, cache: dict) -> None:
+        if REWARD_VERSION == "reward_v2":
+            now = monotonic()
+
+            if self._terminal_anchor_cache is not None:
+                anchor = self._terminal_anchor_cache
+
+                if "decision_started_at" in anchor:
+                    anchor["decision_elapsed_sec"] = (
+                        now - anchor["decision_started_at"]
+                    )
+
+            cache["decision_started_at"] = now
+
         self._last_step_cache = cache
 
     def record_frame_events(
@@ -70,6 +91,10 @@ class TransitionTracker:
         )
 
         if cache is None:
+            self._record_runtime_damage(
+                boss_damage=boss_damage,
+                player_damage=player_damage,
+            )
             return
 
         if att1_start:
@@ -98,6 +123,35 @@ class TransitionTracker:
             player_hit_count=snapshot["pending_player_hits"],
             boss_damage=snapshot["pending_boss_damage"],
             player_damage=snapshot["pending_player_damage"],
+        )
+
+        if cache is None:
+            self._record_runtime_damage(
+                boss_damage=snapshot["pending_boss_damage"],
+                player_damage=snapshot["pending_player_damage"],
+            )
+
+    def _record_runtime_damage(
+        self,
+        boss_damage: float,
+        player_damage: float,
+    ) -> None:
+        if REWARD_VERSION != "reward_v2":
+            return
+
+        cache = self._last_step_cache
+        if cache is None:
+            cache = self._terminal_anchor_cache
+            return
+
+        cache["runtime_damage_taken"] = (
+            cache.get("runtime_damage_taken", 0.0)
+            + boss_damage
+        )
+
+        cache["runtime_damage_dealt"] = (
+            cache.get("runtime_damage_dealt", 0.0)
+            + player_damage
         )
 
     def mark_rejected_policy(
@@ -134,6 +188,11 @@ class TransitionTracker:
             event_audit=self.event_audit,
             boss_hit_count=cache["ue_boss_hit_count"],
             player_hit_count=cache["ue_player_hit_count"],
+            boss_damage=cache["ue_boss_damage"],
+            player_damage=cache["ue_player_damage"],
+        )
+
+        self._record_runtime_damage(
             boss_damage=cache["ue_boss_damage"],
             player_damage=cache["ue_player_damage"],
         )
@@ -194,9 +253,38 @@ class TransitionTracker:
             cache["ue_episode_done"] = True
             cache["ue_episode_result"] = episode_result
 
+            if (
+                REWARD_VERSION == "reward_v2"
+                and "decision_started_at" in cache
+            ):
+                cache["decision_elapsed_sec"] = (
+                    monotonic() - cache["decision_started_at"]
+                )
+
             self._append_and_record_step(cache, done=1)
 
         self.clear_pending()
+
+    def _attach_action_outcome(self, cache: dict) -> None:
+        if self.ground_truth_audit is None:
+            return
+
+        command_id = cache.get("command_id")
+        if command_id is None:
+            return
+
+        record = self.ground_truth_audit.find_command_record(
+            command_id
+        )
+        if record is None:
+            return
+
+        cache["action_outcome"] = {
+            "completed": record.completed,
+            "aborted_reason": record.aborted_reason,
+            "visible_start": record.gt_can_see_start,
+            "visible_end": record.gt_can_see_end,
+        }
 
     def _append_and_record_step(
         self,
@@ -204,6 +292,9 @@ class TransitionTracker:
         *,
         done: int,
     ) -> None:
+        if REWARD_VERSION == "reward_v2":
+            self._attach_action_outcome(cache)
+
         rewards = append_cached_step(
             self._rollout_buffer,
             cache,
@@ -213,7 +304,13 @@ class TransitionTracker:
         if rewards is None:
             return
 
-        resolved = resolve_priority_reward(
+        resolver = (
+            resolve_additive_reward
+            if REWARD_VERSION == "reward_v2"
+            else resolve_priority_reward
+        )
+
+        resolved = resolver(
             reward_high=float(rewards["high_reward"]),
             reward_medium=float(rewards["medium_reward"]),
             reward_low=float(rewards["low_reward"]),
