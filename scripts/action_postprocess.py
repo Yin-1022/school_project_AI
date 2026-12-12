@@ -6,6 +6,12 @@ def apply_rl_action_with_state(
     pol_state, proposed_action, frame_id_end
 ):
     action = proposed_action
+    if action in {"SearchTurnLeft", "SearchTurnRight"}:
+        pol_state["search_turn_count"] = (
+            pol_state.get("search_turn_count", 0) + 1
+        )
+    else:
+        pol_state["search_turn_count"] = 0
 
     fire_frame = frame_id_end + RT_FRAMES
 

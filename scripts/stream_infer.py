@@ -568,6 +568,9 @@ def main(config: ActorConfig):
                     and now - last_evade_end.ended_at < CD_EVADE_AFTER_END_SEC
                 )
 
+            if info["visible"]:
+                pol_state["search_turn_count"] = 0
+
             action_mask = build_action_mask(
                 pol_state, frame_id_end, info,
                 mode=ACTION_MASK_MODE,

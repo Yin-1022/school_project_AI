@@ -1,6 +1,6 @@
 import numpy as np
 
-from constant import ACTION_ID_TO_NAME
+from constant import ACTION_ID_TO_NAME, RL_MAX_CONSECUTIVE_SEARCH
 from policy import is_ready
 
 ACTION_NAME_TO_ID = {
@@ -122,6 +122,15 @@ def build_rl_action_mask(pol_state, frame_id_end, info):
 
     if info.get("evade_recovery_active", False):
         allowed_actions.discard("EvadeBack")
+
+    if not visible and (
+        pol_state.get("search_turn_count", 0)
+        >= RL_MAX_CONSECUTIVE_SEARCH
+    ):
+        allowed_actions.difference_update({
+            "SearchTurnLeft",
+            "SearchTurnRight",
+        })
 
     return np.asarray([
         action in allowed_actions
