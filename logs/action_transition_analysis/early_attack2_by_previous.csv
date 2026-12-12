@@ -1,0 +1,15 @@
+﻿previous,attempts,att2_end_observed,hits_among_end_observed,hit_rate,mean_attack_damage,mean_attack_net,mean_attack_medium,mean_pair_reward_excluding_high
+Strafe combined,15,14,9,64.29%,13.3333,0.0800,0.0800,0.0310
+Non-Strafe,46,44,7,15.91%,3.0435,-0.0165,-0.0261,-0.1004
+Hold,0,0,0,N/A,N/A,N/A,N/A,N/A
+Advance,21,21,2,9.52%,1.9048,-0.0229,-0.0400,-0.0943
+StrafeLeft,5,5,3,60.00%,12.0000,0.0800,0.0800,0.0157
+StrafeRight,10,9,6,66.67%,14.0000,0.0800,0.0800,0.0387
+EvadeBack,6,4,1,25.00%,3.3333,-0.0200,-0.0200,-0.1654
+Retreat,0,0,0,N/A,N/A,N/A,N/A,N/A
+SearchTurnLeft,0,0,0,N/A,N/A,N/A,N/A,N/A
+SearchTurnRight,2,2,0,0.00%,0.0000,-0.0200,-0.0200,-0.0913
+PatrolStepLeft,3,3,0,0.00%,0.0000,-0.0400,-0.0400,-0.0790
+PatrolStepRight,0,0,0,N/A,N/A,N/A,N/A,N/A
+Attack1,9,9,3,33.33%,6.6667,-0.0089,-0.0178,-0.1165
+Attack2,5,5,1,20.00%,4.0000,0.0160,0.0160,-0.0353

@@ -1,0 +1,13 @@
+﻿previous/next,Hold,Advance,StrafeLeft,StrafeRight,EvadeBack,Retreat,SearchTurnLeft,SearchTurnRight,PatrolStepLeft,PatrolStepRight,Attack1,Attack2
+Hold,0,0,0,0,0,0,0,0,0,0,0,0
+Advance,0,55,0,0,2,0,0,3,1,1,14,21
+StrafeLeft,0,2,0,4,4,0,0,0,0,0,3,5
+StrafeRight,0,4,1,19,1,0,0,0,0,1,3,10
+EvadeBack,0,4,4,6,0,0,0,1,0,0,3,6
+Retreat,0,0,0,0,0,0,0,0,0,0,0,0
+SearchTurnLeft,0,1,2,2,0,0,12,0,0,0,0,0
+SearchTurnRight,0,3,2,0,6,0,1,4,0,0,2,2
+PatrolStepLeft,0,1,0,0,0,0,0,0,0,0,0,3
+PatrolStepRight,0,0,2,1,0,0,0,0,0,1,0,0
+Attack1,0,10,0,0,5,0,0,0,0,0,5,9
+Attack2,0,10,8,7,5,0,3,7,1,2,4,5
