@@ -47,14 +47,6 @@ def main() -> None:
                 "Incompatible learner checkpoint version"
             )
 
-        if (
-            "reward_version" not in data.files
-            or data["reward_version"].item() != REWARD_VERSION
-        ):
-            raise RuntimeError(
-                f"Incompatible reward version: {path}"
-            )
-
         actor_critic.load_state_dict(checkpoint["model_state_dict"])
         optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
         global_step = checkpoint["training_step"]
@@ -106,6 +98,14 @@ def main() -> None:
                 ):
                     raise RuntimeError(
                         f"Incompatible rollout version: {path}"
+                    )
+
+                if (
+                    "reward_version" not in data.files
+                    or data["reward_version"].item() != REWARD_VERSION
+                ):
+                    raise RuntimeError(
+                        f"Incompatible reward version: {path}"
                     )
 
                 if data["extra"].shape[-1] != EXTRA_DIM:

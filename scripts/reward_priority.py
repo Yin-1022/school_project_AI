@@ -66,8 +66,10 @@ def resolve_additive_reward(
         + reward_low
     )
 
-    if resolved["priority"] == PRIORITY_NONE:
-        if abs(reward_medium) > 1e-8:
-            resolved["priority"] = PRIORITY_MEDIUM
+    if (
+        resolved["priority"] < PRIORITY_MEDIUM
+        and abs(reward_medium) > 1e-8
+    ):
+        resolved["priority"] = PRIORITY_MEDIUM
 
     return resolved

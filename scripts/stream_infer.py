@@ -477,6 +477,16 @@ def main(config: ActorConfig):
 
                 continue
 
+            with UE_EVENT_LOCK:
+                events_pending = (
+                    bool(UE_EVENT_STATE["action_events"])
+                    or bool(UE_EVENT_STATE["episode_done_flag"])
+                )
+
+            if events_pending:
+                force_decision = True
+                continue
+
             current_action = runtime.execution.state.current_action
 
             if not runtime.can_send():
@@ -647,6 +657,16 @@ def main(config: ActorConfig):
                     action_mask=action_mask,
                     mode=ACTION_MASK_MODE
                 )
+
+                with UE_EVENT_LOCK:
+                    events_pending = (
+                        bool(UE_EVENT_STATE["action_events"])
+                        or bool(UE_EVENT_STATE["episode_done_flag"])
+                    )
+
+                if events_pending:
+                    force_decision = True
+                    continue
 
                 action, pol_state, fire_frame = apply_action_with_state(
                     pol_state,
