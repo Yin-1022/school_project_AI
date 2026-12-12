@@ -36,7 +36,8 @@ from constant import (
     CD_STRAFE_REJECT_SEC,
     CD_EVADE_AFTER_END_SEC,
     EVADE_END_TIMEOUT_SEC,
-    ATOMIC_END_TIMEOUT_SEC
+    ATOMIC_END_TIMEOUT_SEC,
+    MIN_PATROL_COMMIT_SEC
 )
 from behavior_policy import compute_behavior_probs
 from episode_metrics import EpisodeEventAudit, PendingCombatEvents
@@ -525,6 +526,20 @@ def main(config: ActorConfig):
 
             if ACTION_MASK_MODE == "rl_v2":
                 if frame_id_end < pol_state["hold_until_frame"]:
+                    continue
+
+                execution_state = runtime.execution.state
+                current_action = execution_state.current_action
+
+                if (
+                    execution_state.busy
+                    and current_action is not None
+                    and current_action.name == "PatrolStep"
+                    and execution_state.started_at is not None
+                    and not info["visible"]
+                    and monotonic() - execution_state.started_at
+                        < MIN_PATROL_COMMIT_SEC
+                ):
                     continue
                               
                 now = time.monotonic()

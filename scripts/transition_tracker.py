@@ -142,6 +142,7 @@ class TransitionTracker:
         cache = self._last_step_cache
         if cache is None:
             cache = self._terminal_anchor_cache
+        if cache is None:
             return
 
         cache["runtime_damage_taken"] = (
