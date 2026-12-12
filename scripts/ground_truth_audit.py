@@ -50,6 +50,8 @@ class GroundTruthActionRecord:
     aborted_reason: str | None = None
 
     command_id: int | None = None
+    started_at: float | None = None
+    ended_at: float | None = None
 
     continuation_from: int | None = None
 
@@ -92,6 +94,18 @@ class GroundTruthAudit:
             frame_id_end=frame_id_end,
             policy_step=policy_step,
         )
+
+    def record_action_started(self, command_id: int, received_at: float):
+        record = self.find_command_record(command_id)
+
+        if record is not None and record.started_at is None:
+            record.started_at = received_at
+
+    def record_action_ended(self, command_id: int, received_at: float):
+        record = self.find_command_record(command_id)
+
+        if record is not None and record.ended_at is None:
+            record.ended_at = received_at
 
     def record_enemy_status(self, can_see: bool, distance: float, command_id: int | None = None,):
         record = (
@@ -293,41 +307,26 @@ class GroundTruthAudit:
         ]
 
         perception_records = [
-            record
-            for record in self.records
-            if (
-                record.source == "policy"
-                and record.action in MOVEMENT_ACTIONS
-                and record.pred_visible is not None
-                and record.gt_can_see_start is not None
-            )
+            r for r in self.records
+            if r.source == "policy"
+            and r.action in BEFORE_AFTER_STATUS_ACTIONS
         ]
 
-        tp = sum(
-            record.pred_visible == 1
-            and record.gt_can_see_start is True
-            for record in perception_records
+        perception_summary = build_perception_summary(
+            perception_records
         )
 
-        tn = sum(
-            record.pred_visible == 0
-            and record.gt_can_see_start is False
-            for record in perception_records
-        )
-
-        fp = sum(
-            record.pred_visible == 1
-            and record.gt_can_see_start is False
-            for record in perception_records
-        )
-
-        fn = sum(
-            record.pred_visible == 0
-            and record.gt_can_see_start is True
-            for record in perception_records
-        )
-
-        compared = len(perception_records)
+        perception_by_group = {
+            group: build_perception_summary([
+                r for r in perception_records
+                if r.action in actions
+            ])
+            for group, actions in {
+                "movement": MOVEMENT_ACTIONS,
+                "search": SEARCH_ACTIONS,
+                "attack": ATTACK_ACTIONS,
+            }.items()
+        }
 
         coverage = {}
         for action in MOVEMENT_ACTIONS | SEARCH_ACTIONS:
@@ -490,34 +489,9 @@ class GroundTruthAudit:
                 "mean_end_distance": sum(end_distances) / len(end_distances) if end_distances else 0.0,
             }
 
-        perception_summary = {
-            "compared": compared,
-            "tp": tp,
-            "tn": tn,
-            "fp": fp,
-            "fn": fn,
-
-            "accuracy": (
-                (tp + tn) / compared
-                if compared > 0
-                else 0.0
-            ),
-
-            "precision": (
-                tp / (tp + fp)
-                if (tp + fp) > 0
-                else 0.0
-            ),
-
-            "recall": (
-                tp / (tp + fn)
-                if (tp + fn) > 0
-                else 0.0
-            ),
-        }
-
         return {
             "perception": perception_summary,
+            "perception_by_group": perception_by_group,
             "movement": movement_summary,
             "search": search_summary,
             "coverage": coverage,
@@ -529,6 +503,51 @@ class GroundTruthAudit:
                 "action_mismatch": self.action_mismatch,
             },
         }
+
+def build_perception_summary(records):
+    records = [
+        r for r in records
+        if r.pred_visible is not None
+        and r.gt_can_see_start is not None
+    ]
+
+    tp = sum(r.pred_visible == 1 and r.gt_can_see_start for r in records)
+    tn = sum(r.pred_visible == 0 and not r.gt_can_see_start for r in records)
+    fp = sum(r.pred_visible == 1 and not r.gt_can_see_start for r in records)
+    fn = sum(r.pred_visible == 0 and r.gt_can_see_start for r in records)
+
+    def ratio(numerator, denominator):
+        return numerator / denominator if denominator else 0.0
+
+    return {
+        "compared": len(records),
+        "tp": tp,
+        "tn": tn,
+        "fp": fp,
+        "fn": fn,
+        "accuracy": ratio(tp + tn, len(records)),
+        "precision": ratio(tp, tp + fp),
+        "recall": ratio(tp, tp + fn),
+        "specificity": ratio(tn, tn + fp),
+        "f1": ratio(2 * tp, 2 * tp + fp + fn),
+    }
+
+def format_perception_summary(name, stats):
+    def rate(key, denominator):
+        return f"{stats[key]:.2%}" if denominator else "N/A"
+
+    tp, tn = stats["tp"], stats["tn"]
+    fp, fn = stats["fp"], stats["fn"]
+
+    return (
+        f"  {name}: N={stats['compared']}\n"
+        f"    TP={tp} | TN={tn} | FP={fp} | FN={fn}\n"
+        f"    Accuracy={rate('accuracy', stats['compared'])} | "
+        f"Precision={rate('precision', tp + fp)} | "
+        f"Recall={rate('recall', tp + fn)}\n"
+        f"    Specificity={rate('specificity', tn + fp)} | "
+        f"F1={rate('f1', 2 * tp + fp + fn)}\n"
+    )
 
 def format_gt_summary(summary: dict) -> str:
     perception = summary["perception"]
@@ -551,18 +570,20 @@ def format_gt_summary(summary: dict) -> str:
             f"Proxy Mean ΔDistance={stats['proxy_mean_delta']:+.2f}\n"
         )
 
+    perception_text = format_perception_summary(
+        "Overall", perception
+    )
+
+    for group, stats in summary.get("perception_by_group", {}).items():
+        perception_text += format_perception_summary(
+            group.capitalize(), stats
+        )
+
     return (
         "========== Ground Truth Audit ==========\n"
 
         "Perception:\n"
-        f"  Compared: {perception['compared']}\n"
-        f"  TP: {perception['tp']} | "
-        f"TN: {perception['tn']} | "
-        f"FP: {perception['fp']} | "
-        f"FN: {perception['fn']}\n"
-        f"  Accuracy: {perception['accuracy']:.2%} | "
-        f"Precision: {perception['precision']:.2%} | "
-        f"Recall: {perception['recall']:.2%}\n"
+        f"{perception_text}"
 
         "\nMovement:\n"
         f"  Advance:\n"

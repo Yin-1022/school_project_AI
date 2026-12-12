@@ -114,6 +114,15 @@ class EpisodeMetrics:
 
     action_counts: Counter = field(default_factory=Counter)
 
+    combat_records: dict = field(default_factory=dict)
+
+    policy_proposals: int = 0
+    policy_overrides: int = 0
+    policy_dispatches: int = 0
+    dispatched_overrides: int = 0
+    proposal_counts: Counter = field(default_factory=Counter)
+    override_counts: Counter = field(default_factory=Counter)
+
     episode_result: int = 0
     start_time: float = field(default_factory=monotonic)
     duration: float = 0.0
@@ -143,6 +152,27 @@ class EpisodeMetrics:
 
         self.action_counts[final_action] += 1
 
+    def record_policy_decision(
+        self,
+        proposed_action: str,
+        final_action: str,
+        dispatched: bool,
+    ):
+        overridden = proposed_action != final_action
+
+        self.policy_proposals += 1
+        self.proposal_counts[proposed_action] += 1
+
+        if overridden:
+            self.policy_overrides += 1
+            self.override_counts[
+                f"{proposed_action} -> {final_action}"
+            ] += 1
+
+        if dispatched:
+            self.policy_dispatches += 1
+            self.dispatched_overrides += int(overridden)
+
     def record_transition(
         self,
         *,
@@ -159,6 +189,18 @@ class EpisodeMetrics:
             boss_damage_to_player=cache["ue_player_damage"],
             player_damage_to_boss=cache["ue_boss_damage"],
         )
+
+        command_id = cache.get("command_id")
+
+        if command_id is not None:
+            self.combat_records[command_id] = {
+                "action": cache["final_action"],
+                "damage_dealt": float(cache["ue_player_damage"]),
+                "damage_taken": float(cache["ue_boss_damage"]),
+                "hit_events": int(cache["ue_player_hit_count"]),
+                "received_hit_events": int(cache["ue_boss_hit_count"]),
+                "rejected": bool(cache["action_rejected"]),
+            }
 
     def finish_episode(self, episode_result: int, event_audit, policy_step: int | None = None) -> dict:
         self.episode_result = episode_result
@@ -239,6 +281,28 @@ class EpisodeMetrics:
             "boss_max_hp":self.boss_max_hp,
 
             "action_counts": dict(self.action_counts),
+            "policy_decisions": self.build_policy_summary(),
+        }
+
+    def build_policy_summary(self):
+        return {
+            "proposals": self.policy_proposals,
+            "overrides": self.policy_overrides,
+            "dispatches": self.policy_dispatches,
+            "dispatched_overrides": self.dispatched_overrides,
+            "override_rate": (
+                self.policy_overrides / self.policy_proposals
+                if self.policy_proposals else 0.0
+            ),
+            "dispatch_override_rate": (
+                self.dispatched_overrides / self.policy_dispatches
+                if self.policy_dispatches else 0.0
+            ),
+            "no_dispatch": (
+                self.policy_proposals - self.policy_dispatches
+            ),
+            "proposal_counts": dict(self.proposal_counts),
+            "override_counts": dict(self.override_counts),
         }
 
 def attribute_combat_events(

@@ -212,6 +212,9 @@ def consume_action_events(
 
                 if result is not None:
                     with event_lock:
+                        ground_truth_audit.record_action_ended(
+                            cid, event.received_at
+                        )
                         ground_truth_audit.finish_superseded_action(
                             command_id=cid,
                         )
@@ -236,10 +239,19 @@ def consume_action_events(
         if kind == "actstart":
             runtime.on_action_started()
 
+            with event_lock:
+                ground_truth_audit.record_action_started(
+                    cid, event.received_at
+                )
+
         elif kind == "actrunning":
             accepted = runtime.on_action_running(cid)
 
             if accepted:
+                with event_lock:
+                    ground_truth_audit.record_action_started(
+                        cid, event.received_at
+                    )
                 force_decision = True
 
         elif kind in {"att1start", "att2start"}:
@@ -252,6 +264,11 @@ def consume_action_events(
 
             if accepted:
                 record_attack_event(tracker, kind)
+
+                with event_lock:
+                    ground_truth_audit.record_action_started(
+                        cid, event.received_at
+                    )
 
         elif kind == "cantmove":
             with event_lock:
@@ -308,6 +325,9 @@ def consume_action_events(
 
             if result is not None:
                 with event_lock:
+                    ground_truth_audit.record_action_ended(
+                        cid, event.received_at
+                    )
                     ground_truth_audit.finish_action(
                         result.action
                     )

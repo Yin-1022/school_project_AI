@@ -4,6 +4,11 @@ from episode_metrics import (
     PendingCombatEvents,
     format_summary,
 )
+from combat_evaluation import (
+    build_combat_summary,
+    format_combat_summary,
+    format_policy_summary,
+)
 from ground_truth_audit import GroundTruthAudit, format_gt_summary
 from transition_tracker import TransitionTracker
 
@@ -114,9 +119,17 @@ def finalize_episode(
         policy_step=policy_step,
     )
 
-    print(format_summary(summary))
-    print(format_gt_summary(ground_truth_audit.build_summary()))
-
     tracker.flush()
+
+    summary["ground_truth"] = ground_truth_audit.build_summary()
+    summary["combat_evaluation"] = build_combat_summary(
+        tracker.episode_metrics,
+        ground_truth_audit,
+    )
+
+    print(format_summary(summary))
+    print(format_gt_summary(summary["ground_truth"]))
+    print(format_combat_summary(summary["combat_evaluation"]))
+    print(format_policy_summary(summary["policy_decisions"]))
 
     return summary

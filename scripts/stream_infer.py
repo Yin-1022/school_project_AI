@@ -619,6 +619,12 @@ def main(config: ActorConfig):
                 f"topk={list(zip(topk_actions, topk_confs))}"
             )
 
+            tracker.episode_metrics.record_policy_decision(
+                proposed_action=proposed_action,
+                final_action=action,
+                dispatched=fire_frame is not None,
+            )
+
             if fire_frame is None:
                 continue
 
@@ -714,6 +720,7 @@ def main(config: ActorConfig):
                 action_client,
                 runtime,
             )
+            policy_cache["command_id"] = command_id
 
             with UE_EVENT_LOCK:
                 ground_truth_audit.current.command_id = command_id
