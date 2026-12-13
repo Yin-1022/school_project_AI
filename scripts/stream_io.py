@@ -3,6 +3,7 @@ import time
 from pythonosc import dispatcher, osc_server
 from pythonosc.udp_client import SimpleUDPClient
 from dataclasses import dataclass
+from latency_audit import trace_latency
 import threading
 import socket
 import numpy as np
@@ -380,6 +381,12 @@ def send_action(msg, action_client=None) -> int:
         float(angle),
         int(command_id),
     ]
+
+    trace_latency(
+        "action_dispatch",
+        command_id=command_id,
+        action=action_name,
+    )
 
     action_client.send_message("/enemy/action", args)
 

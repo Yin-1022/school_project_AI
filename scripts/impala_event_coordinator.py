@@ -5,6 +5,7 @@ from episode_metrics import EpisodeEventAudit, PendingCombatEvents
 from runtime.controller import RuntimeController
 from runtime.types import ExecutionEndReason
 from transition_tracker import TransitionTracker
+from latency_audit import trace_latency
 
 def handle_rejection_pulse(
     *,
@@ -157,6 +158,29 @@ def consume_action_events(
     for event in events:
         kind = event.event_type
         cid = event.command_id
+
+        if kind in {
+            "actstart",
+            "actend",
+            "act_abort",
+            "actrunning",
+            "cantmove",
+            "strafeleftfail",
+            "notseeplayer",
+            "att1start",
+            "att1end",
+            "att2start",
+            "att2end",
+        }:
+            trace_latency(
+                "event_consumed",
+                command_id=cid,
+                event_type=kind,
+                received_at=event.received_at,
+                current_command_id=(
+                    runtime.execution.state.command_id
+                ),
+            )
 
         if cid is None:
             print(f"[OSC warning] Missing ID: {kind}")
@@ -358,6 +382,12 @@ def consume_action_events(
                     )
 
         if result is not None:
+            trace_latency(
+                "action_resolved",
+                command_id=result.command_id,
+                action=result.action.name,
+                reason=result.reason.value,
+            )
             print(
                 f"[execution] #{result.command_id} "
                 f"{result.action.name} "

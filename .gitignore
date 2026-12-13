@@ -15,5 +15,6 @@ scripts/tests/__pycache__/
 scripts/runtime/adapters/__pycache__/
 scripts/tempCodeRunnerFile.py
 scripts/runtime/adapters/__pycache__/impala_adapter.cpython-310.pyc
+logs/latency/*
 sendandreceiveosc.py
 tempCodeRunnerFile.py

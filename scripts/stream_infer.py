@@ -47,6 +47,7 @@ from transition_tracker import TransitionTracker
 from runtime.controller import RuntimeController
 from runtime.types import ExecutionResult, RuntimeAction, ActionSource, ExecutionEndReason
 from runtime.adapters.impala_adapter import to_runtime_action, to_osc_payload
+from latency_audit import trace_latency
 
 # RAW_DIR = Path("data/raw_videos")
 # video_path = RAW_DIR / "raw_video_4_t.mp4"
@@ -355,7 +356,14 @@ def main(config: ActorConfig):
                 if timeout_result.reason in {
                     ExecutionEndReason.START_TIMEOUT,
                     ExecutionEndReason.END_TIMEOUT,
-                }:
+                }:                    
+                    trace_latency(
+                        "action_timeout",
+                        command_id=timeout_result.command_id,
+                        action=timeout_result.action.name,
+                        reason=timeout_result.reason.value,
+                    )
+                    
                     print(
                         f"[execution watchdog] "
                         f"{timeout_result.action.name} "
@@ -375,11 +383,22 @@ def main(config: ActorConfig):
             if len(frame_ring_buffer) < CLIP_FRAMES:
                 continue
 
-            if (not force_decision) and (pushed_frames % CLIP_STRIDE != 0):
+            if (not force_decision) and (
+                pushed_frames % CLIP_STRIDE != 0
+            ):
                 continue
+
+            forced = force_decision
             force_decision = False
 
             frame_id_end = pushed_frames - 1
+
+            trace_latency(
+                "decision_start",
+                frame_id=frame_id_end,
+                forced=forced,
+            )
+
             frames = build_frame_tensor(frame_ring_buffer)
 
             presence_prob = infer_player_presence(
@@ -429,6 +448,10 @@ def main(config: ActorConfig):
             )
 
             extra_tensor = build_extra_tensor(info, pol_state, frame_id_end)
+            trace_latency(
+                "perception_completed",
+                frame_id=frame_id_end,
+            )
             now = monotonic()
 
             with UE_EVENT_LOCK:
@@ -581,6 +604,11 @@ def main(config: ActorConfig):
             if info["visible"]:
                 pol_state["search_turn_count"] = 0
 
+            trace_latency(
+                "policy_pipeline_start",
+                frame_id=frame_id_end,
+            )
+
             action_mask = build_action_mask(
                 pol_state, frame_id_end, info,
                 mode=ACTION_MASK_MODE,
@@ -594,6 +622,11 @@ def main(config: ActorConfig):
 
             elif POLICY_MODE == "impala":
                 policy_out = infer_actor_critic_action(frames, extra_tensor, model, sample=True, action_mask=action_mask)
+
+                trace_latency(
+                    "policy_completed",
+                    frame_id=frame_id_end,
+                )
 
             elif POLICY_MODE == "rule":
                 rule_pred_name, rule_conf = derive_rule_pred_name(info)
@@ -718,6 +751,12 @@ def main(config: ActorConfig):
             )
 
             if fire_frame is None:
+                trace_latency(
+                    "decision_no_dispatch",
+                    frame_id=frame_id_end,
+                    proposed_action=proposed_action,
+                    final_action=action,
+                )
                 continue
 
             SEQ += 1

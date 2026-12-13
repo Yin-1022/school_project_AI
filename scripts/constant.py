@@ -79,6 +79,8 @@ if POLICY_MODE in ["bc", "impala"]:
 else:
     ROLLOUT_DIR = Path("data/rollouts/rollouts_rule")
 
+ENABLE_LATENCY_AUDIT = False
+
 ACTION_ID_TO_NAME: dict[int, str] = {
     0: "Hold",
     1: "Advance",
