@@ -482,6 +482,3 @@ Reward min: -5.09296989440918
 Reward max: 5.1574201583862305
 Reward nonzero ratio: 1.0
 Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v1_rl_v2_reward_v3\\rollout_v4_train_rl_v2_actor_0_1797149301076.npz', 'data\\rollouts\\rollouts_explicit_attack_v1_rl_v2_reward_v3\\rollout_v4_train_rl_v2_actor_0_1797149632449.npz', 'data\\rollouts\\rollouts_explicit_attack_v1_rl_v2_reward_v3\\rollout_v4_train_rl_v2_actor_0_1797149762175.npz']
-
-(第21場剩下 + 未完成)
-
