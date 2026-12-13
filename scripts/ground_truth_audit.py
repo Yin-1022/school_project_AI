@@ -689,7 +689,7 @@ def format_gt_summary(summary: dict) -> str:
         f"  Action Mismatch: "
         f"{diagnostics['action_mismatch']}\n"
 
-        "========================================"
+        # "========================================"
     )
 
 def format_reason_counts(reason_counts: dict) -> str:

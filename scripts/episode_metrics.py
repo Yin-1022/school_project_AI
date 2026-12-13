@@ -379,7 +379,7 @@ def format_summary(summary: dict) -> str:
         f"    Damage Dealt (Boss -> Player): {summary['normalized_damage_dealt']:.4f} | \n"
         f"    Damage Taken (Player -> Boss): {summary['normalized_damage_taken']:.4f} | \n"
         f"    Net Damage (Dealt - Taken): {summary['normalized_damage_net']:.4f} | \n"
-        "====================================="
+        # "====================================="
         # "\nReward Comparison:\n"
         # f"  Active Damage-based Medium: "
         # f"{summary['medium_reward_total']:+.2f}\n"

@@ -156,7 +156,7 @@ def format_combat_summary(summary):
             f"  Abort Reasons: {stats['abort_reasons'] or 'None'}",
         ])
 
-    lines.append("========================================")
+    # lines.append("========================================")
 
     return "\n".join(lines)
 
