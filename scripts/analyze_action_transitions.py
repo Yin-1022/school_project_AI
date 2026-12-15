@@ -195,16 +195,27 @@ def main():
     )
     parser.add_argument('--root', type=Path)
     parser.add_argument('--out', type=Path)
+    parser.add_argument(
+        '--training-run',
+        choices=['controlled', 'curriculum'],
+        default='controlled',
+    )
 
     args = parser.parse_args()
 
+    suffix = (
+        ''
+        if args.training_run == 'controlled'
+        else f'_{args.training_run}'
+    )
+
     root = args.root or Path(
         f'data/rollouts/rollouts_explicit_attack_v1_rl_v2_'
-        f'{args.reward_version}'
+        f'{args.reward_version}{suffix}'
     )
 
     out = args.out or Path(
-        f'logs/action_transition_analysis_{args.reward_version}'
+        f'logs/action_transition_analysis_{args.reward_version}{suffix}'
     )
 
     episodes, incomplete = build_episodes(
@@ -212,6 +223,7 @@ def main():
     )
 
     print(f'Reward version: {args.reward_version}')
+    print(f'Training run: {args.training_run}')
     print(
         f'Terminal-ended segments: {len(episodes)} | '
         f'rows: {sum(map(len, episodes))} | '

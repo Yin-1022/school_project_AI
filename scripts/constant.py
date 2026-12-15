@@ -37,8 +37,23 @@ POLICY_MODE = "impala"
 # "bc"
 # "impala"
 
-LEARNER_CHECKPOINT_PATH = Path("data/meta/impala_learner_explicit_attack_v1.pt")
-ACTOR_CHECKPOINT_PATH = Path("data/meta/impala_actor_explicit_attack_v1.pt")
+TRAINING_RUN = "curriculum"
+# "controlled"
+# "curriculum"
+
+CHECKPOINT_DIR = (
+    Path("data/meta")
+    if TRAINING_RUN == "controlled"
+    else Path("data/meta") / TRAINING_RUN
+)
+
+LEARNER_CHECKPOINT_PATH = (
+    CHECKPOINT_DIR / "impala_learner_explicit_attack_v1.pt"
+)
+
+ACTOR_CHECKPOINT_PATH = (
+    CHECKPOINT_DIR / "impala_actor_explicit_attack_v1.pt"
+)
 ACTION_SPACE_VERSION = "explicit_attack_v1"
 
 ACTION_MASK_MODE = "rl_v2"
@@ -72,10 +87,15 @@ TIME_COST_PER_SEC = 0.005
 MAX_TIME_COST_PER_STEP = 0.05
 
 if POLICY_MODE in ["bc", "impala"]:
-    ROLLOUT_DIR = Path(
-        f"data/rollouts/rollouts_explicit_attack_v1_"
+    rollout_name = (
+        f"rollouts_explicit_attack_v1_"
         f"{ACTION_MASK_MODE}_{REWARD_VERSION}"
     )
+
+    if TRAINING_RUN != "controlled":
+        rollout_name += f"_{TRAINING_RUN}"
+
+    ROLLOUT_DIR = Path("data/rollouts") / rollout_name
 else:
     ROLLOUT_DIR = Path("data/rollouts/rollouts_rule")
 
