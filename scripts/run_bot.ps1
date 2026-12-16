@@ -3,7 +3,7 @@ param(
     [int]$Episodes = 10,
 
     [ValidateRange(1, 4)]
-    [int]$Level = 1
+    [int]$Level = 1,
 
     [switch]$ShowLog
 )

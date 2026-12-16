@@ -38,9 +38,10 @@ POLICY_MODE = "impala"
 # "bc"
 # "impala"
 
-TRAINING_RUN = "curriculum"
+TRAINING_RUN = "bot_curriculum"
 # "controlled"
 # "curriculum"
+# "bot_curriculum"
 
 CHECKPOINT_DIR = (
     Path("data/meta")
