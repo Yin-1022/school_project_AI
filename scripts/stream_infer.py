@@ -700,6 +700,7 @@ def main(config: ActorConfig):
                 frame_id=frame_id_end,
             )
 
+            info["jump_ready"] = monotonic() >= runtime.jump_ready_at
             action_mask = build_action_mask(
                 decision_state, frame_id_end, info,
                 mode=ACTION_MASK_MODE,
@@ -902,6 +903,8 @@ def main(config: ActorConfig):
                 "ue_att1_end": False,
                 "ue_att2_start": False,
                 "ue_att2_end": False,
+                "ue_att3_start": False,
+                "ue_att3_end": False,
                 "ue_boss_hit_count": 0,
                 "ue_player_hit_count": 0,
                 "ue_boss_damage": 0,
@@ -1080,6 +1083,7 @@ def send_runtime_action(
         "PatrolStep": "PatrolStep_noatt",
         "Attack1": "attack1",
         "Attack2": "attack2",
+        "Attack3": "jumpatt",
     }
 
     payload["action"] = osc_action_map.get(

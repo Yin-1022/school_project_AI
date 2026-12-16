@@ -20,7 +20,7 @@ SEARCH_ACTIONS = {
     "PatrolStep",
 }
 
-ATTACK_ACTIONS = {"Attack1", "Attack2"}
+ATTACK_ACTIONS = {"Attack1", "Attack2", "Attack3"}
 
 BEFORE_AFTER_STATUS_ACTIONS = (
     MOVEMENT_ACTIONS

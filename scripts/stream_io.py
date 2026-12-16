@@ -66,6 +66,11 @@ def append_action_event(
     return event
 
 def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, ground_truth_audit, event_port=12346):
+    def on_jump_event(address, *args):
+        with UE_EVENT_LOCK:
+            event = append_action_event(UE_EVENT_STATE, address.lstrip("/"), args)
+        print(f"[← UE] #{event.command_id} {address} args: {event.payload}")
+
     def on_att1_start(address, *args):
         with UE_EVENT_LOCK:
             event = append_action_event(
@@ -357,6 +362,8 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
     dp.map("/att1end", on_att1_end)
     dp.map("/att2start", on_att2_start)
     dp.map("/att2end", on_att2_end)
+    for address in ("/jumpattstart", "/jumpattend", "/jumpattcd"):
+        dp.map(address, on_jump_event)
     dp.map("/enemy_health", on_boss_hit)
     dp.map("/player_health", on_health_changed)
     dp.map("/player_use_HPitem", on_player_use_hpitem)

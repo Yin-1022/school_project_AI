@@ -25,7 +25,8 @@ def append_rollout_step(buffer, frames, extra, logits, probs, behavior_probs,
                         reward_high, reward_medium, reward_low, done,
                         action_rejected, rejection_reason, map_id,
                         action_mask=None, actor_policy_step=0,
-                        opponent_mode="unknown", bot_level=0):
+                        opponent_mode="unknown", bot_level=0,
+                        ue_att3_start=False, ue_att3_end=False):
     step = {
         "extra": extra.squeeze(0).detach().cpu().numpy(),     # shape (EXTRA_DIM,)
         "logits": logits.squeeze(0).detach().cpu().numpy(),   # shape
@@ -48,6 +49,8 @@ def append_rollout_step(buffer, frames, extra, logits, probs, behavior_probs,
         "ue_att1_end": np.int64(1 if ue_att1_end else 0),
         "ue_att2_start": np.int64(1 if ue_att2_start else 0),
         "ue_att2_end": np.int64(1 if ue_att2_end else 0),
+        "ue_att3_start": np.int64(ue_att3_start),
+        "ue_att3_end": np.int64(ue_att3_end),
         "ue_boss_hit_count": np.int64(ue_boss_hit_count),
         "ue_player_hit_count": np.int64(ue_player_hit_count),
         "ue_boss_damage": np.float32(ue_boss_damage),
@@ -126,6 +129,8 @@ def flush_rollout_buffer(buffer, actor_id, bootstrap_cathe=None):
         "ue_att1_end": np.asarray([x["ue_att1_end"] for x in buffer],dtype=np.int64),
         "ue_att2_start": np.asarray([x["ue_att2_start"] for x in buffer],dtype=np.int64),
         "ue_att2_end": np.asarray([x["ue_att2_end"] for x in buffer],dtype=np.int64),
+        "ue_att3_start": np.asarray([x["ue_att3_start"] for x in buffer], dtype=np.int64),
+        "ue_att3_end": np.asarray([x["ue_att3_end"] for x in buffer], dtype=np.int64),
         "ue_boss_hit_count": np.asarray([x["ue_boss_hit_count"] for x in buffer],dtype=np.int64),
         "ue_player_hit_count": np.asarray([x["ue_player_hit_count"] for x in buffer],dtype=np.int64),
         "ue_boss_damage": np.asarray([x["ue_boss_damage"] for x in buffer],dtype=np.float32),
@@ -301,6 +306,8 @@ def append_cached_step(rollout_buffer, cache, done=0):
         rejection_reason=cache["rejection_reason"],
         opponent_mode=cache.get("opponent_mode", "unknown"),
         bot_level=cache.get("bot_level", 0),
+        ue_att3_start=cache.get("ue_att3_start", False),
+        ue_att3_end=cache.get("ue_att3_end", False),
     )
 
     return rewards

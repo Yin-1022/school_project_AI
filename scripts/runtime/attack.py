@@ -10,6 +10,7 @@ class AttackGuard:
             duration = {
                 "att1": 52/30.0,
                 "att2": 69/30.0,
+                "jumpatt": 0.85,
             }
         self.duration = duration
         self.margin = margin

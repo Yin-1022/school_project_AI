@@ -45,7 +45,7 @@ def compute_reward_v2(cache: dict) -> dict:
 
     low_reward = 0.0
 
-    # Strafe Rejection
+    # Command-specific rejections
     if (
         cache["action_rejected"]
         and cache["rejection_reason"] == "notseeplayer"
@@ -53,7 +53,14 @@ def compute_reward_v2(cache: dict) -> dict:
     ):
         low_reward -= REJECTED_ACTION_PENALTY
 
-    if outcome.get("completed", False):
+    jump_rejected = (
+        action == "Attack3" and cache["action_rejected"]
+        and cache["rejection_reason"] == "jumpatt_cd_rejected"
+    )
+    if jump_rejected:
+        low_reward -= REJECTED_ACTION_PENALTY
+
+    if outcome.get("completed", False) and not jump_rejected:
         # Attack, but didn't deal damage 
         if action in ATTACK_ACTIONS:
             if cache["ue_player_damage"] <= 0:
@@ -72,7 +79,7 @@ def compute_reward_v2(cache: dict) -> dict:
                 low_reward -= SEARCH_LOST_PENALTY
 
     # Action timeout penalty
-    if outcome.get("aborted_reason") in {
+    if not jump_rejected and outcome.get("aborted_reason") in {
         "actstart_timeout",
         "actend_timeout",
     }:

@@ -19,6 +19,8 @@ CD_PATROL = round(0.5 * TARGET_FPS)
 CD_STRAFE = round(0.6 * TARGET_FPS)
 SAME_ACTION_REFIRE_FRAMES = 4
 MAX_SEARCH_TURNS = 4
+ATTACK3_CD_SEC = 10.0
+ATTACK3_RETRY_SEC = 1.0
 CD_STRAFE_REJECT_SEC = 2.0
 CD_EVADE_AFTER_END_SEC = 1.5
 EVADE_END_TIMEOUT_SEC = 8.0
@@ -49,14 +51,17 @@ CHECKPOINT_DIR = (
     else Path("data/meta") / TRAINING_RUN
 )
 
+# Keep legacy BC and rule policies on their original action layout.
+ATTACK3_ENABLED = POLICY_MODE == "impala"
+ACTION_SPACE_VERSION = "explicit_attack_v2" if ATTACK3_ENABLED else "explicit_attack_v1"
+
 LEARNER_CHECKPOINT_PATH = (
-    CHECKPOINT_DIR / "impala_learner_explicit_attack_v1.pt"
+    CHECKPOINT_DIR / f"impala_learner_{ACTION_SPACE_VERSION}.pt"
 )
 
 ACTOR_CHECKPOINT_PATH = (
-    CHECKPOINT_DIR / "impala_actor_explicit_attack_v1.pt"
+    CHECKPOINT_DIR / f"impala_actor_{ACTION_SPACE_VERSION}.pt"
 )
-ACTION_SPACE_VERSION = "explicit_attack_v1"
 
 ACTION_MASK_MODE = "rl_v2"
 # "baseline"
@@ -90,7 +95,7 @@ MAX_TIME_COST_PER_STEP = 0.05
 
 if POLICY_MODE in ["bc", "impala"]:
     rollout_name = (
-        f"rollouts_explicit_attack_v1_"
+        f"rollouts_{ACTION_SPACE_VERSION}_"
         f"{ACTION_MASK_MODE}_{REWARD_VERSION}"
     )
 
@@ -117,6 +122,8 @@ ACTION_ID_TO_NAME: dict[int, str] = {
     10: "Attack1",
     11: "Attack2",
 }
+if ATTACK3_ENABLED:
+    ACTION_ID_TO_NAME[12] = "Attack3"
 
 NUM_ACTIONS = len(ACTION_ID_TO_NAME)
 EXTRA_DIM = 14 + NUM_ACTIONS
@@ -131,6 +138,8 @@ BLOCKING_ACTIONS = {
     "Attack1",
     "Attack2",
 }
+if ATTACK3_ENABLED:
+    BLOCKING_ACTIONS.add("Attack3")
 
 obs_features = {
     "frames": {
@@ -238,6 +247,7 @@ extra_feature_order = [
     "last_action_PatrolStepRight",
     "last_action_Attack1",
     "last_action_Attack2",
+    *(["last_action_Attack3"] if ATTACK3_ENABLED else []),
     "time_since_last_action",
     "hold_active",
     "evade_ready",

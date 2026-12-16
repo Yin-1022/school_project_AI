@@ -8,7 +8,7 @@ ACTION_NAME_TO_ID = {
     for action_id, name in ACTION_ID_TO_NAME.items()
 }
 
-ATTACK_ACTIONS = {"Attack1", "Attack2"}
+ATTACK_ACTIONS = {"Attack1", "Attack2", "Attack3"}.intersection(ACTION_NAME_TO_ID)
 
 def build_action_mask(pol_state, frame_id_end, info, mode="masked"):
     if mode == "rl_v2":
@@ -25,6 +25,11 @@ def build_action_mask(pol_state, frame_id_end, info, mode="masked"):
     if not info.get("visible", 0):
         for action in ATTACK_ACTIONS:
             mask[ACTION_NAME_TO_ID[action]] = False
+
+    if "Attack3" in ACTION_NAME_TO_ID and (
+        not info.get("jump_ready", False) or info.get("strafe_rejection_active", False)
+    ):
+        mask[ACTION_NAME_TO_ID["Attack3"]] = False
 
     if mode == "baseline":
         if not mask.any():
@@ -79,6 +84,9 @@ def build_rl_action_mask(pol_state, frame_id_end, info):
             "Attack2",
         }
 
+        if info.get("jump_ready", False):
+            allowed_actions.add("Attack3")
+
         if phase != "track":
             allowed_actions.update({
                 "SearchTurnLeft",
@@ -107,7 +115,7 @@ def build_rl_action_mask(pol_state, frame_id_end, info):
     if info.get("strafe_rejection_active", False):
         allowed_actions.difference_update({
             "StrafeLeft", "StrafeRight",
-            "Attack1", "Attack2",
+            "Attack1", "Attack2", "Attack3",
         })
 
         if is_ready(pol_state, "SearchTurn", frame_id_end):

@@ -91,6 +91,8 @@ class TransitionTracker:
         att1_end: bool,
         att2_start: bool,
         att2_end: bool,
+        att3_start: bool = False,
+        att3_end: bool = False,
         episode_done: bool,
         episode_result: int,
     ) -> None:
@@ -122,6 +124,10 @@ class TransitionTracker:
             cache["ue_att2_start"] = True
         if att2_end:
             cache["ue_att2_end"] = True
+        if att3_start:
+            cache["ue_att3_start"] = True
+        if att3_end:
+            cache["ue_att3_end"] = True
 
         if episode_done:
             cache["ue_episode_done"] = True
@@ -182,7 +188,10 @@ class TransitionTracker:
         if expected_action is not None:
             if (
                 expected_action.source != ActionSource.POLICY
-                or expected_action.name not in {"StrafeLeft", "StrafeRight"}
+                or expected_action.name not in (
+                    {"Attack3"} if reason == "jumpatt_cd_rejected"
+                    else {"StrafeLeft", "StrafeRight"}
+                )
             ):
                 raise ValueError(
                     f"Invalid rejected action: {expected_action}"

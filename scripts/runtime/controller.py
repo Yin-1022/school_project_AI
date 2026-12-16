@@ -11,6 +11,7 @@ from .adapters.factory import create_adapter
 EXPLICIT_ATTACK_EVENTS = {
     "Attack1": "att1",
     "Attack2": "att2",
+    "Attack3": "jumpatt",
 }
 
 class RuntimeController:
@@ -25,6 +26,7 @@ class RuntimeController:
         self.adapter = create_adapter(model, action_values=action_values)
         self.execution = ExecutionController(persistent_movement=persistent_movement)
         self.attack = AttackGuard()
+        self.jump_ready_at = 0.0
         self.recovery = StuckRecoveryController()
         self.hit_reaction = HitReactionController()
         self.fallback = ActionFallbackController()
@@ -101,7 +103,19 @@ class RuntimeController:
 
         return result
 
-    def on_attack_start(self, attack_type: str, command_id: int | None = None,) -> bool:
+    def on_jump_cd(self, command_id, received_at):
+        from constant import ATTACK3_RETRY_SEC
+
+        state = self.execution.state
+        if (not self.execution.matches_command(command_id)
+                or state.current_action is None or state.current_action.name != "Attack3"
+                or state.jump_started or state.jump_cd_rejected):
+            return False
+        state.jump_cd_rejected = True
+        self.jump_ready_at = max(self.jump_ready_at, received_at + ATTACK3_RETRY_SEC)
+        return True
+
+    def on_attack_start(self, attack_type: str, command_id: int | None = None, *, received_at=None) -> bool:
         if command_id is not None and not self.execution.matches_command(command_id):
             return False
 
@@ -112,10 +126,23 @@ class RuntimeController:
         if expected_attack is not None and expected_attack != attack_type:
             return False
 
+        if attack_type == "jumpatt":
+            state = self.execution.state
+            if (expected_attack != "jumpatt" or command_id is None
+                    or state.jump_started or state.jump_cd_rejected):
+                return False
+
         accepted = self.attack.on_attack_start(
             attack_type,
             command_id=command_id,
         )
+
+        if accepted and attack_type == "jumpatt":
+            from constant import ATTACK3_CD_SEC
+
+            state.jump_started = True
+            start = monotonic() if received_at is None else received_at
+            self.jump_ready_at = start + ATTACK3_CD_SEC
 
         if accepted and expected_attack is not None:
             self.execution.on_action_started()
@@ -205,3 +232,4 @@ class RuntimeController:
         self.hit_reaction.reset()
         self.fallback.reset()
         self.attack.reset()
+        self.jump_ready_at = 0.0

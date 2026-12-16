@@ -163,7 +163,7 @@ def consume_action_events(
     child_events = []
     parent_events = []
     lifecycle = {"actstart", "actrunning", "att1start", "att2start",
-                 "actend", "act_abort", "notseeplayer"}
+                 "jumpattstart", "jumpattcd", "actend", "act_abort", "notseeplayer"}
 
     for event in events:
         if event.command_id in action_buffer.cancelled_ids:
@@ -272,6 +272,7 @@ def _consume_batch(events, runtime, tracker, ground_truth_audit, event_lock):
             "att1end",
             "att2start",
             "att2end",
+            "jumpattstart", "jumpattend", "jumpattcd",
             "timeout",
             "actready",
         }:
@@ -335,8 +336,8 @@ def _consume_batch(events, runtime, tracker, ground_truth_audit, event_lock):
             continue
 
         # Attack End 可能晚於 Action End。
-        if kind in {"att1end", "att2end"}:
-            attack_type = kind[:4]
+        if kind in {"att1end", "att2end", "jumpattend"}:
+            attack_type = kind.removesuffix("end")
 
             accepted = runtime.on_attack_end(
                 attack_type,
@@ -344,7 +345,8 @@ def _consume_batch(events, runtime, tracker, ground_truth_audit, event_lock):
             )
 
             if accepted:
-                record_attack_event(tracker, kind)
+                if kind != "jumpattend" or runtime.execution.matches_command(cid):
+                    record_attack_event(tracker, kind)
                 force_decision = True
 
             continue
@@ -421,12 +423,24 @@ def _consume_batch(events, runtime, tracker, ground_truth_audit, event_lock):
 
                 force_decision = True
 
-        elif kind in {"att1start", "att2start"}:
-            attack_type = kind[:4]
+        elif kind == "jumpattcd":
+            # The UE action stays busy until actend, even for a CD refusal.
+            if runtime.on_jump_cd(cid, event.received_at):
+                tracker.mark_rejected_policy(
+                    expected_action=runtime.execution.state.current_action,
+                    reason="jumpatt_cd_rejected",
+                )
+                with event_lock:
+                    ground_truth_audit.record_failure_signal("jumpatt_cd_rejected", cid)
+                print(f"[execution] #{cid} Attack3 CD rejected, waiting for actend")
+
+        elif kind in {"att1start", "att2start", "jumpattstart"}:
+            attack_type = kind.removesuffix("start")
 
             accepted = runtime.on_attack_start(
                 attack_type,
                 command_id=cid,
+                received_at=event.received_at,
             )
 
             if accepted:
@@ -493,7 +507,12 @@ def _consume_batch(events, runtime, tracker, ground_truth_audit, event_lock):
             force_decision |= rejected
             continue
 
-        if kind == "actend":
+        if runtime.execution.state.jump_cd_rejected is True:
+            result = runtime.execution.abort(ExecutionEndReason.REJECTED)
+            with event_lock:
+                ground_truth_audit.record_action_ended(cid, event.received_at)
+                ground_truth_audit.abort_action("jumpatt_cd_rejected")
+        elif kind == "actend":
             result = runtime.on_action_ended()
 
             if result is not None:
@@ -588,6 +607,8 @@ def record_attack_event(
         att1_end=event_type == "att1end",
         att2_start=event_type == "att2start",
         att2_end=event_type == "att2end",
+        att3_start=event_type == "jumpattstart",
+        att3_end=event_type == "jumpattend",
         episode_done=False,
         episode_result=0,
     )

@@ -28,6 +28,8 @@ class ExecutionState:
     decision_ready: bool = False
     ue_timeout_received: bool = False
     buffer_ready: bool = False
+    jump_started: bool = False
+    jump_cd_rejected: bool = False
 
 
 class ExecutionEndReason(str, Enum):

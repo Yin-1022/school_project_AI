@@ -56,7 +56,7 @@ def main() -> None:
     else:
         raise RuntimeError(
             "Explicit attack checkpoint not found. "
-            "Run migrate_explicit_attack_checkpoint.py first."
+            "Run scripts/migrate_attack3.py first."
         )
         
     pending_items = []
