@@ -88,21 +88,73 @@ class ExecutionController:
 
         return True
 
+    def on_action_ready(
+        self,
+        command_id: int,
+    ) -> bool:
+        if not self.matches_command(command_id):
+            return False
+
+        action = self.state.current_action
+
+        if action is None or action.name not in {
+            "StrafeLeft",
+            "StrafeRight",
+        }:
+            return False
+
+        if self.state.waiting_start:
+            return False
+
+        if self.state.ue_timeout_received:
+            return False
+
+        if self.state.buffer_ready:
+            return False
+
+        self.state.buffer_ready = True
+
+        return True
+
+    def can_prepare_buffer(self) -> bool:
+        action = self.state.current_action
+
+        return (
+            self.retiring_state is None
+            and self.state.busy
+            and not self.state.waiting_start
+            and not self.state.ue_timeout_received
+            and self.state.buffer_ready
+            and action is not None
+            and action.name in {
+                "StrafeLeft",
+                "StrafeRight",
+            }
+        )
+
     def on_action_end(self) -> ExecutionResult | None:
         if not self.state.busy:
-            return
+            return None
+
         action = self.state.current_action
 
         if action is None:
             return None
 
+        reason = (
+            ExecutionEndReason.END_TIMEOUT
+            if self.state.ue_timeout_received
+            else ExecutionEndReason.COMPLETED
+        )
+
         result = ExecutionResult(
             action=action,
-            reason=ExecutionEndReason.COMPLETED,
+            reason=reason,
             command_id=self.state.command_id,
         )
 
         self._clear_current()
+
         return result
 
     def check_timeout(self, now: float | None = None) -> ExecutionResult |None:
@@ -177,6 +229,25 @@ class ExecutionController:
             and self.state.command_id == command_id
         )
 
+    def on_strafe_timeout(
+        self,
+        command_id: int,
+    ) -> bool:
+        if not self.matches_command(command_id):
+            return False
+
+        action = self.state.current_action
+
+        if action is None or action.name not in {
+            "StrafeLeft",
+            "StrafeRight",
+        }:
+            return False
+
+        self.state.ue_timeout_received = True
+
+        return True
+
     def abort(
         self,
         reason: ExecutionEndReason,
@@ -193,6 +264,12 @@ class ExecutionController:
         action = self.state.current_action
         if action is None:
             return None
+
+        if (
+            reason == ExecutionEndReason.INTERRUPTED
+            and self.state.ue_timeout_received
+        ):
+            reason = ExecutionEndReason.END_TIMEOUT
 
         result = ExecutionResult(
             action=action,

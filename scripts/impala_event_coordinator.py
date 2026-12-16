@@ -167,10 +167,13 @@ def consume_action_events(
             "cantmove",
             "strafeleftfail",
             "notseeplayer",
+            "failtoplayer",
             "att1start",
             "att1end",
             "att2start",
             "att2end",
+            "timeout",
+            "actready",
         }:
             trace_latency(
                 "event_consumed",
@@ -199,6 +202,35 @@ def consume_action_events(
                         distance=distance,
                         command_id=cid,
                     )
+
+            continue
+
+        # Target loss is an execution failure, not an initial rejection.
+        # It may arrive after /actend; attribute by ID, never to the
+        # current command implicitly. Do not trigger wall recovery.
+        if kind == "failtoplayer":
+            with event_lock:
+                ground_truth_audit.record_failure_signal(
+                    "failtoplayer", command_id=cid,
+                )
+            continue
+
+        # UE forced a Strafe to terminate.
+        # Keep the action active until actend/act_abort or watchdog.
+        if kind == "timeout":
+            with event_lock:
+                ground_truth_audit.record_failure_signal(
+                    "ue_timeout",
+                    command_id=cid,
+                )
+
+            accepted = runtime.execution.on_strafe_timeout(cid)
+
+            if accepted:
+                print(
+                    f"[execution] #{cid} UE Strafe timeout "
+                    "-> waiting for action end"
+                )
 
             continue
 
@@ -276,6 +308,17 @@ def consume_action_events(
                     ground_truth_audit.record_action_started(
                         cid, event.received_at
                     )
+                force_decision = True
+
+        elif kind == "actready":
+            accepted = runtime.execution.on_action_ready(cid)
+
+            if accepted:
+                print(
+                    f"[execution] #{cid} "
+                    "Strafe action buffer ready"
+                )
+
                 force_decision = True
 
         elif kind in {"att1start", "att2start"}:
@@ -358,9 +401,16 @@ def consume_action_events(
                     ground_truth_audit.record_action_ended(
                         cid, event.received_at
                     )
-                    ground_truth_audit.finish_action(
-                        result.action
-                    )
+
+                    if result.reason == ExecutionEndReason.END_TIMEOUT:
+                        ground_truth_audit.abort_action(
+                            result.reason.value
+                        )
+
+                    else:
+                        ground_truth_audit.finish_action(
+                            result.action
+                        )
 
         else:
             status = parse_status_payload(event.payload)
@@ -377,8 +427,12 @@ def consume_action_events(
 
             if result is not None:
                 with event_lock:
+                    ground_truth_audit.record_action_ended(
+                        cid, event.received_at
+                    )
+
                     ground_truth_audit.abort_action(
-                        "interrupted"
+                        result.reason.value
                     )
 
         if result is not None:

@@ -96,6 +96,8 @@ class EpisodeMetrics:
     unattributed_player_damage_to_boss: float = 0.0
     attributed_boss_damage_to_player: float = 0.0
     attributed_player_damage_to_boss: float = 0.0
+    runtime_reward_damage_dealt: float = 0.0
+    runtime_reward_damage_taken: float = 0.0
 
     boss_damage_to_player_raw: float = 0.0
     player_damage_to_boss_raw: float = 0.0
@@ -173,6 +175,7 @@ class EpisodeMetrics:
             self.policy_dispatches += 1
             self.dispatched_overrides += int(overridden)
 
+
     def record_transition(
         self,
         *,
@@ -188,6 +191,14 @@ class EpisodeMetrics:
             player_hits_on_boss=cache["ue_boss_hit_count"],
             boss_damage_to_player=cache["ue_player_damage"],
             player_damage_to_boss=cache["ue_boss_damage"],
+        )
+
+        # Accumulate runtime damage included in the reward.
+        self.runtime_reward_damage_dealt += float(
+            cache.get("runtime_damage_dealt", 0.0)
+        )
+        self.runtime_reward_damage_taken += float(
+            cache.get("runtime_damage_taken", 0.0)
         )
 
         command_id = cache.get("command_id")
@@ -282,6 +293,78 @@ class EpisodeMetrics:
 
             "action_counts": dict(self.action_counts),
             "policy_decisions": self.build_policy_summary(),
+            "reward_damage_audit": self.build_reward_damage_audit(),
+        }
+
+
+    def build_reward_damage_audit(self) -> dict:
+        raw_dealt = self.boss_damage_to_player_raw
+        raw_taken = self.player_damage_to_boss_raw
+
+        attributed_dealt = self.attributed_boss_damage_to_player
+        attributed_taken = self.attributed_player_damage_to_boss
+
+        runtime_dealt = self.runtime_reward_damage_dealt
+        runtime_taken = self.runtime_reward_damage_taken
+
+        reward_dealt = attributed_dealt + runtime_dealt
+        reward_taken = attributed_taken + runtime_taken
+
+        # Keep signed differences to detect overcounting.
+        excluded_dealt = raw_dealt - reward_dealt
+        excluded_taken = raw_taken - reward_taken
+
+        coverage_dealt = (
+            reward_dealt / raw_dealt
+            if raw_dealt > 0.0
+            else None
+        )
+
+        coverage_taken = (
+            reward_taken / raw_taken
+            if raw_taken > 0.0
+            else None
+        )
+
+        expected_medium = None
+        medium_difference = None
+        medium_consistent = None
+
+        if self.player_max_hp > 0 and self.boss_max_hp > 0:
+            expected_medium = (
+                reward_dealt / self.player_max_hp
+                - reward_taken / self.boss_max_hp
+            )
+
+            medium_difference = (
+                self.medium_reward_total - expected_medium
+            )
+
+            medium_consistent = abs(medium_difference) <= 1e-5
+
+        return {
+            "raw_damage_dealt": raw_dealt,
+            "raw_damage_taken": raw_taken,
+
+            "attributed_damage_dealt": attributed_dealt,
+            "attributed_damage_taken": attributed_taken,
+
+            "runtime_damage_dealt": runtime_dealt,
+            "runtime_damage_taken": runtime_taken,
+
+            "reward_damage_dealt": reward_dealt,
+            "reward_damage_taken": reward_taken,
+
+            "excluded_damage_dealt": excluded_dealt,
+            "excluded_damage_taken": excluded_taken,
+
+            "coverage_dealt": coverage_dealt,
+            "coverage_taken": coverage_taken,
+
+            "expected_medium_reward": expected_medium,
+            "actual_medium_reward": self.medium_reward_total,
+            "medium_reward_difference": medium_difference,
+            "medium_reward_consistent": medium_consistent,
         }
 
     def build_policy_summary(self):
@@ -324,6 +407,71 @@ def attribute_combat_events(
         event_audit.unattributed_boss_hits_on_player += player_hit_count
         event_audit.unattributed_player_damage_to_boss += boss_damage
         event_audit.unattributed_boss_damage_to_player += player_damage
+
+
+def format_reward_damage_audit(audit: dict) -> str:
+    def format_coverage(value):
+        if value is None:
+            return "N/A"
+        return f"{value:.2%}"
+
+    def format_value(value):
+        if value is None:
+            return "N/A"
+        return f"{value:+.4f}"
+
+    consistent = audit["medium_reward_consistent"]
+
+    if consistent is None:
+        status = "N/A"
+    else:
+        status = "PASS" if consistent else "WARNING"
+
+    return (
+        "\n========== Reward Damage Audit ==========\n"
+
+        "  Policy Attributed Damage:\n"
+        f"    Boss -> Player: "
+        f"{audit['attributed_damage_dealt']:.2f}\n"
+        f"    Player -> Boss: "
+        f"{audit['attributed_damage_taken']:.2f}\n"
+
+        "  Runtime Reward Damage:\n"
+        f"    Boss -> Player: "
+        f"{audit['runtime_damage_dealt']:.2f}\n"
+        f"    Player -> Boss: "
+        f"{audit['runtime_damage_taken']:.2f}\n"
+
+        "  Total Reward Damage:\n"
+        f"    Boss -> Player: "
+        f"{audit['reward_damage_dealt']:.2f}\n"
+        f"    Player -> Boss: "
+        f"{audit['reward_damage_taken']:.2f}\n"
+
+        "  Excluded Damage (Raw - Reward):\n"
+        f"    Boss -> Player: "
+        f"{audit['excluded_damage_dealt']:+.2f}\n"
+        f"    Player -> Boss: "
+        f"{audit['excluded_damage_taken']:+.2f}\n"
+
+        "  Reward Damage Coverage:\n"
+        f"    Dealt: "
+        f"{format_coverage(audit['coverage_dealt'])}\n"
+        f"    Taken: "
+        f"{format_coverage(audit['coverage_taken'])}\n"
+
+        "  Medium Reward Consistency:\n"
+        f"    Expected: "
+        f"{format_value(audit['expected_medium_reward'])}\n"
+        f"    Actual: "
+        f"{format_value(audit['actual_medium_reward'])}\n"
+        f"    Difference: "
+        f"{format_value(audit['medium_reward_difference'])}\n"
+        f"    Status: {status}\n"
+
+        "========================================\n"
+    )
+
 
 def format_summary(summary: dict) -> str:
     return (
@@ -379,6 +527,7 @@ def format_summary(summary: dict) -> str:
         f"    Damage Dealt (Boss -> Player): {summary['normalized_damage_dealt']:.4f} | \n"
         f"    Damage Taken (Player -> Boss): {summary['normalized_damage_taken']:.4f} | \n"
         f"    Net Damage (Dealt - Taken): {summary['normalized_damage_net']:.4f} | \n"
+        f"{format_reward_damage_audit(summary['reward_damage_audit'])}"
         # "====================================="
         # "\nReward Comparison:\n"
         # f"  Active Damage-based Medium: "

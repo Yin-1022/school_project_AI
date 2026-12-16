@@ -285,6 +285,19 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
             f"args: {event.payload}"
         )
 
+    def on_act_ready(address, *args):
+        with UE_EVENT_LOCK:
+            event = append_action_event(
+                UE_EVENT_STATE,
+                "actready",
+                args,
+            )
+
+        print(
+            f"[← UE] #{event.command_id} "
+            f"Action buffer ready! args: {event.payload}"
+        )
+
     def on_notseeplayer(address, *args):
         with UE_EVENT_LOCK:
             event = append_action_event(
@@ -304,6 +317,29 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
             )
                       
         print(f"[← UE] #{event.command_id} Strafe left failed! args: {event.payload}")
+
+    def on_failtoplayer(address, *args):
+        # UE may send an accumulated ID list. Only the final ID
+        # identifies this notification (same convention as other events).
+        with UE_EVENT_LOCK:
+            event = append_action_event(
+                UE_EVENT_STATE, "failtoplayer", args,
+            )
+
+        print(f"[← UE] #{event.command_id} Strafe target unavailable! args: {event.payload}")
+
+    def on_timeout(address, *args):
+        with UE_EVENT_LOCK:
+            event = append_action_event(
+                UE_EVENT_STATE,
+                "timeout",
+                args,
+            )
+
+        print(
+            f"[← UE] #{event.command_id} "
+            f"Action timeout! args: {event.payload}"
+        )
 
     def on_map1(address, *args):
         with UE_EVENT_LOCK:
@@ -336,7 +372,10 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
     dp.map("/actabort", on_act_abort)
     dp.map("/cantmove", on_cantmove)
     dp.map("/notseeplayer", on_notseeplayer)
+    dp.map("/failtoplayer", on_failtoplayer)
     dp.map("/strafeleftfail", on_strafeleftfail)
+    dp.map("/actready", on_act_ready)
+    dp.map("/timeout", on_timeout)
     dp.map("/map1", on_map1)
     dp.map("/cavemap", on_cavemap)
     dp.set_default_handler(on_fallback)

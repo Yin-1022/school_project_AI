@@ -37,7 +37,8 @@ from constant import (
     CD_EVADE_AFTER_END_SEC,
     EVADE_END_TIMEOUT_SEC,
     ATOMIC_END_TIMEOUT_SEC,
-    MIN_PATROL_COMMIT_SEC
+    MIN_PATROL_COMMIT_SEC,
+    STRAFE_END_TIMEOUT_SEC,
 )
 from behavior_policy import compute_behavior_probs
 from episode_metrics import EpisodeEventAudit, PendingCombatEvents
@@ -344,12 +345,19 @@ def main(config: ActorConfig):
             # Execution Timeout
             current_action = runtime.execution.state.current_action
 
-            runtime.execution.end_timeout = (
-                EVADE_END_TIMEOUT_SEC
+            action_name = (
+                current_action.name
                 if current_action is not None
-                and current_action.name == "EvadeBack"
-                else ATOMIC_END_TIMEOUT_SEC
+                else None
             )
+
+            if action_name == "EvadeBack":
+                runtime.execution.end_timeout = EVADE_END_TIMEOUT_SEC
+            elif action_name in {"StrafeLeft", "StrafeRight"}:
+                runtime.execution.end_timeout = STRAFE_END_TIMEOUT_SEC
+            else:
+                runtime.execution.end_timeout = ATOMIC_END_TIMEOUT_SEC
+
             timeout_result = runtime.tick(now=now)
 
             if timeout_result is not None:

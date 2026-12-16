@@ -26,6 +26,8 @@ class ExecutionState:
     command_id: int | None = None
     last_running_at: float | None = None
     decision_ready: bool = False
+    ue_timeout_received: bool = False
+    buffer_ready: bool = False
 
 
 class ExecutionEndReason(str, Enum):

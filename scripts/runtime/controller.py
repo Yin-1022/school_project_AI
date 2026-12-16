@@ -96,6 +96,9 @@ class RuntimeController:
         if result.reason == ExecutionEndReason.COMPLETED:
             self.recovery.on_action_finished(result.action)
 
+        elif result.reason == ExecutionEndReason.END_TIMEOUT:
+            self.recovery.on_action_failed(result)
+
         return result
 
     def on_attack_start(self, attack_type: str, command_id: int | None = None,) -> bool:
