@@ -48,7 +48,11 @@ class StrafeActionBuffer:
         record = audit.find_command_record(p.parent_id)
         if record is None:
             raise RuntimeError("Buffered Strafe record missing")
-        if record.aborted_reason is not None or "ue_timeout" in record.failure_signals:
+        if (
+            record.aborted_reason is not None
+            or "ue_timeout" in record.failure_signals
+            or "cantmove" in record.failure_signals
+        ):
             self.cancel()
         elif record.completed and p.awaiting_since is None:
             p.awaiting_since = monotonic() if now is None else now

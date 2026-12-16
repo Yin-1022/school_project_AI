@@ -1,0 +1,3146 @@
+(lvl1 bot 測試的episode 6)
+[motion] motion=0.00548 gate=0.006 stop=1
+[t=00007] presence=0.12 raw=0 stable=0 streak=(0,1) | raw_pred=move(0.65) effective_pred=none none_prob=0.04 visible=0 phase=track hint=center motion=0.0055 → proposed_action=PatrolStepRight(0.35) final_action=PatrolStepRight fire@9 hold_until=11 topk=[('SearchTurnRight', 0.5615265965461731), ('PatrolStepRight', 0.35437947511672974), ('SearchTurnLeft', 0.05161971598863602)]
+[→ UE] #631 PatrolStep_noatt, 50.0, after_id=0
+[execution] sent PatrolStepRight, waiting for /actstart
+[← UE] #631 Action start! args: ()
+[GT] #631 visible=True, distance=848.42
+[motion] motion=0.04192 gate=0.006 stop=0
+[motion] motion=0.05979 gate=0.006 stop=0
+[motion] motion=0.04426 gate=0.006 stop=0
+direction=right
+[← UE] #631 Action running
+[motion] motion=0.04914 gate=0.006 stop=0
+direction=right
+[t=00022] presence=0.75 raw=1 stable=1 streak=(1,0) | raw_pred=move(0.74) effective_pred=move none_prob=0.01 visible=1 phase=track hint=right motion=0.0491 → proposed_action=StrafeRight(0.93) final_action=StrafeRight fire@24 hold_until=26 topk=[('StrafeRight', 0.9321346879005432), ('Advance', 0.024188300594687462), ('Attack2', 0.019966814666986465)]
+[→ UE] #632 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #631 Action aborted! args: (True, 842.6250610351562)
+[motion] motion=0.05133 gate=0.006 stop=0
+direction=right
+[execution] #631 PatrolStep superseded
+[← UE] #632 Action start! args: ()
+[GT] #632 visible=True, distance=714.78
+[motion] motion=0.05330 gate=0.006 stop=0
+direction=right
+[motion] motion=0.05667 gate=0.006 stop=0
+direction=right
+[motion] motion=0.07546 gate=0.006 stop=0
+direction=right
+[motion] motion=0.13714 gate=0.006 stop=0
+direction=right
+[← UE] #632 Action buffer ready! args: ()
+[execution] #632 Strafe action buffer ready
+[motion] motion=0.09853 gate=0.006 stop=0
+direction=right
+[t=00035] presence=0.74 raw=1 stable=1 streak=(7,0) | raw_pred=move(0.67) effective_pred=move none_prob=0.02 visible=1 phase=track hint=right motion=0.0985 → proposed_action=StrafeRight(0.75) final_action=StrafeRight fire@37 hold_until=39 topk=[('StrafeRight', 0.7507495284080505), ('Advance', 0.09461283683776855), ('Attack2', 0.09307991713285446)]
+[→ UE] #633 StrafeRight_noatt, 0.0, after_id=632
+[buffer] #633 reserved after #632
+[GT] #632 visible=True, distance=383.05[← UE] #632 Action end! args: ()
+
+[motion] motion=0.06846 gate=0.006 stop=0
+direction=center
+[execution] #632 StrafeRight completed
+[motion] motion=0.07547 gate=0.006 stop=0
+direction=center
+[← UE] #633 Action start! args: ()
+[GT] #633 visible=True, distance=405.81
+[buffer] #633 activated
+[motion] motion=0.05153 gate=0.006 stop=0
+direction=center
+[motion] motion=0.05146 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07043 gate=0.006 stop=0
+direction=center
+[← UE] #633 Action buffer ready! args: ()
+[execution] #633 Strafe action buffer ready
+[motion] motion=0.07024 gate=0.006 stop=0
+direction=center
+[t=00053] presence=0.66 raw=1 stable=1 streak=(13,0) | raw_pred=move(0.50) effective_pred=move none_prob=0.04 visible=1 phase=track hint=center motion=0.0702 → proposed_action=Advance(0.12) final_action=Advance fire@55 hold_until=57 topk=[('StrafeRight', 0.694261372089386), ('Advance', 0.1192089095711708), ('Attack2', 0.10325998067855835)]
+[→ UE] #634 advance_noatt, 0.0, after_id=633
+[buffer] #634 reserved after #633
+[motion] motion=0.07048 gate=0.006 stop=0
+direction=center
+[GT] #633 visible=True, distance=502.07
+[← UE] #633 Action end! args: ()
+[execution] #633 StrafeRight completed
+[motion] motion=0.06591 gate=0.006 stop=0
+direction=center
+[← UE] #634 Action start! args: ()
+[GT] #634 visible=True, distance=541.18
+[buffer] #634 activated
+[motion] motion=0.03660 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02887 gate=0.006 stop=0
+direction=center
+[← UE] #634 Action running
+[motion] motion=0.04982 gate=0.006 stop=0
+direction=center
+[motion] motion=0.05397 gate=0.006 stop=0
+direction=center
+[t=00072] presence=0.99 raw=1 stable=1 streak=(19,0) | raw_pred=move(0.61) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.0540 → proposed_action=Advance(0.40) final_action=Advance fire@74 hold_until=76 topk=[('Advance', 0.4007774293422699), ('Attack2', 0.34042519330978394), ('Attack1', 0.15168467164039612)]
+[→ UE] #635 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #634 Action aborted! args: (True, 760.558349609375)
+[execution] #634 Advance superseded
+[motion] motion=0.05916 gate=0.006 stop=0
+direction=center
+[motion] motion=0.06473 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07318 gate=0.006 stop=0
+direction=center
+[← UE] #635 Action running
+[motion] motion=0.07352 gate=0.006 stop=0
+direction=center
+[t=00081] presence=1.00 raw=1 stable=1 streak=(23,0) | raw_pred=move(0.63) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.0735 → proposed_action=Advance(0.39) final_action=Advance fire@83 hold_until=85 topk=[('Advance', 0.3943014144897461), ('Attack2', 0.3635822832584381), ('Attack1', 0.14013156294822693)]
+[→ UE] #636 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #635 Action aborted! args: (True, 739.0238037109375)
+[execution] #635 Advance superseded
+[motion] motion=0.06623 gate=0.006 stop=0
+direction=center
+[motion] motion=0.05682 gate=0.006 stop=0
+direction=center
+[← UE] #636 Action running
+[motion] motion=0.05941 gate=0.006 stop=0
+direction=center
+[t=00091] presence=0.94 raw=1 stable=1 streak=(26,0) | raw_pred=move(0.62) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0594 → proposed_action=Attack1(0.15) final_action=Attack1 fire@93 hold_until=95 topk=[('Advance', 0.3992542326450348), ('Attack2', 0.34918537735939026), ('Attack1', 0.14749716222286224)]
+[→ UE] #637 attack1, 0.0, after_id=0
+[execution] sent Attack1, waiting for /actstart
+[← UE] #636 Action aborted! args: (False, 768.3565673828125)
+[execution] #636 Advance superseded
+[← UE] #637 Action start! args: ()
+[GT] #637 visible=False, distance=181.62
+[motion] motion=0.06800 gate=0.006 stop=0
+direction=center
+[← UE] #637Boss普攻開始！args: ()
+
+[motion] motion=0.07540 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07311 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00095, skip new inference
+[motion] motion=0.06158 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00099, skip new inference
+[motion] motion=0.04394 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00103, skip new inference
+[motion] motion=0.02073 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00107, skip new inference
+[motion] motion=0.01217 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00111, skip new inference
+[motion] motion=0.00420 gate=0.006 stop=1
+direction=left
+[decision freeze] attack_active=1 at t=00115, skip new inference
+[motion] motion=0.00489 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00119, skip new inference
+[motion] motion=0.01688 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=00123, skip new inference
+[← UE] #637 Boss普攻結束！args: ()
+
+[GT] #637 visible=False, distance=203.92
+[← UE] #637 Action end! args: ()
+[motion] motion=0.05382 gate=0.006 stop=0
+direction=center
+[execution] #637 Attack1 completed
+[motion] motion=0.07115 gate=0.006 stop=0
+direction=center
+[t=00127] presence=1.00 raw=1 stable=1 streak=(1,0) | raw_pred=move(0.50) effective_pred=move none_prob=0.00 visible=1 phase=track hint=center motion=0.0711 → proposed_action=Attack2(0.28) final_action=Attack2 fire@129 hold_until=131 topk=[('Advance', 0.30540138483047485), ('Attack2', 0.27625903487205505), ('StrafeRight', 0.12419434636831284)]
+[→ UE] #638 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #638 Action start! args: ()
+[GT] #638 visible=False, distance=203.92
+[← UE] #638 Boss技能1開始！args: ()
+
+[motion] motion=0.09672 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00131, skip new inference
+[motion] motion=0.05422 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00135, skip new inference
+[motion] motion=0.02237 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00139, skip new inference
+[motion] motion=0.02050 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00143, skip new inference
+[motion] motion=0.03216 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00147, skip new inference
+[motion] motion=0.01659 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00151, skip new inference
+[motion] motion=0.00766 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00155, skip new inference
+[motion] motion=0.00407 gate=0.006 stop=1
+direction=left
+[decision freeze] attack_active=1 at t=00159, skip new inference
+[motion] motion=0.00378 gate=0.006 stop=1
+direction=left
+[decision freeze] attack_active=1 at t=00163, skip new inference
+[motion] motion=0.00373 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00167, skip new inference
+[motion] motion=0.00372 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00171, skip new inference
+[← UE] #638 Boss技能1結束！args: ()
+
+[GT] #638 visible=False, distance=78.78
+[← UE] #638 Action end! args: ()
+[motion] motion=0.00373 gate=0.006 stop=1
+[execution] #638 Attack2 completed
+[motion] motion=0.00373 gate=0.006 stop=1
+[t=00175] presence=0.13 raw=0 stable=0 streak=(0,3) | raw_pred=move(0.57) effective_pred=none none_prob=0.02 visible=0 phase=reacq hint=left motion=0.0037 → proposed_action=SearchTurnLeft(0.93) final_action=SearchTurnLeft fire@177 hold_until=179 topk=[('SearchTurnLeft', 0.9306671023368835), ('PatrolStepLeft', 0.0614834800362587), ('SearchTurnRight', 0.007654176559299231)]
+[→ UE] #639 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[← UE] #639 Action start! args: ()
+[GT] #639 visible=False, distance=78.78
+[motion] motion=0.00374 gate=0.006 stop=1
+[← UE] Boss受傷！ Hp=480.0, damage=20.0
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+
+[motion] motion=0.10507 gate=0.006 stop=0
+[UE event] boss hit x 1
+[motion] motion=0.07342 gate=0.006 stop=0
+direction=left
+[motion] motion=0.01560 gate=0.006 stop=0
+direction=left
+[motion] motion=0.01321 gate=0.006 stop=0
+direction=center
+[GT] #639 visible=False, distance=78.78
+[← UE] #639 Action end! args: ()
+[execution] #639 SearchTurn completed
+[motion] motion=0.00607 gate=0.006 stop=0
+direction=center
+[t=00198] presence=0.47 raw=0 stable=1 streak=(0,0) | raw_pred=move(0.64) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.0061 → proposed_action=StrafeLeft(0.65) final_action=StrafeLeft fire@200 hold_until=202 topk=[('StrafeLeft', 0.6490200757980347), ('StrafeRight', 0.20845603942871094), ('EvadeBack', 0.12119786441326141)]
+[→ UE] #640 StrafeLeft_noatt, 0.0, after_id=0
+[execution] sent StrafeLeft, waiting for /actstart
+[motion] motion=0.00510 gate=0.006 stop=1
+direction=center
+[← UE] #640 Strafe rejected: player not seen! args: ()
+[execution] StrafeLeft rejected -> runtime fallback pending
+[motion] motion=0.00431 gate=0.006 stop=1
+direction=center
+[→ UE] #641 advance_noatt, 0.0, after_id=0
+[← UE] #640 Action aborted! args: (False, 887.6904907226562)
+[OSC stale] #640 act_abort, current=#641
+[← UE] #641 Action start! args: ()
+[GT] #641 visible=False, distance=78.78
+[motion] motion=0.00404 gate=0.006 stop=1
+[motion] motion=0.00403 gate=0.006 stop=1
+[motion] motion=0.01368 gate=0.006 stop=0
+[motion] motion=0.04761 gate=0.006 stop=0
+[← UE] #641 Action running
+[motion] motion=0.07051 gate=0.006 stop=0
+direction=center
+[t=00214] presence=0.99 raw=1 stable=1 streak=(0,0) | raw_pred=move(0.75) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0705 → proposed_action=EvadeBack(0.66) final_action=EvadeBack fire@216 hold_until=218 topk=[('EvadeBack', 0.6605929136276245), ('Advance', 0.33940067887306213), ('SearchTurnLeft', 5.193492597754812e-06)]
+[→ UE] #642 EvadeBack, 0.0, after_id=0
+[execution] sent EvadeBack, waiting for /actstart
+[← UE] #641 Action aborted! args: (False, 887.6904907226562)
+[motion] motion=0.07378 gate=0.006 stop=0
+direction=center
+[execution] #641 Advance superseded
+[motion] motion=0.07640 gate=0.006 stop=0
+direction=center
+[← UE] #642 Action start! args: ()
+[motion] motion=0.06427 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02367 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00595 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00767 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03843 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07414 gate=0.006 stop=0
+direction=center
+[GT] #642 visible=False, distance=73.93[← UE] #642 Action end! args: ()
+
+[motion] motion=0.07574 gate=0.006 stop=0
+direction=center
+[execution] #642 EvadeBack completed
+[motion] motion=0.07355 gate=0.006 stop=0
+direction=center
+[t=00244] presence=1.00 raw=1 stable=1 streak=(4,0) | raw_pred=move(0.77) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0736 → proposed_action=Attack2(0.32) final_action=Attack2 fire@246 hold_until=248 topk=[('Advance', 0.35400867462158203), ('Attack2', 0.31843405961990356), ('Attack1', 0.13948693871498108)]
+[→ UE] #643 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #643 Action start! args: ()
+[GT] #643 visible=False, distance=75.74
+[← UE] #643 Boss技能1開始！args: ()
+
+[motion] motion=0.04678 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03904 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00248, skip new inference
+[motion] motion=0.00851 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00251, skip new inference
+[motion] motion=0.00523 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00255, skip new inference
+[motion] motion=0.00462 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00259, skip new inference
+[motion] motion=0.00414 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00263, skip new inference
+[motion] motion=0.00405 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00267, skip new inference
+[motion] motion=0.00404 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00271, skip new inference
+[motion] motion=0.00406 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00275, skip new inference
+[motion] motion=0.00436 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00279, skip new inference
+[← UE] Boss受傷！ Hp=460.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.01257 gate=0.006 stop=0
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00283, skip new inference
+[motion] motion=0.02533 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00287, skip new inference
+[← UE] #643 Boss技能1結束！args: ()
+
+[GT] #643 visible=False, distance=75.73
+[← UE] #643 Action end! args: ()
+[motion] motion=0.02028 gate=0.006 stop=0
+direction=left
+[execution] #643 Attack2 completed
+[motion] motion=0.01584 gate=0.006 stop=0
+direction=left
+[t=00291] presence=0.34 raw=0 stable=1 streak=(0,2) | raw_pred=move(0.59) effective_pred=move none_prob=0.04 visible=1 phase=track hint=left motion=0.0158 → proposed_action=StrafeLeft(0.68) final_action=StrafeLeft fire@293 hold_until=295 topk=[('StrafeLeft', 0.6848390102386475), ('EvadeBack', 0.21066124737262726), ('StrafeRight', 0.0585193857550621)]
+[→ UE] #644 StrafeLeft_noatt, 0.0, after_id=0
+[execution] sent StrafeLeft, waiting for /actstart
+[← UE] #644 Strafe rejected: player not seen! args: ()
+[execution] StrafeLeft rejected -> runtime fallback pending
+[motion] motion=0.01193 gate=0.006 stop=0
+direction=left
+[→ UE] #645 advance_noatt, 0.0, after_id=0
+[← UE] #644 Action aborted! args: (False, 887.6904907226562)
+[motion] motion=0.01106 gate=0.006 stop=0
+direction=left
+[OSC stale] #644 act_abort, current=#645
+[← UE] #645 Action start! args: ()
+[GT] #645 visible=False, distance=75.73
+[motion] motion=0.01118 gate=0.006 stop=0
+direction=left
+[motion] motion=0.01105 gate=0.006 stop=0
+direction=left
+[motion] motion=0.00857 gate=0.006 stop=0
+direction=left
+[motion] motion=0.01806 gate=0.006 stop=0
+direction=center
+[motion] motion=0.04770 gate=0.006 stop=0
+direction=center
+[← UE] #645 Action running
+[motion] motion=0.06260 gate=0.006 stop=0
+direction=center
+[t=00310] presence=0.99 raw=1 stable=1 streak=(2,0) | raw_pred=move(0.74) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0626 → proposed_action=EvadeBack(0.67) final_action=EvadeBack fire@312 hold_until=314 topk=[('EvadeBack', 0.6694389581680298), ('Advance', 0.33054789900779724), ('SearchTurnLeft', 1.1016932148777414e-05)]
+[→ UE] #646 EvadeBack, 0.0, after_id=0
+[execution] sent EvadeBack, waiting for /actstart
+[← UE] #645 Action aborted! args: (False, 887.6904907226562)
+[motion] motion=0.06525 gate=0.006 stop=0
+direction=center
+[execution] #645 Advance superseded
+[motion] motion=0.06813 gate=0.006 stop=0
+direction=center
+[← UE] #646 Action start! args: ()
+[motion] motion=0.07189 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03454 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00568 gate=0.006 stop=1
+direction=right
+[motion] motion=0.00480 gate=0.006 stop=1
+direction=center
+[motion] motion=0.01157 gate=0.006 stop=0
+direction=center
+[motion] motion=0.04451 gate=0.006 stop=0
+direction=center
+[motion] motion=0.06804 gate=0.006 stop=0
+direction=center
+[motion] motion=0.06650 gate=0.006 stop=0
+direction=center
+[GT] #646 visible=True, distance=93.22
+[← UE] #646 Action end! args: ()
+[execution] #646 EvadeBack completed
+[motion] motion=0.06363 gate=0.006 stop=0
+direction=center
+[t=00347] presence=0.99 raw=1 stable=1 streak=(5,0) | raw_pred=move(0.73) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0636 → proposed_action=Advance(0.35) final_action=Advance fire@349 hold_until=351 topk=[('Advance', 0.35184529423713684), ('Attack2', 0.31048882007598877), ('Attack1', 0.14038294553756714)]
+[→ UE] #647 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #647 Action start! args: ()
+[GT] #647 visible=True, distance=100.50
+[motion] motion=0.04352 gate=0.006 stop=0
+direction=right
+[motion] motion=0.03032 gate=0.006 stop=0
+direction=right
+[motion] motion=0.05854 gate=0.006 stop=0
+direction=right
+[← UE] #647 Action running
+[motion] motion=0.06196 gate=0.006 stop=0
+direction=center
+[t=00362] presence=1.00 raw=1 stable=1 streak=(9,0) | raw_pred=move(0.71) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0620 → proposed_action=Attack2(0.35) final_action=Attack2 fire@364 hold_until=366 topk=[('Advance', 0.3998221755027771), ('Attack2', 0.34756290912628174), ('Attack1', 0.1492612063884735)]
+[→ UE] #648 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #647 Action aborted! args: (False, 852.4259643554688)
+[motion] motion=0.06432 gate=0.006 stop=0
+direction=center
+[execution] #647 Advance superseded
+[← UE] #648 Action start! args: ()
+[GT] #648 visible=False, distance=373.13
+[motion] motion=0.06776 gate=0.006 stop=0
+direction=center
+[← UE] #648 Boss技能1開始！args: ()
+
+[motion] motion=0.06926 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07094 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00366, skip new inference
+[motion] motion=0.06769 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00367, skip new inference
+[motion] motion=0.03251 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00371, skip new inference
+[motion] motion=0.00830 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00375, skip new inference
+[motion] motion=0.04147 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00379, skip new inference
+[motion] motion=0.04931 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00383, skip new inference
+[motion] motion=0.00386 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00387, skip new inference
+[motion] motion=0.00376 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00391, skip new inference
+[motion] motion=0.00372 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00395, skip new inference
+[motion] motion=0.00368 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00399, skip new inference
+[motion] motion=0.00366 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00403, skip new inference
+[← UE] #648 Boss技能1結束！args: ()
+
+[GT] #648 visible=False, distance=1229.54
+[← UE] #648 Action end! args: ()
+[motion] motion=0.00367 gate=0.006 stop=1
+[execution] #648 Attack2 completed
+[motion] motion=0.00367 gate=0.006 stop=1
+[t=00408] presence=0.08 raw=0 stable=0 streak=(0,4) | raw_pred=move(0.65) effective_pred=none none_prob=0.05 visible=0 phase=reacq hint=center motion=0.0037 → proposed_action=SearchTurnLeft(0.32) final_action=SearchTurnLeft fire@410 hold_until=412 topk=[('SearchTurnRight', 0.43915146589279175), ('SearchTurnLeft', 0.3165740668773651), ('PatrolStepLeft', 0.16303355991840363)]
+[→ UE] #649 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[← UE] #649 Action start! args: ()
+[GT] #649 visible=False, distance=1315.33
+[motion] motion=0.00368 gate=0.006 stop=1
+[motion] motion=0.00370 gate=0.006 stop=1
+[motion] motion=0.05627 gate=0.006 stop=0
+[motion] motion=0.09796 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01775 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00400 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00348 gate=0.006 stop=1
+direction=center
+[GT] #649 visible=True, distance=1738.62
+[← UE] #649 Action end! args: ()
+[execution] #649 SearchTurn completed
+[motion] motion=0.00349 gate=0.006 stop=1
+direction=center
+[t=00434] presence=0.47 raw=0 stable=1 streak=(0,0) | raw_pred=move(0.58) effective_pred=move none_prob=0.04 visible=1 phase=track hint=center motion=0.0035 → proposed_action=StrafeLeft(0.64) final_action=StrafeLeft fire@436 hold_until=438 topk=[('StrafeLeft', 0.6392806172370911), ('StrafeRight', 0.210392028093338), ('EvadeBack', 0.13153411448001862)]
+[→ UE] #650 StrafeLeft_noatt, 0.0, after_id=0
+[execution] sent StrafeLeft, waiting for /actstart
+[motion] motion=0.00349 gate=0.006 stop=1
+[← UE] #650 Action start! args: ()
+[GT] #650 visible=True, distance=1738.62
+direction=center
+[motion] motion=0.00350 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00348 gate=0.006 stop=1
+direction=center
+[motion] motion=0.13881 gate=0.006 stop=0
+direction=center
+[← UE] #650 Action buffer ready! args: ()
+[execution] #650 Strafe action buffer ready
+[motion] motion=0.13956 gate=0.006 stop=0
+direction=center
+[GT] #650 visible=False, distance=1379.06[← UE] #650 Action end! args: ()
+
+[execution] #650 StrafeLeft completed
+[motion] motion=0.11030 gate=0.006 stop=0
+direction=center
+[t=00448] presence=0.97 raw=1 stable=1 streak=(3,0) | raw_pred=move(0.81) effective_pred=move none_prob=0.01 visible=1 phase=track hint=center motion=0.1103 → proposed_action=Attack1(0.08) final_action=Attack1 fire@450 hold_until=452 topk=[('EvadeBack', 0.25662487745285034), ('Advance', 0.20783601701259613), ('Attack2', 0.20301008224487305)]
+[→ UE] #651 attack1, 0.0, after_id=0
+[execution] sent Attack1, waiting for /actstart
+[← UE] #651 Action start! args: ()
+[GT] #651 visible=False, distance=1379.06
+[← UE] #651Boss普攻開始！args: ()
+
+[motion] motion=0.06516 gate=0.006 stop=0
+direction=center
+[motion] motion=0.06070 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00452, skip new inference
+[motion] motion=0.03421 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00455, skip new inference
+[motion] motion=0.00815 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00459, skip new inference
+[motion] motion=0.00769 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00463, skip new inference
+[motion] motion=0.00445 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00467, skip new inference
+[motion] motion=0.00444 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00471, skip new inference
+[motion] motion=0.01882 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=00475, skip new inference
+[← UE] #651 Boss普攻結束！args: ()
+
+[GT] #651 visible=False, distance=1379.06
+[← UE] #651 Action end! args: ()
+[motion] motion=0.07273 gate=0.006 stop=0
+direction=center
+[execution] #651 Attack1 completed
+[motion] motion=0.08405 gate=0.006 stop=0
+direction=center
+[t=00480] presence=0.98 raw=1 stable=1 streak=(1,0) | raw_pred=attack(0.62) effective_pred=attack none_prob=0.00 visible=1 phase=track hint=center motion=0.0840 → proposed_action=Advance(0.31) final_action=Advance fire@482 hold_until=484 topk=[('Advance', 0.31436601281166077), ('Attack2', 0.29290804266929626), ('Attack1', 0.11889766156673431)]
+[→ UE] #652 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[motion] motion=0.09444 gate=0.006 stop=0
+[← UE] #652 Action start! args: ()
+[GT] #652 visible=False, distance=1476.46
+direction=right
+[motion] motion=0.08662 gate=0.006 stop=0
+direction=right
+[motion] motion=0.04667 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03855 gate=0.006 stop=0
+direction=center
+[← UE] #652 Action running
+[motion] motion=0.07739 gate=0.006 stop=0
+direction=left
+[motion] motion=0.08171 gate=0.006 stop=0
+direction=left
+[t=00496] presence=1.00 raw=1 stable=1 streak=(7,0) | raw_pred=move(0.67) effective_pred=move none_prob=0.01 visible=1 phase=track hint=left motion=0.0817 → proposed_action=Attack1(0.13) final_action=Attack1 fire@498 hold_until=500 topk=[('Advance', 0.3328055441379547), ('Attack2', 0.3092113733291626), ('Attack1', 0.13312017917633057)]
+[→ UE] #653 attack1, 0.0, after_id=0
+[execution] sent Attack1, waiting for /actstart
+[← UE] #652 Action aborted! args: (True, 941.9268798828125)
+[motion] motion=0.07651 gate=0.006 stop=0
+[← UE] #653 Action start! args: ()
+[GT] #653 visible=True, distance=1116.22
+direction=left
+[execution] #652 Advance superseded
+[← UE] #653Boss普攻開始！args: ()
+
+[motion] motion=0.07915 gate=0.006 stop=0
+direction=left
+[motion] motion=0.08643 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00501, skip new inference
+[motion] motion=0.08183 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00503, skip new inference
+[motion] motion=0.03990 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00507, skip new inference
+[motion] motion=0.00539 gate=0.006 stop=1
+direction=left
+[decision freeze] attack_active=1 at t=00511, skip new inference
+[motion] motion=0.00518 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00515, skip new inference
+[motion] motion=0.00520 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00519, skip new inference
+[motion] motion=0.03032 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=00523, skip new inference
+[← UE] #653 Boss普攻結束！args: ()
+
+[GT] #653 visible=True, distance=936.40
+[← UE] #653 Action end! args: ()
+[motion] motion=0.10851 gate=0.006 stop=0
+direction=center
+[execution] #653 Attack1 completed
+[motion] motion=0.11885 gate=0.006 stop=0
+direction=center
+[t=00528] presence=1.00 raw=1 stable=1 streak=(1,0) | raw_pred=attack(0.88) effective_pred=attack none_prob=0.00 visible=1 phase=track hint=center motion=0.1189 → proposed_action=Advance(0.34) final_action=Advance fire@530 hold_until=532 topk=[('Attack2', 0.34425562620162964), ('Advance', 0.3351285755634308), ('Attack1', 0.11673127114772797)]
+[rollout] saved 20 steps -> data\rollouts\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\rollout_v4_train_rl_v2_actor_0_1797455182352.npz
+[→ UE] #654 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #654 Action start! args: ()[GT] #654 visible=True, distance=946.98
+[motion] motion=0.12614 gate=0.006 stop=0
+
+direction=center
+[motion] motion=0.11319 gate=0.006 stop=0
+direction=center
+[motion] motion=0.05669 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03870 gate=0.006 stop=0
+direction=center
+[← UE] #654 Action running
+[motion] motion=0.06525 gate=0.006 stop=0
+direction=left
+[t=00543] presence=0.79 raw=1 stable=1 streak=(6,0) | raw_pred=move(0.79) effective_pred=move none_prob=0.01 visible=1 phase=track hint=left motion=0.0652 → proposed_action=StrafeRight(0.05) final_action=StrafeRight fire@545 hold_until=547 topk=[('Advance', 0.31939399242401123), ('Attack2', 0.28035327792167664), ('Attack1', 0.1331116408109665)]
+[→ UE] #655 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #654 Action aborted! args: (True, 828.2517700195312)
+[← UE] #655 Action start! args: ()
+[GT] #655 visible=True, distance=584.65
+[motion] motion=0.07138 gate=0.006 stop=0
+direction=left
+[execution] #654 Advance superseded
+[motion] motion=0.07649 gate=0.006 stop=0
+direction=center
+[motion] motion=0.10745 gate=0.006 stop=0
+direction=center
+[motion] motion=0.12171 gate=0.006 stop=0
+direction=center
+[motion] motion=0.09302 gate=0.006 stop=0
+direction=right
+[motion] motion=0.07529 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03885 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02877 gate=0.006 stop=0
+direction=left
+[← UE] #655 Action buffer ready! args: ()
+[execution] #655 Strafe action buffer ready
+[motion] motion=0.03877 gate=0.006 stop=0
+direction=left
+[t=00574] presence=0.77 raw=1 stable=1 streak=(1,0) | raw_pred=move(0.56) effective_pred=move none_prob=0.03 visible=1 phase=track hint=left motion=0.0388 → proposed_action=StrafeRight(0.62) final_action=StrafeRight fire@576 hold_until=578 topk=[('StrafeRight', 0.6169288158416748), ('StrafeLeft', 0.26788461208343506), ('EvadeBack', 0.03854189068078995)]
+[→ UE] #656 StrafeRight_noatt, 0.0, after_id=655
+[buffer] #656 reserved after #655
+[motion] motion=0.04958 gate=0.006 stop=0
+direction=center
+[GT] #655 visible=True, distance=198.62
+[← UE] #655 Action end! args: ()
+[motion] motion=0.08651 gate=0.006 stop=0
+direction=center
+[execution] #655 StrafeRight completed
+[← UE] #656 Action start! args: ()
+[GT] #656 visible=True, distance=218.01
+[motion] motion=0.09454 gate=0.006 stop=0
+direction=center
+[buffer] #656 activated
+[motion] motion=0.09062 gate=0.006 stop=0
+direction=center
+[GT] #656 visible=True, distance=209.50[← UE] #656 Action end! args: ()
+
+[motion] motion=0.06707 gate=0.006 stop=0
+direction=center
+[execution] #656 StrafeRight completed
+[motion] motion=0.05414 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02199 gate=0.006 stop=0
+direction=center
+[t=00587] presence=1.00 raw=1 stable=1 streak=(8,0) | raw_pred=idle(0.49) effective_pred=idle none_prob=0.05 visible=1 phase=track hint=center motion=0.0220 → proposed_action=StrafeRight(0.77) final_action=StrafeRight fire@589 hold_until=591 topk=[('StrafeRight', 0.772619366645813), ('Advance', 0.08996208012104034), ('Attack2', 0.0726589560508728)]
+[→ UE] #657 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[motion] motion=0.02471 gate=0.006 stop=0[← UE] #657 Action start! args: ()
+
+[GT] #657 visible=True, distance=172.27
+direction=center
+[motion] motion=0.02447 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01602 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02847 gate=0.006 stop=0
+direction=center
+[← UE] #657 Action buffer ready! args: ()
+[motion] motion=0.10674 gate=0.006 stop=0
+direction=center
+[execution] #657 Strafe action buffer ready
+[motion] motion=0.12999 gate=0.006 stop=0
+direction=center
+[t=00604] presence=0.98 raw=1 stable=1 streak=(14,0) | raw_pred=move(0.70) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.1300 → proposed_action=Advance(0.24) final_action=Advance fire@606 hold_until=608 topk=[('StrafeRight', 0.35042983293533325), ('Attack2', 0.24992507696151733), ('Advance', 0.24417619407176971)]
+[→ UE] #658 advance_noatt, 0.0, after_id=657
+[buffer] #658 reserved after #657
+[GT] #657 visible=True, distance=314.98[← UE] #657 Action end! args: ()
+
+[motion] motion=0.15652 gate=0.006 stop=0
+direction=center
+[execution] #657 StrafeRight completed
+[← UE] #658 Action start! args: ()
+[GT] #658 visible=True, distance=344.04
+[motion] motion=0.15662 gate=0.006 stop=0
+direction=center
+[buffer] #658 activated
+[motion] motion=0.15440 gate=0.006 stop=0
+direction=left
+[motion] motion=0.12894 gate=0.006 stop=0
+direction=left
+[motion] motion=0.05973 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03948 gate=0.006 stop=0
+direction=center
+[← UE] #658 Action running
+[motion] motion=0.06341 gate=0.006 stop=0
+direction=center
+[t=00623] presence=0.90 raw=1 stable=1 streak=(21,0) | raw_pred=move(0.55) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.0634 → proposed_action=Attack1(0.15) final_action=Attack1 fire@625 hold_until=627 topk=[('Advance', 0.39843782782554626), ('Attack2', 0.34566769003868103), ('Attack1', 0.14832647144794464)]
+[→ UE] #659 attack1, 0.0, after_id=0
+[execution] sent Attack1, waiting for /actstart
+[← UE] #658 Action aborted! args: (False, 706.3751220703125)
+[execution] #658 Advance superseded[← UE] #659 Action start! args: ()
+
+[GT] #659 visible=False, distance=356.58
+[← UE] #659Boss普攻開始！args: ()
+
+[motion] motion=0.07159 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07297 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00628, skip new inference
+[motion] motion=0.06023 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00631, skip new inference
+[motion] motion=0.03384 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00635, skip new inference
+[motion] motion=0.02098 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00639, skip new inference
+[motion] motion=0.00326 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00643, skip new inference
+[motion] motion=0.00324 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00647, skip new inference
+[motion] motion=0.00322 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00651, skip new inference
+[motion] motion=0.01498 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=00655, skip new inference
+[motion] motion=0.08451 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00659, skip new inference
+[← UE] #659 Boss普攻結束！args: ()
+
+[GT] #659 visible=False, distance=876.30
+[← UE] #659 Action end! args: ()
+[motion] motion=0.15166 gate=0.006 stop=0
+direction=center
+[execution] #659 Attack1 completed
+[motion] motion=0.15153 gate=0.006 stop=0
+direction=center
+[t=00663] presence=0.97 raw=1 stable=1 streak=(2,0) | raw_pred=attack(0.98) effective_pred=attack none_prob=0.00 visible=1 phase=track hint=center motion=0.1515 → proposed_action=Attack2(0.40) final_action=Attack2 fire@665 hold_until=667 topk=[('Attack2', 0.3955782949924469), ('Advance', 0.34058892726898193), ('Attack1', 0.1070840135216713)]
+[→ UE] #660 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #660 Action start! args: ()
+[GT] #660 visible=False, distance=869.38
+[motion] motion=0.08342 gate=0.006 stop=0
+direction=center
+[← UE] #660 Boss技能1開始！args: ()
+
+[motion] motion=0.04686 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03690 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00669, skip new inference
+[motion] motion=0.02513 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00671, skip new inference
+[motion] motion=0.01218 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00675, skip new inference
+[motion] motion=0.00896 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00679, skip new inference
+[motion] motion=0.03807 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00683, skip new inference
+[motion] motion=0.02396 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00687, skip new inference
+[motion] motion=0.00327 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00691, skip new inference
+[motion] motion=0.00322 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00695, skip new inference
+[motion] motion=0.00320 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00699, skip new inference
+[motion] motion=0.00320 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00703, skip new inference
+[motion] motion=0.00319 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00707, skip new inference
+[← UE] #660 Boss技能1結束！args: ()
+
+[motion] motion=0.00321 gate=0.006 stop=1
+[GT] #660 visible=False, distance=860.24
+[← UE] #660 Action end! args: ()
+[motion] motion=0.00318 gate=0.006 stop=1
+[execution] #660 Attack2 completed
+[motion] motion=0.00319 gate=0.006 stop=1
+[t=00713] presence=0.27 raw=0 stable=0 streak=(0,7) | raw_pred=move(0.54) effective_pred=none none_prob=0.04 visible=0 phase=reacq hint=center motion=0.0032 → proposed_action=SearchTurnRight(0.45) final_action=SearchTurnRight fire@715 hold_until=717 topk=[('SearchTurnRight', 0.449067085981369), ('SearchTurnLeft', 0.31174278259277344), ('PatrolStepLeft', 0.15738455951213837)]
+[→ UE] #661 SearchTurn, 50.0, after_id=0
+[execution] sent SearchTurnRight, waiting for /actstart
+[motion] motion=0.00319 gate=0.006 stop=1
+[← UE] #661 Action start! args: ()
+[GT] #661 visible=False, distance=862.12
+[motion] motion=0.00320 gate=0.006 stop=1
+[motion] motion=0.09793 gate=0.006 stop=0
+[motion] motion=0.07499 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00476 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00465 gate=0.006 stop=1
+direction=center
+[GT] #661 visible=False, distance=852.46
+[← UE] #661 Action end! args: ()
+[motion] motion=0.00398 gate=0.006 stop=1
+[execution] #661 SearchTurn completed
+[motion] motion=0.00403 gate=0.006 stop=1
+[t=00740] presence=0.23 raw=0 stable=0 streak=(0,1) | raw_pred=idle(0.51) effective_pred=none none_prob=0.05 visible=0 phase=track hint=center motion=0.0040 → proposed_action=SearchTurnRight(0.93) final_action=SearchTurnRight fire@742 hold_until=744 topk=[('SearchTurnRight', 0.9270560145378113), ('PatrolStepRight', 0.05006089061498642), ('SearchTurnLeft', 0.019036147743463516)]
+[→ UE] #662 SearchTurn, 50.0, after_id=0
+[execution] sent SearchTurnRight, waiting for /actstart
+[← UE] #662 Action start! args: ()
+[GT] #662 visible=False, distance=811.52
+[motion] motion=0.00401 gate=0.006 stop=1
+[motion] motion=0.00403 gate=0.006 stop=1
+[motion] motion=0.02526 gate=0.006 stop=0
+[motion] motion=0.07738 gate=0.006 stop=0
+[motion] motion=0.03757 gate=0.006 stop=0
+[motion] motion=0.00388 gate=0.006 stop=1
+[motion] motion=0.00380 gate=0.006 stop=1
+[GT] #662 visible=False, distance=271.95
+[← UE] #662 Action end! args: ()
+[motion] motion=0.00352 gate=0.006 stop=1
+[execution] #662 SearchTurn completed
+[motion] motion=0.00347 gate=0.006 stop=1
+[t=00768] presence=0.18 raw=0 stable=0 streak=(0,5) | raw_pred=idle(0.54) effective_pred=none none_prob=0.07 visible=0 phase=patrol hint=center motion=0.0035 → proposed_action=PatrolStepRight(0.10) final_action=PatrolStepRight fire@770 hold_until=772 topk=[('SearchTurnRight', 0.8441819548606873), ('PatrolStepRight', 0.10208471119403839), ('PatrolStepLeft', 0.04126999154686928)]
+[→ UE] #663 PatrolStep_noatt, 50.0, after_id=0
+[execution] sent PatrolStepRight, waiting for /actstart
+[motion] motion=0.00351 gate=0.006 stop=1
+[← UE] #663 Action start! args: ()
+[GT] #663 visible=False, distance=238.53
+[motion] motion=0.03327 gate=0.006 stop=0
+[motion] motion=0.04917 gate=0.006 stop=0
+[← UE] #663 Action running
+[motion] motion=0.02956 gate=0.006 stop=0
+[motion] motion=0.02921 gate=0.006 stop=0
+[motion] motion=0.03034 gate=0.006 stop=0
+direction=center
+[t=00787] presence=0.70 raw=1 stable=1 streak=(0,0) | raw_pred=move(0.48) effective_pred=move none_prob=0.05 visible=1 phase=track hint=center motion=0.0303 → proposed_action=StrafeRight(0.81) final_action=StrafeRight fire@789 hold_until=791 topk=[('StrafeRight', 0.812242865562439), ('Advance', 0.06884986162185669), ('Attack2', 0.054985735565423965)]
+[→ UE] #664 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #663 Action aborted! args: (False, 664.7825317382812)
+[execution] #663 PatrolStep superseded[← UE] #664 Strafe rejected: player not seen! args: ()
+
+[motion] motion=0.03311 gate=0.006 stop=0
+direction=center
+[execution] StrafeRight rejected -> runtime fallback pending
+[motion] motion=0.03315 gate=0.006 stop=0
+direction=center
+[→ UE] #665 advance_noatt, 0.0, after_id=0
+[← UE] #664 Action aborted! args: (False, 664.7825317382812)
+[OSC stale] #664 act_abort, current=#665
+[← UE] #665 Action start! args: ()
+[GT] #665 visible=False, distance=254.07
+[motion] motion=0.02315 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01905 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00877 gate=0.006 stop=0
+[motion] motion=0.02342 gate=0.006 stop=0
+[← UE] #665 Action running
+[motion] motion=0.04699 gate=0.006 stop=0
+[motion] motion=0.05155 gate=0.006 stop=0
+direction=center
+[t=00808] presence=0.97 raw=1 stable=1 streak=(0,0) | raw_pred=move(0.53) effective_pred=move none_prob=0.04 visible=1 phase=track hint=center motion=0.0516 → proposed_action=Advance(0.93) final_action=Advance fire@810 hold_until=812 topk=[('Advance', 0.9314824938774109), ('EvadeBack', 0.06847300380468369), ('PatrolStepRight', 4.096148768439889e-05)]
+[→ UE] #666 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #665 Action aborted! args: (False, 664.7825317382812)
+[motion] motion=0.06554 gate=0.006 stop=0
+direction=right
+[execution] #665 Advance superseded
+[motion] motion=0.06972 gate=0.006 stop=0
+direction=right
+[motion] motion=0.08750 gate=0.006 stop=0
+direction=right
+[← UE] #666 Action running
+[motion] motion=0.09822 gate=0.006 stop=0
+direction=right
+[t=00819] presence=0.93 raw=1 stable=1 streak=(4,0) | raw_pred=move(0.63) effective_pred=move none_prob=0.04 visible=1 phase=track hint=right motion=0.0982 → proposed_action=Advance(0.98) final_action=Advance fire@821 hold_until=823 topk=[('Advance', 0.9782316088676453), ('EvadeBack', 0.02176799438893795), ('SearchTurnRight', 2.425968546049262e-07)]
+[→ UE] #667 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #666 Action aborted! args: (False, 664.7825317382812)
+[execution] #666 Advance superseded
+[motion] motion=0.05957 gate=0.006 stop=0
+direction=right
+[← UE] #667 Boss cant move! args: (667,)
+[GT] #667 visible=False, distance=812.03
+[← UE] #667 Action end! args: ()
+[motion] motion=0.03157 gate=0.006 stop=0
+direction=right
+[execution] #667 Advance completed
+[motion] motion=0.02511 gate=0.006 stop=0
+direction=right
+[→ UE] #668 SearchTurn, 90.0, after_id=0
+[← UE] #668 Action start! args: ()
+[GT] #668 visible=False, distance=812.03
+[motion] motion=0.00998 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00675 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02602 gate=0.006 stop=0
+direction=center
+[motion] motion=0.15568 gate=0.006 stop=0
+direction=center
+[motion] motion=0.16196 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03365 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01541 gate=0.006 stop=0
+direction=center
+[GT] #668 visible=False, distance=302.10
+[← UE] #668 Action end! args: ()
+[execution] #668 SearchTurn completed
+[motion] motion=0.01463 gate=0.006 stop=0
+direction=center
+[t=00855] presence=0.18 raw=0 stable=1 streak=(0,2) | raw_pred=move(0.62) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0146 → proposed_action=Attack2(0.31) final_action=Attack2 fire@857 hold_until=859 topk=[('Advance', 0.39564916491508484), ('Attack2', 0.3079858720302582), ('Attack1', 0.1620665043592453)]
+[→ UE] #669 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #669 Action start! args: ()
+[GT] #669 visible=False, distance=166.85
+[← UE] #669 Boss技能1開始！args: ()
+
+[motion] motion=0.00260 gate=0.006 stop=1
+[motion] motion=0.00260 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00860, skip new inference
+[motion] motion=0.00267 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00863, skip new inference
+[motion] motion=0.01974 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=00867, skip new inference
+[motion] motion=0.02023 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=00871, skip new inference
+[motion] motion=0.01935 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00875, skip new inference
+[motion] motion=0.00626 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00879, skip new inference
+[motion] motion=0.00261 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00883, skip new inference
+[motion] motion=0.00267 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00887, skip new inference
+[motion] motion=0.00455 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00891, skip new inference
+[← UE] Boss受傷！ Hp=440.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.01343 gate=0.006 stop=0
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00895, skip new inference
+[motion] motion=0.02117 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00899, skip new inference
+[← UE] #669 Boss技能1結束！args: ()
+
+[GT] #669 visible=False, distance=79.19
+[← UE] #669 Action end! args: ()
+[motion] motion=0.02619 gate=0.006 stop=0
+direction=right
+[execution] #669 Attack2 completed
+[motion] motion=0.02459 gate=0.006 stop=0
+direction=right
+[t=00904] presence=0.27 raw=0 stable=1 streak=(0,2) | raw_pred=move(0.66) effective_pred=move none_prob=0.02 visible=1 phase=track hint=right motion=0.0246 → proposed_action=StrafeRight(0.62) final_action=StrafeRight fire@906 hold_until=908 topk=[('StrafeRight', 0.6243042945861816), ('Advance', 0.11817360669374466), ('Attack2', 0.09472579509019852)]
+[→ UE] #670 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #670 Strafe rejected: player not seen! args: ()
+[motion] motion=0.01342 gate=0.006 stop=0
+[execution] StrafeRight rejected -> runtime fallback pending
+[motion] motion=0.01083 gate=0.006 stop=0
+[→ UE] #671 advance_noatt, 0.0, after_id=0
+[← UE] #670 Action aborted! args: (False, 1341.9111328125)
+[OSC stale] #670 act_abort, current=#671
+[← UE] #671 Action start! args: ()
+[GT] #671 visible=False, distance=79.19
+[motion] motion=0.00796 gate=0.006 stop=0
+[motion] motion=0.00725 gate=0.006 stop=0
+direction=right
+[motion] motion=0.01128 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02786 gate=0.006 stop=0
+direction=left
+[← UE] #671 Action running
+[motion] motion=0.03354 gate=0.006 stop=0
+direction=left
+[t=00923] presence=0.74 raw=1 stable=1 streak=(3,0) | raw_pred=move(0.71) effective_pred=move none_prob=0.02 visible=1 phase=track hint=left motion=0.0335 → proposed_action=EvadeBack(0.61) final_action=EvadeBack fire@925 hold_until=927 topk=[('EvadeBack', 0.6066802740097046), ('Advance', 0.3914172649383545), ('SearchTurnLeft', 0.0018479758873581886)]
+[→ UE] #672 EvadeBack, 0.0, after_id=0
+[execution] sent EvadeBack, waiting for /actstart
+[← UE] #671 Action aborted! args: (False, 1341.9111328125)
+[execution] #671 Advance superseded
+[motion] motion=0.01464 gate=0.006 stop=0
+[← UE] #672 Action start! args: ()
+direction=center
+[motion] motion=0.01456 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01412 gate=0.006 stop=0
+[motion] motion=0.01370 gate=0.006 stop=0
+[motion] motion=0.00267 gate=0.006 stop=1
+[motion] motion=0.00264 gate=0.006 stop=1
+[motion] motion=0.05855 gate=0.006 stop=0
+[motion] motion=0.12550 gate=0.006 stop=0
+[motion] motion=0.09645 gate=0.006 stop=0
+direction=center
+[GT] #672 visible=True, distance=459.46
+[← UE] #672 Action end! args: ()
+[execution] #672 EvadeBack completed
+[motion] motion=0.07898 gate=0.006 stop=0
+direction=center
+[t=00959] presence=0.96 raw=1 stable=1 streak=(1,0) | raw_pred=move(0.75) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.0790 → proposed_action=Attack2(0.29) final_action=Attack2 fire@961 hold_until=963 topk=[('Advance', 0.34023693203926086), ('Attack2', 0.28940945863723755), ('Attack1', 0.13894028961658478)]
+[→ UE] #673 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #673 Action start! args: ()
+[GT] #673 visible=True, distance=470.31
+[← UE] #673 Boss技能1開始！args: ()
+
+[motion] motion=0.03928 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02977 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00964, skip new inference
+[motion] motion=0.00558 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00967, skip new inference
+[motion] motion=0.00635 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00971, skip new inference
+[motion] motion=0.01721 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00975, skip new inference
+[motion] motion=0.05613 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00979, skip new inference
+[motion] motion=0.03667 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00983, skip new inference
+[motion] motion=0.01026 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00987, skip new inference
+[motion] motion=0.01094 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00991, skip new inference
+[motion] motion=0.00893 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00995, skip new inference
+[motion] motion=0.00666 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00999, skip new inference
+[motion] motion=0.00546 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01003, skip new inference
+[← UE] #673 Boss技能1結束！args: ()
+
+[GT] #673 visible=True, distance=266.67
+[← UE] #673 Action end! args: ()
+[motion] motion=0.00594 gate=0.006 stop=1
+direction=center
+[execution] #673 Attack2 completed
+[motion] motion=0.00675 gate=0.006 stop=0
+direction=center
+[t=01008] presence=0.99 raw=1 stable=1 streak=(10,0) | raw_pred=move(0.60) effective_pred=move none_prob=0.06 visible=1 phase=track hint=center motion=0.0067 → proposed_action=Attack2(0.15) final_action=Attack2 fire@1010 hold_until=1012 topk=[('StrafeRight', 0.3749930262565613), ('Advance', 0.19737116992473602), ('Attack2', 0.14853918552398682)]
+[→ UE] #674 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #674 Action start! args: ()
+[GT] #674 visible=True, distance=155.53
+[motion] motion=0.00865 gate=0.006 stop=0
+direction=center
+[← UE] #674 Boss技能1開始！args: ()
+
+[motion] motion=0.01023 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01153 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01013, skip new inference
+[motion] motion=0.01513 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01015, skip new inference
+[← UE] 玩家受傷！ Hp=80.0, damage=20.0
+
+[motion] motion=0.03176 gate=0.006 stop=0
+direction=center
+[UE event] player hit x 1
+[decision freeze] attack_active=1 at t=01019, skip new inference
+[motion] motion=0.03079 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01023, skip new inference
+[motion] motion=0.03027 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01027, skip new inference
+[motion] motion=0.02116 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01031, skip new inference
+[motion] motion=0.00524 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01035, skip new inference
+[motion] motion=0.00541 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01039, skip new inference
+[motion] motion=0.00534 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01043, skip new inference
+[motion] motion=0.00519 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01047, skip new inference
+[motion] motion=0.00514 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01051, skip new inference
+[motion] motion=0.00475 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01055, skip new inference
+[← UE] #674 Boss技能1結束！args: ()
+
+[GT] #674 visible=True, distance=70.06
+[← UE] #674 Action end! args: ()
+[motion] motion=0.00476 gate=0.006 stop=1
+direction=center
+[execution] #674 Attack2 completed
+[motion] motion=0.00484 gate=0.006 stop=1
+direction=center
+[t=01060] presence=0.75 raw=1 stable=1 streak=(26,0) | raw_pred=move(0.63) effective_pred=move none_prob=0.04 visible=1 phase=track hint=center motion=0.0048 → proposed_action=StrafeRight(0.39) final_action=StrafeRight fire@1062 hold_until=1064 topk=[('StrafeRight', 0.3924729526042938), ('Advance', 0.18757686018943787), ('Attack2', 0.14135828614234924)]
+[→ UE] #675 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #675 Action start! args: ()
+[GT] #675 visible=True, distance=70.06
+[motion] motion=0.00483 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00485 gate=0.006 stop=1
+direction=center
+[motion] motion=0.01844 gate=0.006 stop=0
+direction=center
+[motion] motion=0.05872 gate=0.006 stop=0
+direction=center
+[motion] motion=0.09133 gate=0.006 stop=0
+direction=center
+[motion] motion=0.14252 gate=0.006 stop=0
+direction=center
+[← UE] #675 Action buffer ready! args: ()
+[motion] motion=0.18123 gate=0.006 stop=0
+direction=center
+[execution] #675 Strafe action buffer ready
+[GT] #675 visible=True, distance=316.86
+[← UE] #675 Action end! args: ()
+[motion] motion=0.17339 gate=0.006 stop=0
+direction=center
+[execution] #675 StrafeRight completed
+[motion] motion=0.15915 gate=0.006 stop=0
+direction=center
+[t=01085] presence=0.95 raw=1 stable=1 streak=(35,0) | raw_pred=move(0.78) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.1592 → proposed_action=Advance(0.29) final_action=Advance fire@1087 hold_until=1089 topk=[('Attack2', 0.32273557782173157), ('Advance', 0.2933587431907654), ('StrafeRight', 0.19946832954883575)]
+[→ UE] #676 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #676 Action start! args: ()
+[GT] #676 visible=True, distance=316.86
+[motion] motion=0.12803 gate=0.006 stop=0
+direction=center
+[motion] motion=0.10740 gate=0.006 stop=0
+direction=center
+[motion] motion=0.04489 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01733 gate=0.006 stop=0
+direction=center
+[← UE] #676 Action running
+[motion] motion=0.04391 gate=0.006 stop=0
+direction=left
+[motion] motion=0.05058 gate=0.006 stop=0
+direction=left
+[t=01100] presence=1.00 raw=1 stable=1 streak=(41,0) | raw_pred=move(0.47) effective_pred=move none_prob=0.10 visible=1 phase=track hint=left motion=0.0506 → proposed_action=Attack2(0.27) final_action=Attack2 fire@1102 hold_until=1104 topk=[('Advance', 0.3099306523799896), ('Attack2', 0.26747918128967285), ('EvadeBack', 0.13337120413780212)]
+[rollout] saved 20 steps -> data\rollouts\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\rollout_v4_train_rl_v2_actor_0_1797455213573.npz
+[→ UE] #677 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #676 Action aborted! args: (True, 1331.6396484375)
+[motion] motion=0.06771 gate=0.006 stop=0
+[← UE] #677 Action start! args: ()
+[GT] #677 visible=True, distance=69.16
+direction=center
+[execution] #676 Advance superseded
+[← UE] #677 Boss技能1開始！args: ()
+
+[motion] motion=0.07297 gate=0.006 stop=0
+direction=center
+[motion] motion=0.08194 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01105, skip new inference
+[motion] motion=0.08228 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01107, skip new inference
+[← UE] 玩家受傷！ Hp=60.0, damage=20.0
+
+[motion] motion=0.08970 gate=0.006 stop=0
+direction=center
+[UE event] player hit x 1
+[decision freeze] attack_active=1 at t=01111, skip new inference
+[motion] motion=0.05316 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01115, skip new inference
+[motion] motion=0.03752 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01119, skip new inference
+[motion] motion=0.02290 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01123, skip new inference
+[motion] motion=0.00526 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01127, skip new inference
+[motion] motion=0.00493 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01131, skip new inference
+[motion] motion=0.05879 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01135, skip new inference
+[motion] motion=0.05167 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01139, skip new inference
+[motion] motion=0.02748 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01143, skip new inference
+[← UE] #677 Boss技能1結束！args: ()
+
+[GT] #677 visible=True, distance=69.13
+[← UE] #677 Action end! args: ()
+[motion] motion=0.07674 gate=0.006 stop=0
+direction=center
+[execution] #677 Attack2 completed
+[motion] motion=0.07856 gate=0.006 stop=0
+direction=center
+[t=01148] presence=0.99 raw=1 stable=1 streak=(56,0) | raw_pred=move(0.63) effective_pred=move none_prob=0.04 visible=1 phase=track hint=center motion=0.0786 → proposed_action=StrafeRight(0.09) final_action=StrafeRight fire@1150 hold_until=1152 topk=[('Advance', 0.3157068192958832), ('Attack2', 0.29373404383659363), ('Attack1', 0.11865313351154327)]
+[→ UE] #678 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #678 Action start! args: ()
+[GT] #678 visible=True, distance=69.13
+[motion] motion=0.06390 gate=0.006 stop=0
+direction=center
+[motion] motion=0.04729 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02479 gate=0.006 stop=0
+direction=center
+[GT] #678 visible=True, distance=69.13
+[← UE] #678 Action end! args: ()
+[execution] #678 StrafeRight completed
+[motion] motion=0.01600 gate=0.006 stop=0
+direction=center
+[t=01159] presence=1.00 raw=1 stable=1 streak=(60,0) | raw_pred=move(0.54) effective_pred=move none_prob=0.04 visible=1 phase=track hint=center motion=0.0160 → proposed_action=StrafeRight(0.92) final_action=StrafeRight fire@1161 hold_until=1163 topk=[('StrafeRight', 0.9155519008636475), ('Advance', 0.030583105981349945), ('Attack2', 0.023437166586518288)]
+[→ UE] #679 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #679 Action start! args: ()
+[GT] #679 visible=True, distance=74.51
+[motion] motion=0.02446 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02920 gate=0.006 stop=0
+direction=center
+[GT] #679 visible=True, distance=137.83
+[← UE] #679 Action end! args: ()
+[motion] motion=0.08259 gate=0.006 stop=0
+direction=center
+[execution] #679 StrafeRight completed
+[motion] motion=0.10840 gate=0.006 stop=0
+direction=center
+[t=01168] presence=1.00 raw=1 stable=1 streak=(64,0) | raw_pred=move(0.67) effective_pred=move none_prob=0.04 visible=1 phase=track hint=center motion=0.1084 → proposed_action=Advance(0.20) final_action=Advance fire@1170 hold_until=1172 topk=[('StrafeRight', 0.4800470471382141), ('Advance', 0.19676418602466583), ('Attack2', 0.19229672849178314)]
+[→ UE] #680 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[motion] motion=0.11272 gate=0.006 stop=0
+direction=center
+[← UE] #680 Action start! args: ()
+[GT] #680 visible=True, distance=263.74
+[motion] motion=0.10552 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03435 gate=0.006 stop=0
+direction=left
+[motion] motion=0.03112 gate=0.006 stop=0
+direction=center
+[← UE] #680 Action running
+[motion] motion=0.06502 gate=0.006 stop=0
+direction=center
+[motion] motion=0.06977 gate=0.006 stop=0
+direction=center
+[t=01184] presence=0.53 raw=0 stable=1 streak=(0,0) | raw_pred=move(0.51) effective_pred=move none_prob=0.07 visible=1 phase=track hint=center motion=0.0698 → proposed_action=Attack2(0.35) final_action=Attack2 fire@1186 hold_until=1188 topk=[('Advance', 0.3962571620941162), ('Attack2', 0.346300333738327), ('Attack1', 0.1473812311887741)]
+[→ UE] #681 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #680 Action aborted! args: (True, 873.0614624023438)
+[execution] #680 Advance superseded
+[← UE] #681 Action start! args: ()
+[GT] #681 visible=True, distance=391.10
+[motion] motion=0.07726 gate=0.006 stop=0
+direction=center
+[← UE] #681 Boss技能1開始！args: ()
+
+[motion] motion=0.07840 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07873 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01189, skip new inference
+[motion] motion=0.07736 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01191, skip new inference
+[motion] motion=0.03838 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01195, skip new inference
+[motion] motion=0.01048 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01199, skip new inference
+[motion] motion=0.04714 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01203, skip new inference
+[motion] motion=0.05878 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01207, skip new inference
+[motion] motion=0.00355 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01211, skip new inference
+[motion] motion=0.00344 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01215, skip new inference
+[motion] motion=0.00334 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=01219, skip new inference
+[motion] motion=0.00324 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=01223, skip new inference
+[motion] motion=0.00324 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=01227, skip new inference
+[motion] motion=0.00323 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=01231, skip new inference
+[← UE] #681 Boss技能1結束！args: ()
+
+[GT] #681 visible=True, distance=1340.48
+[← UE] #681 Action end! args: ()
+[motion] motion=0.00324 gate=0.006 stop=1
+[execution] #681 Attack2 completed
+[motion] motion=0.00326 gate=0.006 stop=1
+[t=01235] presence=0.06 raw=0 stable=0 streak=(0,5) | raw_pred=idle(0.55) effective_pred=none none_prob=0.08 visible=0 phase=reacq hint=center motion=0.0033 → proposed_action=SearchTurnLeft(0.34) final_action=SearchTurnLeft fire@1237 hold_until=1239 topk=[('SearchTurnRight', 0.4026828110218048), ('SearchTurnLeft', 0.34208089113235474), ('PatrolStepLeft', 0.17149244248867035)]
+[→ UE] #682 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[← UE] #682 Action start! args: ()
+[GT] #682 visible=True, distance=1266.74
+[motion] motion=0.00327 gate=0.006 stop=1
+[motion] motion=0.00326 gate=0.006 stop=1
+[motion] motion=0.03848 gate=0.006 stop=0
+[motion] motion=0.07246 gate=0.006 stop=0
+[motion] motion=0.01930 gate=0.006 stop=0
+[motion] motion=0.00470 gate=0.006 stop=1
+[motion] motion=0.00481 gate=0.006 stop=1
+[GT] #682 visible=True, distance=816.93
+[← UE] #682 Action end! args: ()
+[execution] #682 SearchTurn completed
+[motion] motion=0.00389 gate=0.006 stop=1
+[t=01262] presence=0.34 raw=0 stable=0 streak=(0,3) | raw_pred=idle(0.51) effective_pred=none none_prob=0.05 visible=0 phase=patrol hint=center motion=0.0039 → proposed_action=SearchTurnLeft(0.98) final_action=SearchTurnLeft fire@1264 hold_until=1266 topk=[('SearchTurnLeft', 0.9805206656455994), ('PatrolStepRight', 0.01352103054523468), ('PatrolStepLeft', 0.0031222691759467125)]
+[→ UE] #683 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[motion] motion=0.00393 gate=0.006 stop=1
+[← UE] #683 Action start! args: ()
+[GT] #683 visible=True, distance=822.52
+[motion] motion=0.00384 gate=0.006 stop=1
+[motion] motion=0.06529 gate=0.006 stop=0
+[motion] motion=0.08933 gate=0.006 stop=0
+[motion] motion=0.00455 gate=0.006 stop=1
+[motion] motion=0.00431 gate=0.006 stop=1
+[motion] motion=0.00396 gate=0.006 stop=1
+[GT] #683 visible=True, distance=822.23
+[← UE] #683 Action end! args: ()
+[execution] #683 SearchTurn completed
+[motion] motion=0.00393 gate=0.006 stop=1
+[t=01290] presence=0.14 raw=0 stable=0 streak=(0,4) | raw_pred=move(0.47) effective_pred=none none_prob=0.03 visible=0 phase=patrol hint=center motion=0.0039 → proposed_action=SearchTurnLeft(0.98) final_action=SearchTurnLeft fire@1292 hold_until=1294 topk=[('SearchTurnLeft', 0.978452742099762), ('PatrolStepRight', 0.014874096028506756), ('PatrolStepLeft', 0.003454816760495305)]
+[→ UE] #684 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[motion] motion=0.00394 gate=0.006 stop=1
+[← UE] #684 Action start! args: ()
+[GT] #684 visible=True, distance=822.23
+[motion] motion=0.00392 gate=0.006 stop=1
+[motion] motion=0.06546 gate=0.006 stop=0
+[motion] motion=0.08351 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00499 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00480 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00479 gate=0.006 stop=1
+[GT] #684 visible=False, distance=822.22
+[← UE] #684 Action end! args: ()
+[execution] #684 SearchTurn completed
+[motion] motion=0.00463 gate=0.006 stop=1
+[t=01318] presence=0.12 raw=0 stable=0 streak=(0,1) | raw_pred=move(0.55) effective_pred=none none_prob=0.04 visible=0 phase=track hint=center motion=0.0046 → proposed_action=SearchTurnLeft(0.99) final_action=SearchTurnLeft fire@1320 hold_until=1322 topk=[('SearchTurnLeft', 0.9879826307296753), ('PatrolStepRight', 0.007815294899046421), ('SearchTurnRight', 0.0037779612466692924)]
+[→ UE] #685 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[motion] motion=0.00452 gate=0.006 stop=1
+[← UE] #685 Action start! args: ()
+[GT] #685 visible=False, distance=822.22
+[motion] motion=0.00450 gate=0.006 stop=1
+[motion] motion=0.06915 gate=0.006 stop=0
+[motion] motion=0.09775 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01596 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00430 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00425 gate=0.006 stop=1
+[GT] #685 visible=False, distance=822.22
+[← UE] #685 Action end! args: ()
+[execution] #685 SearchTurn completed
+[motion] motion=0.00399 gate=0.006 stop=1
+[t=01346] presence=0.03 raw=0 stable=0 streak=(0,1) | raw_pred=move(0.54) effective_pred=none none_prob=0.08 visible=0 phase=track hint=center motion=0.0040 → proposed_action=SearchTurnLeft(0.99) final_action=SearchTurnLeft fire@1348 hold_until=1350 topk=[('SearchTurnLeft', 0.9883021712303162), ('PatrolStepRight', 0.0076673501171171665), ('SearchTurnRight', 0.003592112334445119)]
+[→ UE] #686 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[motion] motion=0.00402 gate=0.006 stop=1
+[← UE] #686 Action start! args: ()
+[GT] #686 visible=False, distance=822.22
+[motion] motion=0.00401 gate=0.006 stop=1
+[motion] motion=0.05719 gate=0.006 stop=0
+[motion] motion=0.07673 gate=0.006 stop=0
+[motion] motion=0.00535 gate=0.006 stop=1
+[motion] motion=0.00485 gate=0.006 stop=1
+[GT] #686 visible=False, distance=822.22
+[← UE] #686 Action end! args: ()
+[motion] motion=0.00475 gate=0.006 stop=1
+[execution] #686 SearchTurn completed
+[motion] motion=0.00474 gate=0.006 stop=1
+[t=01372] presence=0.08 raw=0 stable=0 streak=(0,9) | raw_pred=move(0.46) effective_pred=none none_prob=0.07 visible=0 phase=patrol hint=center motion=0.0047 → proposed_action=SearchTurnLeft(0.98) final_action=SearchTurnLeft fire@1374 hold_until=1376 topk=[('SearchTurnLeft', 0.9772840738296509), ('PatrolStepRight', 0.015660922974348068), ('PatrolStepLeft', 0.0037334582302719355)]
+[→ UE] #687 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[← UE] #687 Action start! args: ()
+[GT] #687 visible=False, distance=822.22
+[motion] motion=0.00441 gate=0.006 stop=1
+[motion] motion=0.00442 gate=0.006 stop=1
+[motion] motion=0.02675 gate=0.006 stop=0
+[motion] motion=0.08279 gate=0.006 stop=0
+[motion] motion=0.04137 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00482 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00796 gate=0.006 stop=0
+direction=center
+[GT] #687 visible=False, distance=822.22
+[← UE] #687 Action end! args: ()
+[motion] motion=0.00441 gate=0.006 stop=1
+[execution] #687 SearchTurn completed
+[motion] motion=0.00428 gate=0.006 stop=1
+[t=01400] presence=0.17 raw=0 stable=0 streak=(0,1) | raw_pred=idle(0.47) effective_pred=none none_prob=0.06 visible=0 phase=track hint=center motion=0.0043 → proposed_action=SearchTurnLeft(0.99) final_action=SearchTurnLeft fire@1402 hold_until=1404 topk=[('SearchTurnLeft', 0.9889978766441345), ('PatrolStepRight', 0.007263691630214453), ('SearchTurnRight', 0.0033123327884823084)]
+[→ UE] #688 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[← UE] #688 Action start! args: ()
+[GT] #688 visible=False, distance=822.22
+[motion] motion=0.00439 gate=0.006 stop=1
+[motion] motion=0.00427 gate=0.006 stop=1
+[motion] motion=0.02674 gate=0.006 stop=0
+[motion] motion=0.08511 gate=0.006 stop=0
+[motion] motion=0.04984 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00365 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00834 gate=0.006 stop=0
+direction=center
+[GT] #688 visible=True, distance=822.22
+[← UE] #688 Action end! args: ()
+[motion] motion=0.00322 gate=0.006 stop=1
+[execution] #688 SearchTurn completed
+[motion] motion=0.00322 gate=0.006 stop=1
+[t=01428] presence=0.12 raw=0 stable=0 streak=(0,1) | raw_pred=idle(0.52) effective_pred=none none_prob=0.07 visible=0 phase=track hint=center motion=0.0032 → proposed_action=SearchTurnLeft(0.99) final_action=SearchTurnLeft fire@1430 hold_until=1432 topk=[('SearchTurnLeft', 0.9897835850715637), ('PatrolStepRight', 0.006859967485070229), ('SearchTurnRight', 0.0029361718334257603)]
+[→ UE] #689 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[← UE] #689 Action start! args: ()
+[GT] #689 visible=True, distance=822.22
+[motion] motion=0.00321 gate=0.006 stop=1
+[motion] motion=0.00324 gate=0.006 stop=1
+[motion] motion=0.01931 gate=0.006 stop=0
+[motion] motion=0.07544 gate=0.006 stop=0
+[motion] motion=0.04564 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00576 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00585 gate=0.006 stop=1
+direction=center
+[GT] #689 visible=True, distance=822.22
+[← UE] #689 Action end! args: ()
+[motion] motion=0.00423 gate=0.006 stop=1
+[execution] #689 SearchTurn completed
+[motion] motion=0.00411 gate=0.006 stop=1
+[t=01456] presence=0.36 raw=0 stable=0 streak=(0,1) | raw_pred=idle(0.53) effective_pred=none none_prob=0.06 visible=0 phase=track hint=center motion=0.0041 → proposed_action=PatrolStepRight(0.95) final_action=PatrolStepRight fire@1458 hold_until=1460 topk=[('PatrolStepRight', 0.9456589818000793), ('PatrolStepLeft', 0.054340992122888565)]
+[→ UE] #690 PatrolStep_noatt, 50.0, after_id=0
+[execution] sent PatrolStepRight, waiting for /actstart
+[← UE] #690 Action start! args: ()
+[GT] #690 visible=True, distance=822.22
+[motion] motion=0.00389 gate=0.006 stop=1
+[motion] motion=0.00375 gate=0.006 stop=1
+[motion] motion=0.03420 gate=0.006 stop=0
+[motion] motion=0.07209 gate=0.006 stop=0
+[← UE] #690 Action running
+[motion] motion=0.07137 gate=0.006 stop=0
+direction=right
+[motion] motion=0.06903 gate=0.006 stop=0
+direction=right
+[t=01472] presence=1.00 raw=1 stable=1 streak=(1,0) | raw_pred=move(0.49) effective_pred=move none_prob=0.06 visible=1 phase=track hint=right motion=0.0690 → proposed_action=StrafeRight(0.84) final_action=StrafeRight fire@1474 hold_until=1476 topk=[('StrafeRight', 0.844637930393219), ('Advance', 0.05749061331152916), ('Attack2', 0.051432278007268906)]
+[→ UE] #691 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #690 Action aborted! args: (True, 785.0198364257812)
+[execution] #690 PatrolStep superseded
+[← UE] #691 Action start! args: ()
+[GT] #691 visible=True, distance=684.69
+[motion] motion=0.06504 gate=0.006 stop=0
+direction=right
+[motion] motion=0.06205 gate=0.006 stop=0
+direction=right
+[motion] motion=0.05842 gate=0.006 stop=0
+direction=right
+[motion] motion=0.04253 gate=0.006 stop=0
+direction=center
+[motion] motion=0.09672 gate=0.006 stop=0
+direction=center
+[← UE] #691 Action buffer ready! args: ()
+[execution] #691 Strafe action buffer ready
+[motion] motion=0.12790 gate=0.006 stop=0
+direction=center
+[t=01487] presence=0.93 raw=1 stable=1 streak=(7,0) | raw_pred=move(0.63) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.1279 → proposed_action=Attack1(0.08) final_action=Attack1 fire@1489 hold_until=1491 topk=[('StrafeRight', 0.3650786876678467), ('Advance', 0.24119171500205994), ('Attack2', 0.24095217883586884)]
+[→ UE] #692 attack1, 0.0, after_id=691
+[buffer] #692 reserved after #691
+[GT] #691 visible=True, distance=232.14
+[← UE] #691 Action end! args: ()
+[motion] motion=0.14578 gate=0.006 stop=0
+direction=center
+[execution] #691 StrafeRight completed
+[← UE] #692 Action start! args: ()
+[GT] #692 visible=True, distance=272.32
+[← UE] #692Boss普攻開始！args: ()
+
+[motion] motion=0.15073 gate=0.006 stop=0
+direction=center
+[buffer] #692 activated
+[motion] motion=0.13463 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01493, skip new inference
+[motion] motion=0.09346 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01495, skip new inference
+[motion] motion=0.01213 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=01499, skip new inference
+[motion] motion=0.00984 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=01503, skip new inference
+[motion] motion=0.00756 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=01507, skip new inference
+[motion] motion=0.00585 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01511, skip new inference
+[motion] motion=0.00509 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01515, skip new inference
+[motion] motion=0.00731 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=01519, skip new inference
+[motion] motion=0.03213 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=01523, skip new inference
+[← UE] #692 Boss普攻結束！args: ()
+
+[GT] #692 visible=True, distance=433.11
+[← UE] #692 Action end! args: ()
+[motion] motion=0.08244 gate=0.006 stop=0
+direction=center
+[execution] #692 Attack1 completed
+[motion] motion=0.09505 gate=0.006 stop=0
+direction=center
+[t=01528] presence=1.00 raw=1 stable=1 streak=(1,0) | raw_pred=attack(0.79) effective_pred=attack none_prob=0.00 visible=1 phase=track hint=center motion=0.0951 → proposed_action=Advance(0.34) final_action=Advance fire@1530 hold_until=1532 topk=[('Attack2', 0.34178927540779114), ('Advance', 0.34002602100372314), ('Attack1', 0.12012117356061935)]
+[→ UE] #693 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #693 Action start! args: ()
+[GT] #693 visible=True, distance=433.11
+[motion] motion=0.10967 gate=0.006 stop=0
+direction=center
+[motion] motion=0.10281 gate=0.006 stop=0
+direction=center
+[motion] motion=0.06535 gate=0.006 stop=0
+direction=center
+[motion] motion=0.04700 gate=0.006 stop=0
+direction=center
+[← UE] #693 Action running
+[motion] motion=0.06045 gate=0.006 stop=0
+direction=center
+[motion] motion=0.06152 gate=0.006 stop=0
+direction=center
+[t=01544] presence=0.99 raw=1 stable=1 streak=(7,0) | raw_pred=move(0.69) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0615 → proposed_action=Attack2(0.34) final_action=Attack2 fire@1546 hold_until=1548 topk=[('Advance', 0.39943188428878784), ('Attack2', 0.34421148896217346), ('Attack1', 0.14990779757499695)]
+[→ UE] #694 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #693 Action aborted! args: (False, 1134.2298583984375)
+[motion] motion=0.06414 gate=0.006 stop=0
+[← UE] #694 Action start! args: ()
+direction=center[GT] #694 visible=False, distance=290.41
+
+[execution] #693 Advance superseded
+[← UE] #694 Boss技能1開始！args: ()
+
+[motion] motion=0.06478 gate=0.006 stop=0
+direction=center
+[motion] motion=0.06537 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01549, skip new inference
+[motion] motion=0.06423 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01551, skip new inference
+[motion] motion=0.03007 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01555, skip new inference
+[motion] motion=0.00742 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01559, skip new inference
+[motion] motion=0.03992 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01563, skip new inference
+[motion] motion=0.05948 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01567, skip new inference
+[motion] motion=0.01522 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01571, skip new inference
+[motion] motion=0.00455 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01575, skip new inference
+[motion] motion=0.00450 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01579, skip new inference
+[motion] motion=0.00438 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=01583, skip new inference
+[motion] motion=0.00439 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=01587, skip new inference
+[← UE] #694 Boss技能1結束！args: ()
+
+[GT] #694 visible=False, distance=82.16
+[← UE] #694 Action end! args: ()
+[motion] motion=0.00985 gate=0.006 stop=0
+[execution] #694 Attack2 completed
+[motion] motion=0.01122 gate=0.006 stop=0
+direction=center
+[t=01592] presence=0.80 raw=1 stable=1 streak=(0,0) | raw_pred=move(0.52) effective_pred=move none_prob=0.04 visible=1 phase=track hint=center motion=0.0112 → proposed_action=StrafeRight(0.33) final_action=StrafeRight fire@1594 hold_until=1596 topk=[('StrafeRight', 0.3260391056537628), ('Advance', 0.2235046923160553), ('Attack2', 0.1716035008430481)]
+[→ UE] #695 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #695 Strafe rejected: player not seen! args: ()
+[motion] motion=0.01202 gate=0.006 stop=0
+direction=center
+[execution] StrafeRight rejected -> runtime fallback pending
+[motion] motion=0.01202 gate=0.006 stop=0
+direction=center
+[→ UE] #696 advance_noatt, 0.0, after_id=0
+[← UE] #695 Action aborted! args: (False, 735.5054321289062)
+[OSC stale] #695 act_abort, current=#696
+[← UE] #696 Action start! args: ()
+[GT] #696 visible=False, distance=82.16
+[motion] motion=0.00531 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00460 gate=0.006 stop=1
+direction=center
+[motion] motion=0.01178 gate=0.006 stop=0
+[motion] motion=0.03697 gate=0.006 stop=0
+[← UE] #696 Action running
+[motion] motion=0.05384 gate=0.006 stop=0
+direction=center
+[t=01611] presence=0.99 raw=1 stable=1 streak=(0,0) | raw_pred=move(0.67) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0538 → proposed_action=Advance(0.93) final_action=Advance fire@1613 hold_until=1615 topk=[('Advance', 0.9349035620689392), ('EvadeBack', 0.06503927707672119), ('PatrolStepRight', 5.287627936922945e-05)]
+[→ UE] #697 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #696 Action aborted! args: (False, 735.5054321289062)
+[execution] #696 Advance superseded
+[motion] motion=0.06447 gate=0.006 stop=0
+direction=center
+[← UE] Boss受傷！ Hp=420.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.07359 gate=0.006 stop=0
+direction=right
+[UE event] boss hit x 1
+[← UE] #697 Action running
+[motion] motion=0.08740 gate=0.006 stop=0
+direction=right
+[t=01622] presence=1.00 raw=1 stable=1 streak=(3,0) | raw_pred=move(0.77) effective_pred=move none_prob=0.02 visible=1 phase=track hint=right motion=0.0874 → proposed_action=Advance(0.98) final_action=Advance fire@1624 hold_until=1626 topk=[('Advance', 0.9843043684959412), ('EvadeBack', 0.015693537890911102), ('PatrolStepRight', 1.0489310398043017e-06)]
+[rollout] saved 20 steps -> data\rollouts\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\rollout_v4_train_rl_v2_actor_0_1797455240981.npz
+[→ UE] #698 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #697 Action aborted! args: (False, 735.5054321289062)
+[motion] motion=0.09374 gate=0.006 stop=0
+direction=right
+[execution] #697 Advance superseded
+[motion] motion=0.10050 gate=0.006 stop=0
+direction=right
+[← UE] #698 Action running
+[motion] motion=0.11030 gate=0.006 stop=0
+direction=right
+[motion] motion=0.11364 gate=0.006 stop=0
+direction=right
+[t=01628] presence=0.98 raw=1 stable=1 streak=(7,0) | raw_pred=move(0.77) effective_pred=move none_prob=0.03 visible=1 phase=track hint=right motion=0.1136 → proposed_action=Advance(0.98) final_action=Advance fire@1630 hold_until=1632 topk=[('Advance', 0.9802343249320984), ('EvadeBack', 0.01976526342332363), ('SearchTurnRight', 2.9790061262247036e-07)]
+[→ UE] #699 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #698 Boss cant move! args: (698,)
+[← UE] #698 Action aborted! args: (False, 735.5054321289062)
+[motion] motion=0.07010 gate=0.006 stop=0
+direction=center
+[execution] #698 Advance superseded
+[motion] motion=0.05458 gate=0.006 stop=0
+direction=center
+[← UE] #699 Action start! args: ()
+[GT] #699 visible=False, distance=784.58
+[motion] motion=0.03425 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03197 gate=0.006 stop=0
+direction=center
+[motion] motion=0.05530 gate=0.006 stop=0
+[motion] motion=0.03056 gate=0.006 stop=0
+[← UE] #699 Action running
+[← UE] #699 Boss cant move! args: (699,)
+[GT] #699 visible=False, distance=624.95
+[← UE] #699 Action end! args: ()
+[motion] motion=0.00688 gate=0.006 stop=0
+[execution] #699 Advance completed
+[motion] motion=0.00752 gate=0.006 stop=0
+[→ UE] #700 SearchTurn, 90.0, after_id=0
+[motion] motion=0.00932 gate=0.006 stop=0
+[← UE] #700 Action start! args: ()
+[GT] #700 visible=False, distance=617.91
+[motion] motion=0.03776 gate=0.006 stop=0
+[motion] motion=0.09742 gate=0.006 stop=0
+[motion] motion=0.17508 gate=0.006 stop=0
+direction=center
+[GT] #700 visible=False, distance=397.01
+[← UE] #700 Action end! args: ()
+[motion] motion=0.05779 gate=0.006 stop=0
+direction=left
+[execution] #700 SearchTurn completed
+[motion] motion=0.02073 gate=0.006 stop=0
+direction=center
+[t=01668] presence=0.50 raw=0 stable=1 streak=(0,0) | raw_pred=move(0.49) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0207 → proposed_action=Advance(0.40) final_action=Advance fire@1670 hold_until=1672 topk=[('Advance', 0.40110406279563904), ('Attack2', 0.3179923892021179), ('Attack1', 0.15984603762626648)]
+[→ UE] #701 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #701 Action start! args: ()
+[GT] #701 visible=False, distance=186.79
+[motion] motion=0.01069 gate=0.006 stop=0
+direction=center
+[← UE] #701 Action running
+[motion] motion=0.01046 gate=0.006 stop=0
+direction=center
+[← UE] #701 Boss cant move! args: (701,)
+[motion] motion=0.01012 gate=0.006 stop=0
+[GT] #701 visible=False, distance=94.56
+[← UE] #701 Action end! args: ()
+[motion] motion=0.00331 gate=0.006 stop=1
+[execution] #701 Advance completed
+[motion] motion=0.00330 gate=0.006 stop=1
+[→ UE] #702 EvadeBack, 0.0, after_id=0
+[← UE] #702 Action start! args: ()
+[motion] motion=0.03633 gate=0.006 stop=0
+[motion] motion=0.03672 gate=0.006 stop=0
+direction=left
+[motion] motion=0.01756 gate=0.006 stop=0
+direction=left
+[motion] motion=0.01225 gate=0.006 stop=0
+direction=center
+[motion] motion=0.00325 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00864 gate=0.006 stop=0
+[motion] motion=0.03733 gate=0.006 stop=0
+[GT] #702 visible=True, distance=123.98
+[← UE] #702 Action end! args: ()
+[motion] motion=0.03545 gate=0.006 stop=0
+direction=center
+[execution] #702 EvadeBack completed
+[motion] motion=0.05034 gate=0.006 stop=0
+direction=center
+[t=01704] presence=0.93 raw=1 stable=1 streak=(1,0) | raw_pred=move(0.49) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.0503 → proposed_action=Attack1(0.15) final_action=Attack1 fire@1706 hold_until=1708 topk=[('Advance', 0.39974069595336914), ('Attack2', 0.3356979191303253), ('Attack1', 0.15304364264011383)]
+[→ UE] #703 attack1, 0.0, after_id=0
+[execution] sent Attack1, waiting for /actstart
+[← UE] #703 Action start! args: ()
+[GT] #703 visible=True, distance=127.21
+[motion] motion=0.07445 gate=0.006 stop=0
+[← UE] #703Boss普攻開始！args: ()
+
+direction=center
+[motion] motion=0.07673 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01708, skip new inference
+[motion] motion=0.04487 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01711, skip new inference
+[motion] motion=0.02395 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=01715, skip new inference
+[motion] motion=0.01486 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01719, skip new inference
+[motion] motion=0.00388 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01723, skip new inference
+[motion] motion=0.00391 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01727, skip new inference
+[← UE] 玩家受傷！ Hp=40.0, damage=20.0
+
+[motion] motion=0.00401 gate=0.006 stop=1
+[UE event] player hit x 1
+[decision freeze] attack_active=1 at t=01731, skip new inference
+[motion] motion=0.03414 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=01735, skip new inference
+[motion] motion=0.06335 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01739, skip new inference
+[← UE] #703 Boss普攻結束！args: ()
+
+[GT] #703 visible=True, distance=89.35
+[← UE] #703 Action end! args: ()
+[motion] motion=0.07251 gate=0.006 stop=0
+direction=center
+[execution] #703 Attack1 completed
+[motion] motion=0.08156 gate=0.006 stop=0
+direction=center
+[t=01741] presence=1.00 raw=1 stable=1 streak=(2,0) | raw_pred=attack(0.51) effective_pred=attack none_prob=0.00 visible=1 phase=track hint=center motion=0.0816 → proposed_action=Attack2(0.29) final_action=Attack2 fire@1743 hold_until=1745 topk=[('Advance', 0.3156600892543793), ('Attack2', 0.2894040644168854), ('Attack1', 0.11989852786064148)]
+[→ UE] #704 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #704 Action start! args: ()
+[GT] #704 visible=True, distance=89.35
+[← UE] #704 Boss技能1開始！args: ()
+
+[motion] motion=0.11308 gate=0.006 stop=0
+direction=center
+[motion] motion=0.13433 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01744, skip new inference
+[← UE] 玩家受傷！ Hp=20.0, damage=20.0
+
+[motion] motion=0.11374 gate=0.006 stop=0
+direction=center
+[UE event] player hit x 1
+[decision freeze] attack_active=1 at t=01747, skip new inference
+[motion] motion=0.02713 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01751, skip new inference
+[motion] motion=0.02635 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01755, skip new inference
+[motion] motion=0.02140 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01759, skip new inference
+[motion] motion=0.00582 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01763, skip new inference
+[motion] motion=0.00530 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01767, skip new inference
+[motion] motion=0.00460 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01771, skip new inference
+[motion] motion=0.00458 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01775, skip new inference
+[motion] motion=0.00456 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=01779, skip new inference
+[← UE] #704 Boss技能1結束！args: ()
+
+[motion] motion=0.05635 gate=0.006 stop=0
+[GT] #704 visible=True, distance=150.22
+[← UE] #704 Action end! args: ()
+direction=center
+[execution] #704 Attack2 completed
+[motion] motion=0.06732 gate=0.006 stop=0
+direction=center
+[t=01784] presence=1.00 raw=1 stable=1 streak=(15,0) | raw_pred=move(0.63) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0673 → proposed_action=Attack1(0.12) final_action=Attack1 fire@1786 hold_until=1788 topk=[('Advance', 0.31845518946647644), ('Attack2', 0.2951716482639313), ('Attack1', 0.12057377398014069)]
+[→ UE] #705 attack1, 0.0, after_id=0
+[execution] sent Attack1, waiting for /actstart
+[← UE] #705 Action start! args: ()
+[GT] #705 visible=True, distance=156.25
+[motion] motion=0.08681 gate=0.006 stop=0
+direction=center[← UE] #705Boss普攻開始！args: ()
+
+
+[motion] motion=0.07308 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01788, skip new inference
+[motion] motion=0.03453 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01791, skip new inference
+[motion] motion=0.05532 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01795, skip new inference
+[motion] motion=0.12989 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01799, skip new inference
+[motion] motion=0.08265 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=01803, skip new inference
+[motion] motion=0.02308 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01807, skip new inference
+[motion] motion=0.01696 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01811, skip new inference
+[motion] motion=0.00836 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=01815, skip new inference
+[← UE] 玩家受傷！ Hp=0.0, damage=20.0
+
+[UE terminal] Boss win detected from player_health<=0
+
+[← UE] 回合結束！args: ()
+
+
+====
+玩家測試10episode中的episode 5
+
+[motion] motion=0.04488 gate=0.006 stop=0
+[t=00007] presence=0.58 raw=0 stable=0 streak=(0,0) | raw_pred=move(0.77) effective_pred=none none_prob=0.01 visible=0 phase=track hint=center motion=0.0449 → proposed_action=PatrolStepRight(0.29) final_action=PatrolStepRight fire@9 hold_until=11 topk=[('SearchTurnRight', 0.6585068106651306), ('PatrolStepRight', 0.2926276624202728), ('SearchTurnLeft', 0.03179120644927025)]
+[→ UE] #223 PatrolStep_noatt, 50.0, after_id=0
+[execution] sent PatrolStepRight, waiting for /actstart
+[← UE] #223 Action start! args: ()
+[GT] #223 visible=True, distance=1338.63
+[motion] motion=0.03983 gate=0.006 stop=0
+[motion] motion=0.05414 gate=0.006 stop=0
+[← UE] #223 Action running
+[motion] motion=0.04019 gate=0.006 stop=0
+[motion] motion=0.04192 gate=0.006 stop=0
+direction=center
+[t=00020] presence=0.74 raw=1 stable=1 streak=(0,0) | raw_pred=move(0.74) effective_pred=move none_prob=0.01 visible=1 phase=track hint=center motion=0.0419 → proposed_action=StrafeRight(0.85) final_action=StrafeRight fire@22 hold_until=24 topk=[('StrafeRight', 0.8481855988502502), ('Advance', 0.053986113518476486), ('Attack2', 0.04328077286481857)]
+[→ UE] #224 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #223 Action aborted! args: (True, 861.7840576171875)
+[execution] #223 PatrolStep superseded
+[← UE] #224 Action start! args: ()
+[GT] #224 visible=True, distance=684.92
+[motion] motion=0.04529 gate=0.006 stop=0
+direction=center
+[motion] motion=0.04886 gate=0.006 stop=0
+direction=center
+[motion] motion=0.12485 gate=0.006 stop=0
+direction=center
+[← UE] #224 Action buffer ready! args: ()
+[motion] motion=0.16448 gate=0.006 stop=0
+direction=right
+[execution] #224 Strafe action buffer ready
+[motion] motion=0.14349 gate=0.006 stop=0
+direction=right
+[t=00032] presence=0.98 raw=1 stable=1 streak=(5,0) | raw_pred=move(0.84) effective_pred=move none_prob=0.01 visible=1 phase=track hint=right motion=0.1435 → proposed_action=Attack2(0.18) final_action=Attack2 fire@34 hold_until=36 topk=[('StrafeRight', 0.5429161190986633), ('Attack2', 0.1833922415971756), ('Advance', 0.16713203489780426)]
+[→ UE] #225 attack2, 0.0, after_id=224
+[buffer] #225 reserved after #224
+[motion] motion=0.12210 gate=0.006 stop=0
+direction=center
+[GT] #224 visible=True, distance=89.24
+[← UE] #224 Action end! args: ()
+[execution] #224 StrafeRight completed
+[← UE] Boss受傷！ Hp=480.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.14116 gate=0.006 stop=0
+direction=center
+[UE event] boss hit x 1
+[← UE] #225 Action start! args: ()
+[GT] #225 visible=True, distance=89.24
+[← UE] #225 Boss技能1開始！args: ()
+
+[buffer] #225 activated
+[motion] motion=0.13345 gate=0.006 stop=0
+direction=left
+[motion] motion=0.13211 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00040, skip new inference
+[motion] motion=0.11000 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00043, skip new inference
+[← UE] 玩家受傷！ Hp=80.0, damage=20.0
+
+[motion] motion=0.07153 gate=0.006 stop=0
+direction=center
+[UE event] player hit x 1
+[decision freeze] attack_active=1 at t=00047, skip new inference
+[motion] motion=0.04246 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00051, skip new inference
+[motion] motion=0.05747 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00055, skip new inference
+[motion] motion=0.04051 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00059, skip new inference
+[motion] motion=0.01206 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00063, skip new inference
+[motion] motion=0.00798 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00067, skip new inference
+[motion] motion=0.00911 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00071, skip new inference
+[← UE] Boss受傷！ Hp=460.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[← UE] #225 Boss技能1結束！args: ()
+
+[motion] motion=0.01385 gate=0.006 stop=0
+direction=right
+[UE event] boss hit x 1
+[GT] #225 visible=True, distance=170.30
+[← UE] #225 Action end! args: ()
+[motion] motion=0.01616 gate=0.006 stop=0
+direction=right
+[execution] #225 Attack2 completed
+[motion] motion=0.02364 gate=0.006 stop=0
+direction=right
+[t=00077] presence=0.99 raw=1 stable=1 streak=(20,0) | raw_pred=move(0.58) effective_pred=move none_prob=0.03 visible=1 phase=track hint=right motion=0.0236 → proposed_action=EvadeBack(0.08) final_action=EvadeBack fire@79 hold_until=81 topk=[('StrafeRight', 0.6269734501838684), ('Advance', 0.11493223160505295), ('Attack2', 0.09177155792713165)]
+[→ UE] #226 EvadeBack, 0.0, after_id=0
+[execution] sent EvadeBack, waiting for /actstart
+[← UE] #226 Action start! args: ()
+[motion] motion=0.04404 gate=0.006 stop=0
+direction=right
+[motion] motion=0.05978 gate=0.006 stop=0
+direction=right
+[motion] motion=0.08976 gate=0.006 stop=0
+direction=right
+[motion] motion=0.04757 gate=0.006 stop=0
+direction=right
+[motion] motion=0.01305 gate=0.006 stop=0
+direction=right
+[motion] motion=0.01740 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01668 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01235 gate=0.006 stop=0
+direction=center
+[GT] #226 visible=True, distance=117.55
+[← UE] #226 Action end! args: ()
+[execution] #226 EvadeBack completed
+[motion] motion=0.01969 gate=0.006 stop=0
+direction=right
+[t=00106] presence=0.98 raw=1 stable=1 streak=(29,0) | raw_pred=move(0.57) effective_pred=move none_prob=0.03 visible=1 phase=track hint=right motion=0.0197 → proposed_action=Attack2(0.13) final_action=Attack2 fire@108 hold_until=110 topk=[('StrafeRight', 0.5140591263771057), ('Advance', 0.16294099390506744), ('Attack2', 0.1274491846561432)]
+[→ UE] #227 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[motion] motion=0.02311 gate=0.006 stop=0
+direction=right
+[← UE] Boss受傷！ Hp=440.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[← UE] #227 Action start! args: ()
+[GT] #227 visible=True, distance=116.56
+[← UE] #227 Boss技能1開始！args: ()
+
+[motion] motion=0.04383 gate=0.006 stop=0
+direction=right
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00111, skip new inference
+[motion] motion=0.08272 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00115, skip new inference
+[motion] motion=0.07184 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00119, skip new inference
+[motion] motion=0.06452 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00123, skip new inference
+[motion] motion=0.03022 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00127, skip new inference
+[← UE] Boss受傷！ Hp=420.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.00309 gate=0.006 stop=1
+direction=center
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00131, skip new inference
+[motion] motion=0.00649 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00135, skip new inference
+[motion] motion=0.01051 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00139, skip new inference
+[motion] motion=0.00740 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00143, skip new inference
+[← UE] #227 Boss技能1結束！args: ()
+
+[GT] #227 visible=False, distance=305.65
+[← UE] #227 Action end! args: ()
+[motion] motion=0.00332 gate=0.006 stop=1
+direction=center
+[execution] #227 Attack2 completed
+[motion] motion=0.00315 gate=0.006 stop=1
+direction=center
+[t=00148] presence=0.28 raw=0 stable=1 streak=(0,2) | raw_pred=move(0.59) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.0032 → proposed_action=Attack2(0.15) final_action=Attack2 fire@150 hold_until=152 topk=[('StrafeRight', 0.37263837456703186), ('Advance', 0.20076210796833038), ('Attack2', 0.15208065509796143)]
+[→ UE] #228 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #228 Action start! args: ()
+[GT] #228 visible=False, distance=321.54
+[← UE] #228 Boss技能1開始！args: ()
+
+[motion] motion=0.00310 gate=0.006 stop=1
+[motion] motion=0.00305 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00152, skip new inference
+[motion] motion=0.00397 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00155, skip new inference
+[motion] motion=0.00509 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00159, skip new inference
+[← UE] Boss受傷！ Hp=400.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.03537 gate=0.006 stop=0
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00163, skip new inference
+[motion] motion=0.03425 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00167, skip new inference
+[motion] motion=0.00322 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00171, skip new inference
+[motion] motion=0.00313 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00175, skip new inference
+[motion] motion=0.00382 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00179, skip new inference
+[motion] motion=0.00292 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00183, skip new inference
+[motion] motion=0.00292 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00187, skip new inference
+[← UE] #228 Boss技能1結束！args: ()
+
+[GT] #228 visible=False, distance=251.47
+[← UE] #228 Action end! args: ()
+[motion] motion=0.00291 gate=0.006 stop=1
+[execution] #228 Attack2 completed
+[motion] motion=0.00294 gate=0.006 stop=1
+[t=00192] presence=0.16 raw=0 stable=0 streak=(0,4) | raw_pred=move(0.60) effective_pred=none none_prob=0.04 visible=0 phase=reacq hint=center motion=0.0029 → proposed_action=SearchTurnLeft(0.29) final_action=SearchTurnLeft fire@194 hold_until=196 topk=[('SearchTurnRight', 0.4636113941669464), ('SearchTurnLeft', 0.2872079610824585), ('PatrolStepLeft', 0.16402888298034668)]
+[→ UE] #229 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[← UE] #229 Action start! args: ()
+[GT] #229 visible=False, distance=198.76
+[motion] motion=0.00293 gate=0.006 stop=1
+[← UE] Boss受傷！ Hp=380.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.08002 gate=0.006 stop=0
+[UE event] boss hit x 1
+[motion] motion=0.09084 gate=0.006 stop=0
+[motion] motion=0.01078 gate=0.006 stop=0
+[motion] motion=0.01013 gate=0.006 stop=0
+[GT] #229 visible=False, distance=256.33
+[← UE] #229 Action end! args: ()
+[motion] motion=0.00388 gate=0.006 stop=1
+[execution] #229 SearchTurn completed
+[motion] motion=0.00374 gate=0.006 stop=1
+[→ UE] #230 SearchTurn, 135.0, after_id=0
+[← UE] #230 Action start! args: ()
+[GT] #230 visible=False, distance=178.10
+[motion] motion=0.00356 gate=0.006 stop=1
+[motion] motion=0.08203 gate=0.006 stop=0
+[motion] motion=0.16477 gate=0.006 stop=0
+direction=center
+[motion] motion=0.09714 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01761 gate=0.006 stop=0
+direction=right
+[GT] #230 visible=True, distance=231.02
+[← UE] #230 Action end! args: ()
+[execution] #230 SearchTurn completed
+[motion] motion=0.00620 gate=0.006 stop=0
+[t=00239] presence=0.24 raw=0 stable=0 streak=(0,0) | raw_pred=idle(0.52) effective_pred=none none_prob=0.04 visible=0 phase=track hint=center motion=0.0062 → proposed_action=SearchTurnLeft(0.99) final_action=SearchTurnLeft fire@241 hold_until=243 topk=[('SearchTurnLeft', 0.9869083166122437), ('PatrolStepRight', 0.008416281081736088), ('SearchTurnRight', 0.004248916171491146)]
+[→ UE] #231 SearchTurn, -50.0, after_id=0
+[execution] sent SearchTurnLeft, waiting for /actstart
+[← UE] #231 Action start! args: ()
+[GT] #231 visible=True, distance=294.62
+[motion] motion=0.01069 gate=0.006 stop=0
+[motion] motion=0.07789 gate=0.006 stop=0
+direction=right
+[motion] motion=0.05744 gate=0.006 stop=0
+direction=right
+[← UE] Boss受傷！ Hp=360.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.00872 gate=0.006 stop=0
+direction=right
+[UE event] boss hit x 1
+[motion] motion=0.06167 gate=0.006 stop=0
+direction=right
+[GT] #231 visible=True, distance=168.13
+[← UE] #231 Action end! args: ()
+[execution] #231 SearchTurn completed
+[motion] motion=0.09094 gate=0.006 stop=0
+direction=right
+[t=00263] presence=0.50 raw=0 stable=1 streak=(0,0) | raw_pred=move(0.63) effective_pred=move none_prob=0.07 visible=1 phase=track hint=right motion=0.0909 → proposed_action=StrafeRight(0.55) final_action=StrafeRight fire@265 hold_until=267 topk=[('StrafeRight', 0.5548880696296692), ('EvadeBack', 0.3049270510673523), ('StrafeLeft', 0.060304850339889526)]
+[→ UE] #232 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #232 Action start! args: ()
+[GT] #232 visible=True, distance=235.79
+[motion] motion=0.03094 gate=0.006 stop=0
+direction=right
+[motion] motion=0.08274 gate=0.006 stop=0
+direction=right
+[← UE] #232 Action buffer ready! args: ()
+[motion] motion=0.09366 gate=0.006 stop=0
+direction=center
+[execution] #232 Strafe action buffer ready
+[motion] motion=0.08723 gate=0.006 stop=0
+direction=right
+[t=00276] presence=0.94 raw=1 stable=1 streak=(4,0) | raw_pred=move(0.57) effective_pred=move none_prob=0.03 visible=1 phase=track hint=right motion=0.0872 → proposed_action=StrafeRight(0.86) final_action=StrafeRight fire@278 hold_until=280 topk=[('StrafeRight', 0.8565311431884766), ('Advance', 0.05542580410838127), ('Attack2', 0.05065154284238815)]
+[→ UE] #233 StrafeRight_noatt, 0.0, after_id=232
+[buffer] #233 reserved after #232
+[GT] #232 visible=True, distance=101.53
+[← UE] #232 Action end! args: ()
+[motion] motion=0.09550 gate=0.006 stop=0
+direction=center
+[execution] #232 StrafeRight completed
+[motion] motion=0.10814 gate=0.006 stop=0
+direction=center
+[← UE] #233 Action start! args: ()
+[GT] #233 visible=True, distance=83.97
+[buffer] #233 activated
+[motion] motion=0.10589 gate=0.006 stop=0
+direction=center
+[← UE] Boss受傷！ Hp=340.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.11201 gate=0.006 stop=0
+direction=center
+[UE event] boss hit x 1
+[motion] motion=0.16266 gate=0.006 stop=0
+direction=center
+[motion] motion=0.19993 gate=0.006 stop=0
+direction=center
+[← UE] #233 Action buffer ready! args: ()
+[execution] #233 Strafe action buffer ready
+[motion] motion=0.21178 gate=0.006 stop=0
+direction=center
+[t=00297] presence=1.00 raw=1 stable=1 streak=(11,0) | raw_pred=move(0.80) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.2118 → proposed_action=Attack1(0.09) final_action=Attack1 fire@299 hold_until=301 topk=[('Attack2', 0.4197733998298645), ('Advance', 0.326592355966568), ('Attack3', 0.10494334995746613)]
+[→ UE] #234 attack1, 0.0, after_id=233
+[buffer] #234 reserved after #233
+[motion] motion=0.19095 gate=0.006 stop=0
+direction=center
+[GT] #233 visible=True, distance=297.54
+[← UE] #233 Action end! args: ()
+[execution] #233 StrafeRight completed
+[motion] motion=0.15731 gate=0.006 stop=0
+direction=center
+[← UE] #234 Action start! args: ()
+[GT] #234 visible=True, distance=319.28
+[← UE] #234Boss普攻開始！args: ()
+
+[buffer] #234 activated
+[motion] motion=0.10365 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07310 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00304, skip new inference
+[motion] motion=0.01871 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00307, skip new inference
+[motion] motion=0.00669 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00311, skip new inference
+[motion] motion=0.00700 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00315, skip new inference
+[motion] motion=0.00689 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00319, skip new inference
+[motion] motion=0.00562 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00323, skip new inference
+[motion] motion=0.02239 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00327, skip new inference
+[← UE] #234 Boss普攻結束！args: ()
+
+[GT] #234 visible=True, distance=264.60
+[← UE] #234 Action end! args: ()
+[motion] motion=0.04694 gate=0.006 stop=0
+direction=center
+[execution] #234 Attack1 completed
+[motion] motion=0.06146 gate=0.006 stop=0
+direction=center
+[t=00330] presence=1.00 raw=1 stable=1 streak=(23,0) | raw_pred=move(0.44) effective_pred=move none_prob=0.00 visible=1 phase=track hint=center motion=0.0615 → proposed_action=Attack2(0.27) final_action=Attack2 fire@332 hold_until=334 topk=[('Advance', 0.30691078305244446), ('Attack2', 0.2733214199542999), ('StrafeRight', 0.12562836706638336)]
+[→ UE] #235 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[motion] motion=0.07465 gate=0.006 stop=0
+direction=center
+[← UE] #235 Action start! args: ()
+[GT] #235 visible=True, distance=190.30
+[← UE] #235 Boss技能1開始！args: ()
+
+[← UE] Boss受傷！ Hp=320.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.10323 gate=0.006 stop=0
+direction=center
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00335, skip new inference
+[motion] motion=0.10015 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00339, skip new inference
+[← UE] 玩家受傷！ Hp=60.0, damage=20.0
+
+[motion] motion=0.11588 gate=0.006 stop=0
+direction=center
+[UE event] player hit x 1
+[decision freeze] attack_active=1 at t=00343, skip new inference
+[motion] motion=0.09809 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00347, skip new inference
+[motion] motion=0.04644 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00351, skip new inference
+[motion] motion=0.01516 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00355, skip new inference
+[motion] motion=0.00723 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00359, skip new inference
+[motion] motion=0.00907 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00363, skip new inference
+[motion] motion=0.01709 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00367, skip new inference
+[← UE] Boss受傷！ Hp=300.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[← UE] #235 Boss技能1結束！args: ()
+
+[GT] #235 visible=True, distance=137.97
+[← UE] #235 Action end! args: ()
+[motion] motion=0.02855 gate=0.006 stop=0
+direction=center
+[UE event] boss hit x 1
+[execution] #235 Attack2 completed
+[motion] motion=0.03241 gate=0.006 stop=0
+direction=center
+[t=00372] presence=1.00 raw=1 stable=1 streak=(35,0) | raw_pred=move(0.52) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0324 → proposed_action=Attack1(0.11) final_action=Attack1 fire@374 hold_until=376 topk=[('Advance', 0.27634140849113464), ('Attack2', 0.22789038717746735), ('StrafeRight', 0.20944541692733765)]
+[→ UE] #236 attack1, 0.0, after_id=0
+[execution] sent Attack1, waiting for /actstart
+[← UE] #236 Action start! args: ()
+[GT] #236 visible=True, distance=137.97
+[← UE] #236Boss普攻開始！args: ()
+
+[motion] motion=0.05188 gate=0.006 stop=0
+direction=center
+[motion] motion=0.05945 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00376, skip new inference
+[motion] motion=0.06192 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00379, skip new inference
+[motion] motion=0.03504 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00383, skip new inference
+[motion] motion=0.01503 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00387, skip new inference
+[motion] motion=0.01033 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00391, skip new inference
+[motion] motion=0.00932 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00395, skip new inference
+[motion] motion=0.04687 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00399, skip new inference
+[← UE] #236 Boss普攻結束！args: ()
+
+[GT] #236 visible=True, distance=240.68
+[← UE] #236 Action end! args: ()
+[motion] motion=0.11844 gate=0.006 stop=0
+direction=center
+[execution] #236 Attack1 completed
+[motion] motion=0.12343 gate=0.006 stop=0
+direction=center
+[t=00404] presence=1.00 raw=1 stable=1 streak=(3,0) | raw_pred=attack(0.94) effective_pred=attack none_prob=0.00 visible=1 phase=track hint=center motion=0.1234 → proposed_action=Attack2(0.38) final_action=Attack2 fire@406 hold_until=408 topk=[('Attack2', 0.37946149706840515), ('Advance', 0.34503063559532166), ('Attack1', 0.11279953271150589)]
+[→ UE] #237 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #237 Action start! args: ()
+[GT] #237 visible=True, distance=240.68
+[← UE] #237 Boss技能1開始！args: ()
+
+[motion] motion=0.09635 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07655 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00408, skip new inference
+[motion] motion=0.03544 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00411, skip new inference
+[motion] motion=0.01515 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00415, skip new inference
+[motion] motion=0.03568 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00419, skip new inference
+[motion] motion=0.04221 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00423, skip new inference
+[motion] motion=0.00420 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00427, skip new inference
+[motion] motion=0.00377 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00431, skip new inference
+[← UE] Boss受傷！ Hp=280.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.01376 gate=0.006 stop=0
+direction=left
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00435, skip new inference
+[motion] motion=0.03300 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00439, skip new inference
+[motion] motion=0.06402 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00443, skip new inference
+[← UE] #237 Boss技能1結束！args: ()
+
+[GT] #237 visible=True, distance=112.89
+[← UE] #237 Action end! args: ()
+[motion] motion=0.05488 gate=0.006 stop=0
+direction=left
+[execution] #237 Attack2 completed
+[motion] motion=0.04683 gate=0.006 stop=0
+direction=center
+[t=00447] presence=0.59 raw=0 stable=1 streak=(0,0) | raw_pred=move(0.59) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.0468 → proposed_action=Advance(0.31) final_action=Advance fire@449 hold_until=451 topk=[('Advance', 0.3067808151245117), ('Attack2', 0.26530128717422485), ('StrafeRight', 0.1421239823102951)]
+[→ UE] #238 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #238 Action start! args: ()
+[GT] #238 visible=False, distance=201.53
+[motion] motion=0.01540 gate=0.006 stop=0
+direction=right
+[motion] motion=0.02552 gate=0.006 stop=0
+direction=center
+[← UE] #238 Action running
+[motion] motion=0.05670 gate=0.006 stop=0
+direction=left
+[motion] motion=0.06428 gate=0.006 stop=0
+direction=left
+[t=00460] presence=0.85 raw=1 stable=1 streak=(4,0) | raw_pred=move(0.65) effective_pred=move none_prob=0.02 visible=1 phase=track hint=left motion=0.0643 → proposed_action=Attack1(0.14) final_action=Attack1 fire@462 hold_until=464 topk=[('Advance', 0.3401333689689636), ('Attack2', 0.3083285093307495), ('Attack1', 0.136367067694664)]
+[→ UE] #239 attack1, 0.0, after_id=0
+[execution] sent Attack1, waiting for /actstart
+[← UE] #238 Action aborted! args: (False, 1026.9832763671875)
+[execution] #238 Advance superseded
+[← UE] #239 Action start! args: ()
+[GT] #239 visible=False, distance=454.45
+[motion] motion=0.07848 gate=0.006 stop=0
+direction=left
+[← UE] #239Boss普攻開始！args: ()
+
+[motion] motion=0.08261 gate=0.006 stop=0
+direction=left
+[motion] motion=0.07812 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00464, skip new inference
+[motion] motion=0.04838 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00467, skip new inference
+[motion] motion=0.00388 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00471, skip new inference
+[motion] motion=0.00361 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00475, skip new inference
+[← UE] Boss受傷！ Hp=260.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.00358 gate=0.006 stop=1
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00479, skip new inference
+[motion] motion=0.00541 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00483, skip new inference
+[motion] motion=0.03283 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00487, skip new inference
+[← UE] #239 Boss普攻結束！args: ()
+
+[GT] #239 visible=False, distance=298.31
+[← UE] #239 Action end! args: ()
+[motion] motion=0.08269 gate=0.006 stop=0
+direction=center
+[execution] #239 Attack1 completed
+[motion] motion=0.08823 gate=0.006 stop=0
+direction=center
+[t=00492] presence=1.00 raw=1 stable=1 streak=(2,0) | raw_pred=attack(0.60) effective_pred=attack none_prob=0.00 visible=1 phase=track hint=center motion=0.0882 → proposed_action=StrafeRight(0.10) final_action=StrafeRight fire@494 hold_until=496 topk=[('Advance', 0.3094492554664612), ('Attack2', 0.29083335399627686), ('Attack1', 0.11724625527858734)]
+[→ UE] #240 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #240 Strafe rejected: player not seen! args: ()
+[execution] StrafeRight rejected -> runtime fallback pending
+[motion] motion=0.08486 gate=0.006 stop=0
+direction=center
+[→ UE] #241 advance_noatt, 0.0, after_id=0
+[← UE] #240 Action aborted! args: (False, 815.0599365234375)
+[OSC stale] #240 act_abort, current=#241
+[← UE] #241 Action start! args: ()
+[GT] #241 visible=False, distance=240.78
+[motion] motion=0.03759 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03586 gate=0.006 stop=0
+direction=left
+[← UE] Boss受傷！ Hp=240.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[← UE] #241 Action running
+[motion] motion=0.06815 gate=0.006 stop=0
+direction=center
+[UE event] boss hit x 1
+[motion] motion=0.07430 gate=0.006 stop=0
+direction=center
+[t=00508] presence=1.00 raw=1 stable=1 streak=(7,0) | raw_pred=move(0.81) effective_pred=move none_prob=0.01 visible=1 phase=track hint=center motion=0.0743 → proposed_action=Advance(0.92) final_action=Advance fire@510 hold_until=512 topk=[('Advance', 0.9150024652481079), ('EvadeBack', 0.08498731255531311), ('PatrolStepRight', 9.16952467377996e-06)]
+[→ UE] #242 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #241 Action aborted! args: (False, 693.9806518554688)
+[execution] #241 Advance superseded
+[motion] motion=0.08419 gate=0.006 stop=0
+direction=center
+[motion] motion=0.08965 gate=0.006 stop=0
+direction=center
+[← UE] #242 Action running
+[motion] motion=0.11987 gate=0.006 stop=0
+direction=center
+[t=00515] presence=0.87 raw=1 stable=1 streak=(10,0) | raw_pred=move(0.78) effective_pred=move none_prob=0.01 visible=1 phase=track hint=center motion=0.1199 → proposed_action=Advance(0.99) final_action=Advance fire@517 hold_until=519 topk=[('Advance', 0.9894518256187439), ('EvadeBack', 0.010548129677772522), ('SearchTurnRight', 9.122373256786886e-08)]
+[→ UE] #243 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #242 Action aborted! args: (False, 584.1976928710938)
+[execution] #242 Advance superseded
+[motion] motion=0.14089 gate=0.006 stop=0
+direction=center
+[motion] motion=0.12974 gate=0.006 stop=0
+direction=center
+[← UE] #243 Action running
+[motion] motion=0.06611 gate=0.006 stop=0
+direction=center
+[t=00523] presence=0.25 raw=0 stable=1 streak=(0,1) | raw_pred=move(0.71) effective_pred=move none_prob=0.02 visible=1 phase=track hint=center motion=0.0661 → proposed_action=Advance(0.99) final_action=Advance fire@525 hold_until=527 topk=[('Advance', 0.9865842461585999), ('EvadeBack', 0.01341251004487276), ('SearchTurnRight', 2.5694216674310155e-06)]
+[→ UE] #244 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #243 Action aborted! args: (False, 353.0065002441406)
+[execution] #243 Advance superseded
+[← UE] #244 Boss cant move! args: (244,)
+[motion] motion=0.03970 gate=0.006 stop=0
+direction=center
+[GT] #244 visible=False, distance=356.87
+[← UE] #244 Action end! args: ()
+[motion] motion=0.03747 gate=0.006 stop=0
+[execution] #244 Advance completed
+[motion] motion=0.03515 gate=0.006 stop=0
+[→ UE] #245 SearchTurn, 90.0, after_id=0
+[← UE] #245 Action start! args: ()
+[GT] #245 visible=False, distance=304.30
+[motion] motion=0.01629 gate=0.006 stop=0
+[motion] motion=0.10411 gate=0.006 stop=0
+[motion] motion=0.15300 gate=0.006 stop=0
+[motion] motion=0.03878 gate=0.006 stop=0
+[motion] motion=0.00415 gate=0.006 stop=1
+[GT] #245 visible=True, distance=256.84
+[← UE] #245 Action end! args: ()
+[execution] #245 SearchTurn completed
+[motion] motion=0.00406 gate=0.006 stop=1
+[t=00551] presence=0.08 raw=0 stable=0 streak=(0,7) | raw_pred=move(0.59) effective_pred=none none_prob=0.02 visible=0 phase=reacq hint=center motion=0.0041 → proposed_action=SearchTurnRight(0.64) final_action=SearchTurnRight fire@553 hold_until=555 topk=[('SearchTurnRight', 0.6401960849761963), ('PatrolStepLeft', 0.2557015120983124), ('PatrolStepRight', 0.0940922200679779)]
+[→ UE] #246 SearchTurn, 50.0, after_id=0
+[execution] sent SearchTurnRight, waiting for /actstart
+[← UE] #246 Action start! args: ()
+[GT] #246 visible=True, distance=256.84
+[motion] motion=0.00409 gate=0.006 stop=1
+[motion] motion=0.12372 gate=0.006 stop=0
+[motion] motion=0.09924 gate=0.006 stop=0
+[motion] motion=0.02535 gate=0.006 stop=0
+direction=right
+[← UE] Boss受傷！ Hp=220.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.03160 gate=0.006 stop=0
+direction=right
+[UE event] boss hit x 1
+[GT] #246 visible=True, distance=193.07
+[← UE] #246 Action end! args: ()
+[execution] #246 SearchTurn completed
+[motion] motion=0.06727 gate=0.006 stop=0
+direction=right
+[t=00574] presence=1.00 raw=1 stable=1 streak=(2,0) | raw_pred=move(0.69) effective_pred=move none_prob=0.02 visible=1 phase=track hint=right motion=0.0673 → proposed_action=Advance(0.24) final_action=Advance fire@576 hold_until=578 topk=[('EvadeBack', 0.2878229022026062), ('Advance', 0.23697632551193237), ('Attack2', 0.20023836195468903)]
+[rollout] saved 20 steps -> data\rollouts\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\rollout_v4_train_rl_v2_actor_0_1797457255642.npz
+[→ UE] #247 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[motion] motion=0.08006 gate=0.006 stop=0
+direction=right
+[← UE] #247 Action start! args: ()
+[GT] #247 visible=True, distance=193.07
+[motion] motion=0.06510 gate=0.006 stop=0
+direction=right
+[motion] motion=0.04780 gate=0.006 stop=0
+direction=center
+[← UE] #247 Action running
+[motion] motion=0.09098 gate=0.006 stop=0
+direction=center
+[motion] motion=0.09731 gate=0.006 stop=0
+direction=center
+[t=00588] presence=1.00 raw=1 stable=1 streak=(7,0) | raw_pred=move(0.77) effective_pred=move none_prob=0.01 visible=1 phase=track hint=center motion=0.0973 → proposed_action=Attack3(0.09) final_action=Attack3 fire@590 hold_until=592 topk=[('Advance', 0.3907230794429779), ('Attack2', 0.3637593984603882), ('Attack1', 0.13898465037345886)]
+[→ UE] #248 jumpatt, 0.0, after_id=0
+[execution] sent Attack3, waiting for /actstart
+[← UE] #247 Action aborted! args: (True, 188.61895751953125)
+[execution] #247 Advance superseded
+[← UE] #248 Action start! args: ()
+[GT] #248 visible=True, distance=69.70
+[← UE] #248 /jumpattstart args: ()
+[motion] motion=0.10457 gate=0.006 stop=0
+direction=right
+[motion] motion=0.10908 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00592, skip new inference
+[motion] motion=0.08533 gate=0.006 stop=0
+direction=right
+[decision freeze] attack_active=1 at t=00595, skip new inference
+[motion] motion=0.07465 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00599, skip new inference
+[motion] motion=0.10113 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00603, skip new inference
+[motion] motion=0.10222 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00607, skip new inference
+[← UE] #248 /jumpattend args: ()
+[motion] motion=0.10721 gate=0.006 stop=0
+direction=center
+[motion] motion=0.10615 gate=0.006 stop=0
+direction=center
+[motion] motion=0.11089 gate=0.006 stop=0
+direction=center
+[motion] motion=0.10503 gate=0.006 stop=0
+direction=center
+[motion] motion=0.10193 gate=0.006 stop=0
+direction=center
+[motion] motion=0.08118 gate=0.006 stop=0
+direction=center
+[GT] #248 visible=False, distance=255.66
+[← UE] #248 Action end! args: ()
+[execution] #248 Attack3 completed
+[motion] motion=0.06248 gate=0.006 stop=0
+direction=left
+[t=00629] presence=1.00 raw=1 stable=1 streak=(8,0) | raw_pred=idle(0.52) effective_pred=idle none_prob=0.01 visible=1 phase=track hint=left motion=0.0625 → proposed_action=EvadeBack(0.56) final_action=EvadeBack fire@631 hold_until=633 topk=[('EvadeBack', 0.5635033845901489), ('Advance', 0.12055633962154388), ('Attack2', 0.11697197705507278)]
+[→ UE] #249 EvadeBack, 0.0, after_id=0
+[execution] sent EvadeBack, waiting for /actstart
+[← UE] #249 Action start! args: ()
+[motion] motion=0.03942 gate=0.006 stop=0
+direction=left
+[motion] motion=0.02950 gate=0.006 stop=0
+direction=left
+[motion] motion=0.01064 gate=0.006 stop=0
+direction=left
+[motion] motion=0.00660 gate=0.006 stop=0
+direction=left
+[motion] motion=0.00598 gate=0.006 stop=1
+direction=left
+[motion] motion=0.00960 gate=0.006 stop=0
+direction=center
+[motion] motion=0.04990 gate=0.006 stop=0
+direction=center
+[motion] motion=0.11678 gate=0.006 stop=0
+direction=center
+[motion] motion=0.12555 gate=0.006 stop=0
+direction=right
+[GT] #249 visible=True, distance=347.21
+[← UE] #249 Action end! args: ()
+[execution] #249 EvadeBack completed
+[motion] motion=0.10913 gate=0.006 stop=0
+direction=right
+[t=00662] presence=1.00 raw=1 stable=1 streak=(18,0) | raw_pred=move(0.77) effective_pred=move none_prob=0.01 visible=1 phase=track hint=right motion=0.1091 → proposed_action=Attack2(0.32) final_action=Attack2 fire@664 hold_until=666 topk=[('Advance', 0.33561843633651733), ('Attack2', 0.31583327054977417), ('StrafeRight', 0.2165466696023941)]
+[→ UE] #250 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[motion] motion=0.09883 gate=0.006 stop=0
+direction=right
+[← UE] #250 Action start! args: ()
+[GT] #250 visible=True, distance=315.16
+[← UE] #250 Boss技能1開始！args: ()
+
+[motion] motion=0.05026 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00667, skip new inference
+[motion] motion=0.02705 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00671, skip new inference
+[← UE] Boss受傷！ Hp=200.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[← UE] 玩家受傷！ Hp=40.0, damage=20.0
+
+[motion] motion=0.03414 gate=0.006 stop=0
+direction=center
+[UE event] boss hit x 1
+[UE event] player hit x 1
+[decision freeze] attack_active=1 at t=00675, skip new inference
+[motion] motion=0.10889 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00679, skip new inference
+[motion] motion=0.08228 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00683, skip new inference
+[motion] motion=0.03313 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00687, skip new inference
+[motion] motion=0.07234 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00691, skip new inference
+[motion] motion=0.04538 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00695, skip new inference
+[motion] motion=0.02480 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00699, skip new inference
+[motion] motion=0.02393 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00703, skip new inference
+[← UE] #250 Boss技能1結束！args: ()
+
+[← UE] Boss受傷！ Hp=180.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[GT] #250 visible=True, distance=147.41
+[← UE] #250 Action end! args: ()
+[motion] motion=0.03124 gate=0.006 stop=0
+direction=left
+[UE event] boss hit x 1
+[execution] #250 Attack2 completed
+[motion] motion=0.03194 gate=0.006 stop=0
+direction=left
+[t=00708] presence=1.00 raw=1 stable=1 streak=(31,0) | raw_pred=move(0.69) effective_pred=move none_prob=0.02 visible=1 phase=track hint=left motion=0.0319 → proposed_action=EvadeBack(0.50) final_action=EvadeBack fire@710 hold_until=712 topk=[('EvadeBack', 0.4972103536128998), ('StrafeLeft', 0.3246854841709137), ('StrafeRight', 0.08343679457902908)]
+[→ UE] #251 EvadeBack, 0.0, after_id=0
+[execution] sent EvadeBack, waiting for /actstart
+[← UE] #251 Action start! args: ()
+[motion] motion=0.04407 gate=0.006 stop=0
+direction=left
+[motion] motion=0.05029 gate=0.006 stop=0
+direction=left
+[motion] motion=0.08210 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07237 gate=0.006 stop=0
+direction=center
+[motion] motion=0.04715 gate=0.006 stop=0
+direction=center
+[motion] motion=0.04270 gate=0.006 stop=0
+direction=center
+[motion] motion=0.06868 gate=0.006 stop=0
+direction=center
+[motion] motion=0.09277 gate=0.006 stop=0
+direction=right
+[GT] #251 visible=True, distance=449.76
+[← UE] #251 Action end! args: ()
+[motion] motion=0.09179 gate=0.006 stop=0
+direction=center
+[execution] #251 EvadeBack completed
+[motion] motion=0.08958 gate=0.006 stop=0
+direction=center
+[t=00740] presence=1.00 raw=1 stable=1 streak=(41,0) | raw_pred=move(0.80) effective_pred=move none_prob=0.01 visible=1 phase=track hint=center motion=0.0896 → proposed_action=Attack1(0.15) final_action=Attack1 fire@742 hold_until=744 topk=[('Advance', 0.3693346381187439), ('Attack2', 0.321532279253006), ('Attack1', 0.1485835313796997)]
+[→ UE] #252 attack1, 0.0, after_id=0
+[execution] sent Attack1, waiting for /actstart
+[← UE] #252 Action start! args: ()
+[GT] #252 visible=True, distance=367.48
+[← UE] #252Boss普攻開始！args: ()
+
+[motion] motion=0.06920 gate=0.006 stop=0
+direction=center
+[motion] motion=0.05784 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00744, skip new inference
+[motion] motion=0.02851 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00747, skip new inference
+[motion] motion=0.02215 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00751, skip new inference
+[← UE] Boss受傷！ Hp=160.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.02974 gate=0.006 stop=0
+direction=left
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00755, skip new inference
+[motion] motion=0.06026 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00759, skip new inference
+[motion] motion=0.07015 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00763, skip new inference
+[motion] motion=0.04858 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00767, skip new inference
+[motion] motion=0.05716 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00771, skip new inference
+[← UE] #252 Boss普攻結束！args: ()
+
+[GT] #252 visible=True, distance=267.95
+[← UE] #252 Action end! args: ()
+[motion] motion=0.10106 gate=0.006 stop=0
+direction=center
+[execution] #252 Attack1 completed
+[motion] motion=0.11342 gate=0.006 stop=0
+direction=center
+[t=00776] presence=1.00 raw=1 stable=1 streak=(52,0) | raw_pred=attack(0.83) effective_pred=attack none_prob=0.00 visible=1 phase=track hint=center motion=0.1134 → proposed_action=Advance(0.33) final_action=Advance fire@778 hold_until=780 topk=[('Attack2', 0.33567366003990173), ('Advance', 0.3302551209926605), ('Attack1', 0.11617442965507507)]
+[→ UE] #253 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #253 Action start! args: ()
+[GT] #253 visible=True, distance=214.78
+[motion] motion=0.13084 gate=0.006 stop=0
+direction=center
+[motion] motion=0.12474 gate=0.006 stop=0
+direction=center
+[← UE] Boss受傷！ Hp=140.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.08564 gate=0.006 stop=0
+direction=left
+[UE event] boss hit x 1
+[motion] motion=0.09533 gate=0.006 stop=0
+direction=left
+[← UE] #253 Action running
+[motion] motion=0.10704 gate=0.006 stop=0
+direction=left
+[t=00790] presence=0.98 raw=1 stable=1 streak=(57,0) | raw_pred=move(0.82) effective_pred=move none_prob=0.01 visible=1 phase=track hint=left motion=0.1070 → proposed_action=Attack2(0.34) final_action=Attack2 fire@792 hold_until=794 topk=[('Advance', 0.3420303761959076), ('Attack2', 0.33965617418289185), ('Attack1', 0.12894213199615479)]
+[→ UE] #254 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #253 Action aborted! args: (False, 24.245838165283203)
+[motion] motion=0.10442 gate=0.006 stop=0
+direction=center
+[execution] #253 Advance superseded
+[← UE] #254 Action start! args: ()
+[GT] #254 visible=False, distance=172.84
+[motion] motion=0.10291 gate=0.006 stop=0
+direction=center
+[← UE] #254 Boss技能1開始！args: ()
+
+[motion] motion=0.09757 gate=0.006 stop=0
+direction=center
+[motion] motion=0.09548 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00794, skip new inference
+[motion] motion=0.08574 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00795, skip new inference
+[motion] motion=0.04396 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=00799, skip new inference
+[motion] motion=0.03069 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=00803, skip new inference
+[motion] motion=0.06166 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=00807, skip new inference
+[motion] motion=0.01804 gate=0.006 stop=0
+[decision freeze] attack_active=1 at t=00811, skip new inference
+[motion] motion=0.00598 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00815, skip new inference
+[motion] motion=0.00584 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00819, skip new inference
+[motion] motion=0.00580 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00823, skip new inference
+[motion] motion=0.00577 gate=0.006 stop=1
+[decision freeze] attack_active=1 at t=00827, skip new inference
+[← UE] Boss受傷！ Hp=120.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[← UE] #254 Boss技能1結束！args: ()
+
+[motion] motion=0.00575 gate=0.006 stop=1
+[UE event] boss hit x 1
+[GT] #254 visible=False, distance=154.02
+[← UE] #254 Action end! args: ()
+[motion] motion=0.00575 gate=0.006 stop=1
+[execution] #254 Attack2 completed
+[motion] motion=0.00870 gate=0.006 stop=0
+[→ UE] #255 SearchTurn, 135.0, after_id=0
+[← UE] #255 Action start! args: ()
+[GT] #255 visible=False, distance=154.02
+[motion] motion=0.01760 gate=0.006 stop=0
+[motion] motion=0.02308 gate=0.006 stop=0
+[motion] motion=0.06654 gate=0.006 stop=0
+[← UE] Boss受傷！ Hp=100.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack2，args: ()
+
+[motion] motion=0.17786 gate=0.006 stop=0
+[UE event] boss hit x 1
+[motion] motion=0.23422 gate=0.006 stop=0
+[motion] motion=0.14668 gate=0.006 stop=0
+direction=left
+[motion] motion=0.04091 gate=0.006 stop=0
+direction=left
+[GT] #255 visible=True, distance=303.10
+[← UE] #255 Action end! args: ()
+[execution] #255 SearchTurn completed
+[motion] motion=0.02397 gate=0.006 stop=0
+direction=left
+[t=00859] presence=1.00 raw=1 stable=1 streak=(2,0) | raw_pred=move(0.71) effective_pred=move none_prob=0.01 visible=1 phase=track hint=left motion=0.0240 → proposed_action=StrafeRight(0.08) final_action=StrafeRight fire@861 hold_until=863 topk=[('StrafeLeft', 0.4901595413684845), ('EvadeBack', 0.36251768469810486), ('StrafeRight', 0.07623564451932907)]
+[→ UE] #256 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #256 Action start! args: ()
+[GT] #256 visible=True, distance=354.85
+[motion] motion=0.01197 gate=0.006 stop=0
+direction=left
+[motion] motion=0.06000 gate=0.006 stop=0
+direction=left
+[← UE] Boss受傷！ Hp=80.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[← UE] #256 Action buffer ready! args: ()
+[motion] motion=0.11964 gate=0.006 stop=0
+direction=center
+[UE event] boss hit x 1
+[execution] #256 Strafe action buffer ready
+[motion] motion=0.11407 gate=0.006 stop=0
+direction=center
+[t=00872] presence=1.00 raw=1 stable=1 streak=(6,0) | raw_pred=move(0.82) effective_pred=move none_prob=0.00 visible=1 phase=track hint=center motion=0.1141 → proposed_action=StrafeRight(0.62) final_action=StrafeRight fire@874 hold_until=876 topk=[('StrafeRight', 0.6202115416526794), ('Advance', 0.14501427114009857), ('Attack2', 0.13576994836330414)]
+[→ UE] #257 StrafeRight_noatt, 0.0, after_id=256
+[buffer] #257 reserved after #256
+[motion] motion=0.16940 gate=0.006 stop=0
+direction=center
+[GT] #256 visible=True, distance=167.16
+[← UE] #256 Action end! args: ()
+[motion] motion=0.20392 gate=0.006 stop=0
+direction=center
+[execution] #256 StrafeRight completed
+[← UE] #257 Action start! args: ()
+[GT] #257 visible=True, distance=163.17
+[motion] motion=0.20913 gate=0.006 stop=0
+direction=center
+[buffer] #257 activated
+[motion] motion=0.18181 gate=0.006 stop=0
+direction=center
+[motion] motion=0.12903 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07412 gate=0.006 stop=0
+direction=center
+[← UE] #257 Action buffer ready! args: ()
+[motion] motion=0.13533 gate=0.006 stop=0
+direction=center
+[execution] #257 Strafe action buffer ready
+[motion] motion=0.14558 gate=0.006 stop=0
+direction=center
+[t=00892] presence=1.00 raw=1 stable=1 streak=(14,0) | raw_pred=move(0.78) effective_pred=move none_prob=0.01 visible=1 phase=track hint=center motion=0.1456 → proposed_action=Attack1(0.09) final_action=Attack1 fire@894 hold_until=896 topk=[('Attack2', 0.3142370283603668), ('Advance', 0.2850348651409149), ('StrafeRight', 0.22049608826637268)]
+[→ UE] #258 attack1, 0.0, after_id=257
+[buffer] #258 reserved after #257
+[motion] motion=0.14736 gate=0.006 stop=0
+direction=center
+[motion] motion=0.11100 gate=0.006 stop=0
+direction=center
+[motion] motion=0.12334 gate=0.006 stop=0
+direction=center
+[motion] motion=0.09615 gate=0.006 stop=0
+direction=center
+[GT] #257 visible=True, distance=102.47
+[← UE] #257 Action end! args: ()
+[execution] #257 StrafeRight completed
+[← UE] #258 Action start! args: ()
+[GT] #258 visible=True, distance=149.26
+[motion] motion=0.09304 gate=0.006 stop=0
+direction=center
+[buffer] #258 activated
+[← UE] #258Boss普攻開始！args: ()
+
+[motion] motion=0.09045 gate=0.006 stop=0
+direction=center
+[motion] motion=0.08791 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00913, skip new inference
+[motion] motion=0.07369 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00915, skip new inference
+[motion] motion=0.01374 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00919, skip new inference
+[motion] motion=0.00729 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00923, skip new inference
+[motion] motion=0.00589 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00927, skip new inference
+[motion] motion=0.00581 gate=0.006 stop=1
+direction=center
+[decision freeze] attack_active=1 at t=00931, skip new inference
+[motion] motion=0.00632 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00935, skip new inference
+[motion] motion=0.03603 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00939, skip new inference
+[← UE] #258 Boss普攻結束！args: ()
+
+[motion] motion=0.11065 gate=0.006 stop=0
+direction=center
+[GT] #258 visible=True, distance=270.85
+[← UE] #258 Action end! args: ()
+[motion] motion=0.11944 gate=0.006 stop=0
+direction=center
+[execution] #258 Attack1 completed
+[motion] motion=0.12529 gate=0.006 stop=0
+direction=center
+[t=00945] presence=1.00 raw=1 stable=1 streak=(4,0) | raw_pred=attack(0.96) effective_pred=attack none_prob=0.00 visible=1 phase=track hint=center motion=0.1253 → proposed_action=Attack2(0.38) final_action=Attack2 fire@947 hold_until=949 topk=[('Attack2', 0.38062113523483276), ('Advance', 0.34415122866630554), ('Attack1', 0.11239530146121979)]
+[→ UE] #259 attack2, 0.0, after_id=0
+[execution] sent Attack2, waiting for /actstart
+[← UE] #259 Action start! args: ()
+[GT] #259 visible=True, distance=256.05
+[motion] motion=0.12580 gate=0.006 stop=0
+direction=center
+[← UE] #259 Boss技能1開始！args: ()
+
+[motion] motion=0.11304 gate=0.006 stop=0
+direction=center
+[← UE] Boss受傷！ Hp=60.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.09502 gate=0.006 stop=0
+direction=center
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00949, skip new inference
+[motion] motion=0.06925 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00951, skip new inference
+[motion] motion=0.04942 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00955, skip new inference
+[motion] motion=0.05483 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00959, skip new inference
+[motion] motion=0.06037 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00963, skip new inference
+[motion] motion=0.04508 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00967, skip new inference
+[motion] motion=0.01847 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00971, skip new inference
+[motion] motion=0.01407 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00975, skip new inference
+[← UE] Boss受傷！ Hp=40.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[motion] motion=0.02332 gate=0.006 stop=0
+direction=left
+[UE event] boss hit x 1
+[decision freeze] attack_active=1 at t=00979, skip new inference
+[motion] motion=0.04897 gate=0.006 stop=0
+direction=left
+[decision freeze] attack_active=1 at t=00983, skip new inference
+[motion] motion=0.10505 gate=0.006 stop=0
+direction=center
+[decision freeze] attack_active=1 at t=00987, skip new inference
+[← UE] #259 Boss技能1結束！args: ()
+
+[GT] #259 visible=True, distance=202.09
+[← UE] #259 Action end! args: ()
+[motion] motion=0.07930 gate=0.006 stop=0
+direction=center
+[execution] #259 Attack2 completed
+[motion] motion=0.06975 gate=0.006 stop=0
+direction=center
+[t=00992] presence=0.99 raw=1 stable=1 streak=(19,0) | raw_pred=move(0.70) effective_pred=move none_prob=0.03 visible=1 phase=track hint=center motion=0.0698 → proposed_action=Advance(0.32) final_action=Advance fire@994 hold_until=996 topk=[('Advance', 0.3245089650154114), ('Attack2', 0.2989434003829956), ('Attack1', 0.1238396018743515)]
+[→ UE] #260 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #260 Action start! args: ()
+[GT] #260 visible=True, distance=282.62
+[motion] motion=0.02991 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02560 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01960 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03827 gate=0.006 stop=0
+direction=right
+[← UE] #260 Action running
+[motion] motion=0.05315 gate=0.006 stop=0
+direction=right
+[motion] motion=0.05303 gate=0.006 stop=0
+direction=right
+[t=01008] presence=0.88 raw=1 stable=1 streak=(25,0) | raw_pred=move(0.62) effective_pred=move none_prob=0.04 visible=1 phase=track hint=right motion=0.0530 → proposed_action=StrafeRight(0.09) final_action=StrafeRight fire@1010 hold_until=1012 topk=[('Advance', 0.36902400851249695), ('Attack2', 0.31443142890930176), ('Attack1', 0.14100678265094757)]
+[→ UE] #261 StrafeRight_noatt, 0.0, after_id=0
+[execution] sent StrafeRight, waiting for /actstart
+[← UE] #260 Action aborted! args: (False, 763.9401245117188)
+[execution] #260 Advance superseded
+[← UE] Boss受傷！ Hp=20.0, damage=20.0
+
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[← UE] #261 Strafe rejected: player not seen! args: ()
+[motion] motion=0.04916 gate=0.006 stop=0
+direction=center
+[UE event] boss hit x 1
+[execution] StrafeRight rejected -> runtime fallback pending
+[motion] motion=0.04924 gate=0.006 stop=0
+direction=center
+[→ UE] #262 advance_noatt, 0.0, after_id=0
+[← UE] #261 Action aborted! args: (False, 763.9401245117188)
+[OSC stale] #261 act_abort, current=#262
+[← UE] #262 Action start! args: ()
+[GT] #262 visible=False, distance=200.72
+[motion] motion=0.03355 gate=0.006 stop=0
+direction=center
+[motion] motion=0.02693 gate=0.006 stop=0
+direction=center
+[motion] motion=0.01307 gate=0.006 stop=0
+direction=center
+[motion] motion=0.03487 gate=0.006 stop=0
+direction=center
+[← UE] #262 Action running
+[motion] motion=0.05518 gate=0.006 stop=0
+direction=center
+[t=01026] presence=0.74 raw=1 stable=1 streak=(2,0) | raw_pred=move(0.68) effective_pred=move none_prob=0.05 visible=1 phase=track hint=center motion=0.0552 → proposed_action=Advance(0.93) final_action=Advance fire@1028 hold_until=1030 topk=[('Advance', 0.9347520470619202), ('EvadeBack', 0.06520261615514755), ('PatrolStepRight', 4.189481114735827e-05)]
+[→ UE] #263 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #262 Action aborted! args: (False, 895.6085815429688)
+[motion] motion=0.05954 gate=0.006 stop=0
+direction=center
+[execution] #262 Advance superseded
+[motion] motion=0.06352 gate=0.006 stop=0
+direction=center
+[motion] motion=0.07713 gate=0.006 stop=0
+direction=center
+[← UE] #263 Action running
+[motion] motion=0.11625 gate=0.006 stop=0
+direction=left
+[t=01035] presence=1.00 raw=1 stable=1 streak=(6,0) | raw_pred=move(0.82) effective_pred=move none_prob=0.02 visible=1 phase=track hint=left motion=0.1163 → proposed_action=Advance(0.85) final_action=Advance fire@1037 hold_until=1039 topk=[('Advance', 0.8471308350563049), ('EvadeBack', 0.15286873281002045), ('SearchTurnRight', 4.446389709755749e-07)]
+[→ UE] #264 advance_noatt, 0.0, after_id=0
+[execution] sent Advance, waiting for /actstart
+[← UE] #263 Action aborted! args: (False, 1100.3101806640625)
+[execution] #263 Advance superseded
+[motion] motion=0.13833 gate=0.006 stop=0
+direction=left
+[motion] motion=0.13480 gate=0.006 stop=0
+direction=left
+[← UE] #264 Boss cant move! args: (264,)
+[GT] #264 visible=False, distance=278.92
+[← UE] #264 Action end! args: ()
+[motion] motion=0.05646 gate=0.006 stop=0
+direction=center
+[execution] #264 Advance completed
+[motion] motion=0.03751 gate=0.006 stop=0
+direction=center
+[→ UE] #265 SearchTurn, -90.0, after_id=0
+[← UE] #265 Action start! args: ()
+[GT] #265 visible=False, distance=228.00
+[motion] motion=0.00256 gate=0.006 stop=1
+direction=center
+[motion] motion=0.00239 gate=0.006 stop=1
+direction=center
+[← UE] Boss受傷！ Hp=0.0, damage=20.0
+
+[UE terminal] Boss loss detected from boss_health<=0
+[← UE] 未知訊息 /player_use_attack1，args: ()
+
+[← UE] 回合結束！args: ()
