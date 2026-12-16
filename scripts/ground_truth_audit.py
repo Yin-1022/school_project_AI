@@ -216,11 +216,18 @@ class GroundTruthAudit:
         self.records.append(self.current)
         self.current = None
 
-    def record_failure_signal(self, reason: str):
-        if self.current is None:
+    def record_failure_signal(self, reason: str, command_id: int | None = None):
+        record = (
+            self.current if command_id is None
+            else self.find_command_record(command_id)
+        )
+        if record is None or (
+            reason == "failtoplayer"
+            and record.action not in {"StrafeLeft", "StrafeRight"}
+        ):
             self.unmatched_failure_signal += 1
             return
-        self.current.failure_signals.add(reason)
+        record.failure_signals.add(reason)
 
     def retire_current_action(self) -> None:
         if self.current is None:
@@ -412,6 +419,9 @@ class GroundTruthAudit:
                 "aborted": len(records) - completed_count,  
                 "abort_reasons": dict(abort_reasons),
                 "failure_signals": dict(failure_signals),
+                "completed_with_failure": sum(
+                    r.completed and bool(r.failure_signals) for r in records
+                ),
                 "closer": close_count,
                 "farther": farther_count,
                 "unchanged": unchanged_count,
@@ -594,6 +604,8 @@ def format_gt_summary(summary: dict) -> str:
         f"{format_reason_counts(movement['Advance']['abort_reasons'])}\n"
         f"    Failure Signals: "
         f"{format_reason_counts(movement['Advance']['failure_signals'])}\n"
+        f"    Completed With Failure: "
+        f"{movement['Advance'].get('completed_with_failure', 0)}\n"
         f"    Closer: {movement['Advance']['closer']} | "
         f"Farther: {movement['Advance']['farther']} | "
         f"Unchanged: {movement['Advance']['unchanged']}\n"
@@ -608,6 +620,8 @@ def format_gt_summary(summary: dict) -> str:
         f"{format_reason_counts(movement['StrafeLeft']['abort_reasons'])}\n"
         f"    Failure Signals: "
         f"{format_reason_counts(movement['StrafeLeft']['failure_signals'])}\n"
+        f"    Completed With Failure: "
+        f"{movement['StrafeLeft'].get('completed_with_failure', 0)}\n"
         f"    Closer: {movement['StrafeLeft']['closer']} | "
         f"Farther: {movement['StrafeLeft']['farther']} | "
         f"Unchanged: {movement['StrafeLeft']['unchanged']}\n"
@@ -622,6 +636,8 @@ def format_gt_summary(summary: dict) -> str:
         f"{format_reason_counts(movement['StrafeRight']['abort_reasons'])}\n"
         f"    Failure Signals: "
         f"{format_reason_counts(movement['StrafeRight']['failure_signals'])}\n"
+        f"    Completed With Failure: "
+        f"{movement['StrafeRight'].get('completed_with_failure', 0)}\n"
         f"    Closer: {movement['StrafeRight']['closer']} | "
         f"Farther: {movement['StrafeRight']['farther']} | "
         f"Unchanged: {movement['StrafeRight']['unchanged']}\n"
