@@ -24,7 +24,8 @@ def append_rollout_step(buffer, frames, extra, logits, probs, behavior_probs,
                         ue_episode_done, ue_episode_result,
                         reward_high, reward_medium, reward_low, done,
                         action_rejected, rejection_reason, map_id,
-                        action_mask=None, actor_policy_step=0):
+                        action_mask=None, actor_policy_step=0,
+                        opponent_mode="unknown", bot_level=0):
     step = {
         "extra": extra.squeeze(0).detach().cpu().numpy(),     # shape (EXTRA_DIM,)
         "logits": logits.squeeze(0).detach().cpu().numpy(),   # shape
@@ -58,6 +59,8 @@ def append_rollout_step(buffer, frames, extra, logits, probs, behavior_probs,
         "action_rejected": np.int64(1 if action_rejected else 0),
         "rejection_reason": str(rejection_reason),
         "map_id": str(map_id),
+        "opponent_mode": str(opponent_mode),
+        "bot_level": np.int64(bot_level),
         # "value": np.float32(
         #         value.detach().cpu().item() if hasattr(value, "detach") else value
         #     ),
@@ -135,6 +138,8 @@ def flush_rollout_buffer(buffer, actor_id, bootstrap_cathe=None):
         "action_rejected": np.asarray([x["action_rejected"] for x in buffer],dtype=np.int64),
         "rejection_reason": np.asarray([x["rejection_reason"] for x in buffer]),
         "map_id": np.asarray([x["map_id"] for x in buffer]),
+        "opponent_mode": np.asarray([x.get("opponent_mode", "unknown")for x in buffer],dtype=np.str_,),
+        "bot_level": np.asarray([x.get("bot_level", 0)for x in buffer],dtype=np.int64,),
     }
 
     if ROLLOUT_PROFILE == "train":
@@ -294,6 +299,8 @@ def append_cached_step(rollout_buffer, cache, done=0):
         actor_policy_step=cache["actor_policy_step"],
         action_rejected=cache["action_rejected"],
         rejection_reason=cache["rejection_reason"],
+        opponent_mode=cache.get("opponent_mode", "unknown"),
+        bot_level=cache.get("bot_level", 0),
     )
 
     return rewards

@@ -1,6 +1,8 @@
 import cv2
 from pathlib import Path
 import collections
+from copy import deepcopy
+from strafe_action_buffer import StrafeActionBuffer
 from action_mask import build_action_mask
 import torch
 import numpy as np
@@ -121,6 +123,8 @@ def main(config: ActorConfig):
             actor_id=config.actor_id,
             event_audit=event_audit,
             ground_truth_audit=ground_truth_audit,
+            opponent_mode=config.opponent_mode,
+            bot_level=config.bot_level,
         )
         receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, ground_truth_audit, event_port=config.event_port)
         action_cls_model = load_action_cls_model(str(ACTION_CLS_WEIGHTS_PATH), device=device)
@@ -133,20 +137,25 @@ def main(config: ActorConfig):
 
         vis_state = None                    
         pol_state = policy_init() 
+        ENABLE_STRAFE_ACTION_BUFFER = True
         ENABLE_PERSISTENT_MOVEMENT = True
         runtime = RuntimeController(model="IMPALA", persistent_movement=ENABLE_PERSISTENT_MOVEMENT)
         
 
+        action_buffer = StrafeActionBuffer()
         frame_ring_buffer = collections.deque(maxlen=CLIP_FRAMES)
         pushed_frames = 0
         recv_frames = 0
         sample_every = 1
         decision_count = 0
+        completed_episodes = 0
         terminal_handled = False
         force_decision = False
         global SEQ
 
         print("ACTION_MASK_MODE: ", ACTION_MASK_MODE)
+        print(f"Opponent mode={config.opponent_mode}")
+        print(f"Bot level={config.bot_level}")
 
         for frame in tcp_frame_stream(host=config.frame_host, frame_port=config.frame_port, img_w=192, img_h=192, img_c=3, debug_show=False):
             if frame is None:
@@ -175,9 +184,26 @@ def main(config: ActorConfig):
                         event_state=UE_EVENT_STATE,
                         episode_result=episode_result_now,
                         policy_step=loaded_step,
+                        action_buffer=action_buffer,
+                        frame_id=max(0, pushed_frames - 1),
                     )
 
                     terminal_handled = True
+
+                    completed_episodes += 1
+
+                    print(
+                        f"[session] Completed episodes: "
+                        f"{completed_episodes}/"
+                        f"{config.max_episodes or 'unlimited'}"
+                    )
+
+                    if (
+                        config.max_episodes > 0
+                        and completed_episodes >= config.max_episodes
+                    ):
+                        print("[session] Episode limit reached")
+                        break
                     tracker.clear_pending()
                 else:
                     tracker.drop_buffer_on_disconnect()
@@ -190,6 +216,7 @@ def main(config: ActorConfig):
                             pending_combat.reset()
                             ground_truth_audit.reset()
 
+                action_buffer.reset()
                 print("[stream] disconnected, waiting for UE reconnect")
                 tracker.clear_pending()
                 reconnect_pending = True
@@ -207,6 +234,7 @@ def main(config: ActorConfig):
                 recv_frames = 0
 
                 runtime.reset()
+                action_buffer.reset()
 
                 force_decision = False
 
@@ -253,8 +281,24 @@ def main(config: ActorConfig):
                     event_state=UE_EVENT_STATE,
                     episode_result=episode_result,
                     policy_step=loaded_step,
+                    action_buffer=action_buffer,
+                    frame_id=max(0, pushed_frames - 1),
                 )
                 terminal_handled = True
+                completed_episodes += 1
+
+                print(
+                    f"[session] Completed episodes: "
+                    f"{completed_episodes}/"
+                    f"{config.max_episodes or 'unlimited'}"
+                )
+
+                if (
+                    config.max_episodes > 0
+                    and completed_episodes >= config.max_episodes
+                ):
+                    print("[session] Episode limit reached")
+                    break
 
             if episode_started:
                 print("[episode] New episode started, resetting runtime state")
@@ -267,6 +311,7 @@ def main(config: ActorConfig):
                 pushed_frames = 0
                 recv_frames = 0
                 runtime.reset()
+                action_buffer.reset()
                 force_decision = False
                 terminal_handled = False
                 tracker.reset_episode_state()
@@ -328,6 +373,9 @@ def main(config: ActorConfig):
                 ground_truth_audit=ground_truth_audit,
                 event_lock=UE_EVENT_LOCK,
                 event_state=UE_EVENT_STATE,
+                action_buffer=action_buffer,
+                pending_combat=pending_combat,
+                frame_id=max(0, pushed_frames - 1),
             )
 
             force_decision |= event_force_decision
@@ -358,7 +406,10 @@ def main(config: ActorConfig):
             else:
                 runtime.execution.end_timeout = ATOMIC_END_TIMEOUT_SEC
 
+            action_buffer.check_timeout(now)
             timeout_result = runtime.tick(now=now)
+            if timeout_result is not None and action_buffer.pending is not None:
+                raise RuntimeError("Predecessor watchdog expired with a live UE reservation; restart round")
 
             if timeout_result is not None:
                 if timeout_result.reason in {
@@ -503,8 +554,25 @@ def main(config: ActorConfig):
                     event_state=UE_EVENT_STATE,
                     episode_result=ue_episode_result,
                     policy_step=loaded_step,
+                    action_buffer=action_buffer,
+                    frame_id=max(0, pushed_frames - 1),
                 )
                 terminal_handled = True
+
+                completed_episodes += 1
+
+                print(
+                    f"[session] Completed episodes: "
+                    f"{completed_episodes}/"
+                    f"{config.max_episodes or 'unlimited'}"
+                )
+
+                if (
+                    config.max_episodes > 0
+                    and completed_episodes >= config.max_episodes
+                ):
+                    print("[session] Episode limit reached")
+                    break
 
                 continue
 
@@ -520,7 +588,21 @@ def main(config: ActorConfig):
 
             current_action = runtime.execution.state.current_action
 
-            if not runtime.can_send():
+            if action_buffer.pending is not None:
+                continue
+
+            buffering = (
+                ENABLE_STRAFE_ACTION_BUFFER
+                and POLICY_MODE == "impala"
+                and ACTION_MASK_MODE == "rl_v2"
+                and runtime.execution.can_prepare_buffer()
+                and not runtime.attack.is_attacking()
+                and runtime.recovery.next_action() is None
+                and runtime.fallback.next_action() is None
+                and runtime.hit_reaction.next_action() is None
+            )
+
+            if not runtime.can_send() and not buffering:
                 if runtime.attack.is_attacking():
                     print(
                         f"[decision freeze] attack_active=1 "
@@ -529,7 +611,7 @@ def main(config: ActorConfig):
                 continue
  
             # Shared Runtime Pending Actions
-            runtime_action = runtime.next_action()
+            runtime_action = None if buffering else runtime.next_action()
 
             if runtime_action is not None:
                 source_map = {
@@ -609,8 +691,9 @@ def main(config: ActorConfig):
                     and now - last_evade_end.ended_at < CD_EVADE_AFTER_END_SEC
                 )
 
+            decision_state = deepcopy(pol_state) if buffering else pol_state
             if info["visible"]:
-                pol_state["search_turn_count"] = 0
+                decision_state["search_turn_count"] = 0
 
             trace_latency(
                 "policy_pipeline_start",
@@ -618,7 +701,7 @@ def main(config: ActorConfig):
             )
 
             action_mask = build_action_mask(
-                pol_state, frame_id_end, info,
+                decision_state, frame_id_end, info,
                 mode=ACTION_MASK_MODE,
             )
 
@@ -691,7 +774,7 @@ def main(config: ActorConfig):
 
                 behavior_probs, action_mapping = compute_behavior_probs(
                     prob=policy_probs_np,
-                    pol_state=pol_state,
+                    pol_state=decision_state,
                     topk_actions=topk_actions,
                     frame_id_end=frame_id_end,
                     info=info,
@@ -709,8 +792,8 @@ def main(config: ActorConfig):
                     force_decision = True
                     continue
 
-                action, pol_state, fire_frame = apply_action_with_state(
-                    pol_state,
+                action, decision_state, fire_frame = apply_action_with_state(
+                    decision_state,
                     proposed_action=proposed_action,
                     topk_actions=topk_actions,
                     frame_id_end=frame_id_end,
@@ -731,6 +814,9 @@ def main(config: ActorConfig):
                 behavior_probs = np.zeros(len(ACTION_ID_TO_NAME),dtype=np.float32)
                 behavior_probs[ACTION_NAME_TO_ID[action]] = 1.0
 
+            if not buffering and POLICY_MODE in {"bc", "impala"}:
+                pol_state = decision_state
+
             print(
                 f"[t={frame_id_end:05d}] "
                 f"presence={presence_prob:.2f} "
@@ -748,15 +834,16 @@ def main(config: ActorConfig):
                 f"→ proposed_action={proposed_action}({action_conf:.2f}) "
                 f"final_action={action} "
                 f"fire@{fire_frame} "
-                f"hold_until={pol_state['hold_until_frame']} "
+                f"hold_until={decision_state['hold_until_frame']} "
                 f"topk={list(zip(topk_actions, topk_confs))}"
             )
 
-            tracker.episode_metrics.record_policy_decision(
-                proposed_action=proposed_action,
-                final_action=action,
-                dispatched=fire_frame is not None,
-            )
+            if not buffering:
+                tracker.episode_metrics.record_policy_decision(
+                    proposed_action=proposed_action,
+                    final_action=action,
+                    dispatched=fire_frame is not None,
+                )
 
             if fire_frame is None:
                 trace_latency(
@@ -783,13 +870,80 @@ def main(config: ActorConfig):
                 "seq": SEQ
             }
 
-            selected_action = runtime.next_action(to_runtime_action(action))
+            selected_action = (to_runtime_action(action) if buffering
+                               else runtime.next_action(to_runtime_action(action)))
 
             if (
                 selected_action is None
                 or selected_action.source != ActionSource.POLICY
             ):
                 raise RuntimeError("Policy dispatch was unexpectedly preempted")
+
+            with UE_EVENT_LOCK:
+                current_map = UE_EVENT_STATE["current_map"]
+
+            policy_cache = {
+                "frames": frames,
+                "extra": extra_tensor,
+                "logits": logits_for_log,
+                "probs": probs_for_log,
+                "behavior_probs": behavior_probs,
+
+                "proposed_action": proposed_action,
+                "final_action": action,
+
+                "info": info,
+                "pol_state": deepcopy(decision_state if buffering else pol_state),
+
+                "frame_id_end": frame_id_end,
+                "fire_frame": fire_frame,
+
+                "ue_att1_start": False,
+                "ue_att1_end": False,
+                "ue_att2_start": False,
+                "ue_att2_end": False,
+                "ue_boss_hit_count": 0,
+                "ue_player_hit_count": 0,
+                "ue_boss_damage": 0,
+                "ue_player_damage": 0,
+                "ue_episode_done": False,
+                "ue_episode_result": 0,
+                "action_rejected": False,
+                "rejection_reason": "",
+
+                "action_mask": action_mask.copy(),
+                "actor_policy_step": loaded_step,
+                "map_id": current_map,
+            }
+
+            if buffering:
+                # Last check after inference; no reservation if an end,
+                # timeout, rejection or episode event is already queued.
+                with UE_EVENT_LOCK:
+                    if UE_EVENT_STATE["action_events"] or UE_EVENT_STATE["episode_done_flag"]:
+                        force_decision = True
+                        continue
+                    parent_id = runtime.execution.state.command_id
+                    if not runtime.execution.can_prepare_buffer():
+                        continue
+                    command_id = send_runtime_action(
+                        selected_action, action_client, runtime,
+                        after_id=parent_id,
+                    )
+                    policy_cache["command_id"] = command_id
+                    policy_cache["buffer_presence_prob"] = float(presence_prob)
+                    action_buffer.reserve(
+                        parent_id, command_id, selected_action,
+                        policy_cache, decision_state, pol_state,
+                    )
+                print(f"[buffer] #{command_id} reserved after #{parent_id}")
+                if POLICY_MODE == "impala":
+                    decision_count += 1
+                    if decision_count % 10 == 0:
+                        loaded_step = reload_AC_if_newer(
+                            model, loaded_step, str(ACTOR_CHECKPOINT_PATH), device=device
+                        )
+                continue
 
             continuation_from = None
             previous_action = (runtime.execution.state.current_action)
@@ -817,40 +971,6 @@ def main(config: ActorConfig):
                 )
                 current_map = UE_EVENT_STATE["current_map"]
                 ground_truth_audit.current.continuation_from = continuation_from
-
-            policy_cache = {
-                "frames": frames,
-                "extra": extra_tensor,
-                "logits": logits_for_log,
-                "probs": probs_for_log,
-                "behavior_probs": behavior_probs,
-
-                "proposed_action": proposed_action,
-                "final_action": action,
-
-                "info": info,
-                "pol_state": dict(pol_state),
-
-                "frame_id_end": frame_id_end,
-                "fire_frame": fire_frame,
-
-                "ue_att1_start": False,
-                "ue_att1_end": False,
-                "ue_att2_start": False,
-                "ue_att2_end": False,
-                "ue_boss_hit_count": 0,
-                "ue_player_hit_count": 0,
-                "ue_boss_damage": 0,
-                "ue_player_damage": 0,
-                "ue_episode_done": False,
-                "ue_episode_result": 0,
-                "action_rejected": False,
-                "rejection_reason": "",
-
-                "action_mask": action_mask.copy(),
-                "actor_policy_step": loaded_step,
-                "map_id": current_map,
-            }
 
             tracker.record_policy_sent(policy_cache)
 
@@ -949,6 +1069,7 @@ def send_runtime_action(
     action: RuntimeAction,
     action_client,
     runtime: RuntimeController,
+    *, after_id=0,
 ) -> int:
     payload = to_osc_payload(action)
 
@@ -972,12 +1093,14 @@ def send_runtime_action(
     command_id = send_action(
         payload,
         action_client=action_client,
+        after_id=after_id,
     )
 
-    runtime.on_action_sent(
-        action,
-        command_id=command_id,
-    )
+    if not after_id:
+        runtime.on_action_sent(
+            action,
+            command_id=command_id,
+        )
 
     return command_id
 

@@ -389,7 +389,7 @@ def get_osc_client(host="127.0.0.1", action_port=12345):
     _OSC_CLIENT = SimpleUDPClient(host, action_port)
     return _OSC_CLIENT
 
-def send_action(msg, action_client=None) -> int:
+def send_action(msg, action_client=None, *, after_id=0) -> int:
     if action_client is None:
         action_client = get_osc_client()
 
@@ -419,6 +419,7 @@ def send_action(msg, action_client=None) -> int:
         action_name,
         float(angle),
         int(command_id),
+        int(after_id),
     ]
 
     trace_latency(
@@ -431,7 +432,7 @@ def send_action(msg, action_client=None) -> int:
 
     print(
         f"[→ UE] #{command_id} "
-        f"{action_name}, {angle}"
+        f"{action_name}, {angle}, after_id={after_id}"
     )
 
     return command_id

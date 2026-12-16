@@ -18,12 +18,21 @@ class TransitionTracker:
         actor_id: str,
         event_audit: EpisodeEventAudit,
         ground_truth_audit=None,
+        opponent_mode: str = "unknown",
+        bot_level: int = 0,
     ):
         self.actor_id = actor_id
         self.event_audit = event_audit
         self.ground_truth_audit = ground_truth_audit
 
-        self.episode_metrics = EpisodeMetrics(actor_id=actor_id)
+        self.opponent_mode = opponent_mode
+        self.bot_level = bot_level
+
+        self.episode_metrics = EpisodeMetrics(
+            actor_id=actor_id,
+            opponent_mode=self.opponent_mode,
+            bot_level=self.bot_level,
+        )
 
         self._rollout_buffer: list[dict] = []
         self._last_step_cache: dict | None = None
@@ -35,7 +44,12 @@ class TransitionTracker:
 
     def reset_episode_state(self) -> None:
         self.clear_pending()
-        self.episode_metrics = EpisodeMetrics(actor_id=self.actor_id)
+
+        self.episode_metrics = EpisodeMetrics(
+            actor_id=self.actor_id,
+            opponent_mode=self.opponent_mode,
+            bot_level=self.bot_level,
+        )
 
         # 暫時保留原本行為：Episode Start 不清空 Rollout Buffer
 
@@ -48,6 +62,9 @@ class TransitionTracker:
             self._rollout_buffer.clear()
 
     def record_policy_sent(self, cache: dict) -> None:
+        cache["opponent_mode"] = self.opponent_mode
+        cache["bot_level"] = self.bot_level
+
         if REWARD_VERSION in ADDITIVE_REWARD_VERSIONS:
             now = monotonic()
 

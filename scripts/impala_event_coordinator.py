@@ -6,6 +6,7 @@ from runtime.controller import RuntimeController
 from runtime.types import ExecutionEndReason
 from transition_tracker import TransitionTracker
 from latency_audit import trace_latency
+from strafe_action_buffer import commit_policy_state
 
 def handle_rejection_pulse(
     *,
@@ -71,6 +72,8 @@ def finalize_terminal_episode(
     event_state: dict,
     episode_result: int,
     policy_step: int,
+    action_buffer=None,
+    frame_id=0,
 ) -> dict:
     """Reconcile pending rejection before finalizing an episode."""
 
@@ -87,6 +90,9 @@ def finalize_terminal_episode(
             ground_truth_audit=ground_truth_audit,
             event_lock=event_lock,
             event_state=event_state,
+            action_buffer=action_buffer,
+            pending_combat=pending_combat,
+            frame_id=frame_id,
         )
 
     else:
@@ -117,6 +123,8 @@ def finalize_terminal_episode(
 
     # No recovery/fallback/hit-reaction survives terminal.
     runtime.reset()
+    if action_buffer is not None:
+        action_buffer.reset()
 
     return summary
 
@@ -127,6 +135,9 @@ def consume_action_events(
     ground_truth_audit: GroundTruthAudit,
     event_lock,
     event_state: dict,
+    action_buffer=None,
+    pending_combat=None,
+    frame_id=0,
 ) -> bool:
     """
     Consume queued OSC action events.
@@ -143,6 +154,95 @@ def consume_action_events(
         events = list(event_state["action_events"])
         event_state["action_events"].clear()
 
+    if action_buffer is None:
+        return _consume_batch(events, runtime, tracker, ground_truth_audit, event_lock)
+
+    # Keep the child events separate: parent end and child start may be
+    # in the same frame poll. Never let the old ID filter discard them.
+    pending = action_buffer.pending
+    child_events = []
+    parent_events = []
+    lifecycle = {"actstart", "actrunning", "att1start", "att2start",
+                 "actend", "act_abort", "notseeplayer"}
+
+    for event in events:
+        if event.command_id in action_buffer.cancelled_ids:
+            if event.event_type in lifecycle:
+                raise RuntimeError(f"Cancelled buffer #{event.command_id} executed")
+            continue
+        if pending is not None and event.command_id == pending.command_id:
+            child_events.append(event)
+        else:
+            parent_events.append(event)
+
+    force = _consume_batch(parent_events, runtime, tracker, ground_truth_audit, event_lock)
+    action_buffer.reconcile_parent(ground_truth_audit)
+
+    if pending is None:
+        return force
+    if action_buffer.pending is None:
+        if any(e.event_type in lifecycle for e in pending.deferred_events + child_events):
+            raise RuntimeError("Cancelled buffered action received execution event")
+        return force
+
+    pending.deferred_events.extend(child_events)
+    if not any(e.event_type in lifecycle for e in pending.deferred_events):
+        return force
+
+    if pending.awaiting_since is None:
+        # Allow a subsequent frame to deliver a reordered parent actend.
+        return force
+    if runtime.execution.state.busy:
+        raise RuntimeError("Cannot activate buffer while predecessor is busy")
+
+    # Health callbacks are aggregated, not ID-tagged. Drain the already
+    # accumulated damage before switching the policy cache.
+    if pending_combat is not None:
+        with event_lock:
+            hits = pending_combat.boss_hit_count
+            tracker.record_frame_events(
+                boss_hit_count=hits,
+                player_hit_count=pending_combat.player_hit_count,
+                boss_damage=pending_combat.boss_damage,
+                player_damage=pending_combat.player_damage,
+                att1_start=False, att1_end=False,
+                att2_start=False, att2_end=False,
+                episode_done=False, episode_result=0,
+            )
+            pending_combat.reset()
+        if hits:
+            runtime.on_boss_hit(visible=bool(pending.cache["info"]["visible"]))
+
+    pending = action_buffer.take()
+    tracker.rotate_at_decision_boundary()
+    cache = pending.cache
+    commit_policy_state(pending, frame_id)
+    with event_lock:
+        ground_truth_audit.begin_action(
+            action=cache["final_action"], source="policy",
+            expected_runtime_action=pending.action,
+            pred_visible=int(cache["info"]["visible"]),
+            presence_prob=cache["buffer_presence_prob"],
+            frame_id_end=cache["frame_id_end"],
+            policy_step=cache["actor_policy_step"],
+        )
+        ground_truth_audit.current.command_id = pending.command_id
+
+    runtime.on_action_sent(pending.action, command_id=pending.command_id)
+    tracker.record_policy_sent(cache)
+    tracker.episode_metrics.record_policy_decision(
+        proposed_action=cache["proposed_action"],
+        final_action=cache["final_action"], dispatched=True,
+    )
+    print(f"[buffer] #{pending.command_id} activated")
+    # Process GT/start/attack/end for the child through the same pipeline.
+    child_force = _consume_batch(
+        pending.deferred_events, runtime, tracker, ground_truth_audit, event_lock
+    )
+    return force or child_force
+
+
+def _consume_batch(events, runtime, tracker, ground_truth_audit, event_lock):
     force_decision = False
 
     # 保留同批次中 rejection 優先於 actend 的既有語意。

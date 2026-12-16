@@ -77,6 +77,16 @@ class EpisodeMetrics:
     actor_id: str
     map_id: str = "unknown"
 
+    opponent_mode: str = field(
+        default="unknown",
+        kw_only=True,
+    )
+
+    bot_level: int = field(
+        default=0,
+        kw_only=True,
+    )
+
     episode_steps: int = 0
     policy_step: int | None = None
 
@@ -254,6 +264,8 @@ class EpisodeMetrics:
             "actor_id": self.actor_id,
             "map_id": self.map_id,
             "policy_step": self.policy_step,
+            "opponent_mode": self.opponent_mode,
+            "bot_level": self.bot_level,
 
             "result": result,
             "steps": self.episode_steps,
@@ -474,10 +486,24 @@ def format_reward_damage_audit(audit: dict) -> str:
 
 
 def format_summary(summary: dict) -> str:
+    opponent_mode = summary.get(
+        "opponent_mode",
+        "unknown",
+    )
+
+    bot_level = summary.get("bot_level", 0)
+
+    opponent_label = {
+        "manual": "Human Player",
+        "bot": f"Bot Level {bot_level}",
+        "unknown": "Unknown",
+    }.get(opponent_mode, "Unknown")
+
     return (
         "========== Episode Summary ==========\n"
         f"Actor {summary['actor_id']} | "
         f"Policy Step: {summary['policy_step']} | "
+        f"Opponent: {opponent_label} | "
         f" Map: {summary['map_id']} | \n"
         f"Result: {summary['result']} | "
         f"Steps: {summary['steps']} | "
