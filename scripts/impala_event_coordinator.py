@@ -166,6 +166,7 @@ def consume_action_events(
             "actrunning",
             "cantmove",
             "strafeleftfail",
+            "failtoplayer",
             "notseeplayer",
             "att1start",
             "att1end",
@@ -200,6 +201,16 @@ def consume_action_events(
                         command_id=cid,
                     )
 
+            continue
+
+        # Target loss is an execution failure, not an initial rejection.
+        # It may arrive after /actend; attribute by ID, never to the
+        # current command implicitly. Do not trigger wall recovery.
+        if kind == "failtoplayer":
+            with event_lock:
+                ground_truth_audit.record_failure_signal(
+                    "failtoplayer", command_id=cid,
+                )
             continue
 
         # Attack End 可能晚於 Action End。
