@@ -295,6 +295,16 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
 
         print(f"[← UE] #{event.command_id} Strafe rejected: player not seen! args: {event.payload}")
 
+    def on_failtoplayer(address, *args):
+        # UE may send an accumulated ID list. Only the final ID
+        # identifies this notification (same convention as other events).
+        with UE_EVENT_LOCK:
+            event = append_action_event(
+                UE_EVENT_STATE, "failtoplayer", args,
+            )
+
+        print(f"[← UE] #{event.command_id} Strafe target unavailable! args: {event.payload}")
+
     def on_strafeleftfail(address, *args):
         with UE_EVENT_LOCK:
             event = append_action_event(
@@ -336,6 +346,7 @@ def receive_from_ue(UE_EVENT_LOCK, UE_EVENT_STATE, event_audit, pending_combat, 
     dp.map("/actabort", on_act_abort)
     dp.map("/cantmove", on_cantmove)
     dp.map("/notseeplayer", on_notseeplayer)
+    dp.map("/failtoplayer", on_failtoplayer)
     dp.map("/strafeleftfail", on_strafeleftfail)
     dp.map("/map1", on_map1)
     dp.map("/cavemap", on_cavemap)
