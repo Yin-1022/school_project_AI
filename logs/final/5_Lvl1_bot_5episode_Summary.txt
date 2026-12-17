@@ -1,0 +1,1062 @@
+========== Episode 1 Summary ==========
+Actor actor_0 | Policy Step: 56 | Opponent: Bot Level 1 |  Map: unknown | 
+Result: Boss Win | Steps: 38 | Duration: 45.30 sec | 
+Selected Return: +5.42 | 
+
+Reward Channels:
+  High: +5.00 |   Medium: +0.84 |   Low: -0.42 | 
+
+Actions:
+  Advance: 8
+  Hold: 0
+  StrafeLeft: 4
+  StrafeRight: 14
+  SearchTurnLeft: 4
+  SearchTurnRight: 2
+  EvadeBack: 0
+  PatrolRight: 0
+  PatrolLeft: 0
+  Attack1: 0
+  Attack2: 4
+  Attack3: 2
+=====================================
+Attributed Hits:
+  Boss -> Player: 4 |   Player -> Boss: 4 | 
+
+Unattributed Hits:
+  Boss -> Player: 0 |   Player -> Boss: 0 | 
+
+Raw UE Hit Events:
+  Boss -> Player: 4 |   Player -> Boss: 4 |
+=====================================
+Damage Audit:
+  Attributed Damage:
+    Boss -> Player: 100.00 | 
+    Player -> Boss: 80.00 | 
+  Unattributed Damage:
+    Boss -> Player: 0.00 | 
+    Player -> Boss: 0.00 | 
+  Raw Damage:
+    Boss -> Player: 100.00/ 100.00 | 
+    Player -> Boss: 80.00/ 500.00 | 
+  Normalized Damage:
+    Damage Dealt (Boss -> Player): 1.0000 | 
+    Damage Taken (Player -> Boss): 0.1600 | 
+    Net Damage (Dealt - Taken): 0.8400 | 
+
+========== Reward Damage Audit ==========
+  Policy Attributed Damage:
+    Boss -> Player: 100.00
+    Player -> Boss: 80.00
+  Runtime Reward Damage:
+    Boss -> Player: 0.00
+    Player -> Boss: 0.00
+  Total Reward Damage:
+    Boss -> Player: 100.00
+    Player -> Boss: 80.00
+  Excluded Damage (Raw - Reward):
+    Boss -> Player: +0.00
+    Player -> Boss: +0.00
+  Reward Damage Coverage:
+    Dealt: 100.00%
+    Taken: 100.00%
+  Medium Reward Consistency:
+    Expected: +0.8400
+    Actual: +0.8400
+    Difference: +0.0000
+    Status: PASS
+========================================
+
+========== Ground Truth Audit ==========
+Perception:
+  Overall: N=35
+    TP=27 | TN=3 | FP=2 | FN=3
+    Accuracy=85.71% | Precision=93.10% | Recall=90.00%
+    Specificity=60.00% | F1=91.53%
+  Movement: N=23
+    TP=22 | TN=0 | FP=1 | FN=0
+    Accuracy=95.65% | Precision=95.65% | Recall=100.00%
+    Specificity=0.00% | F1=97.78%
+  Search: N=6
+    TP=0 | TN=3 | FP=0 | FN=3
+    Accuracy=50.00% | Precision=N/A | Recall=0.00%
+    Specificity=100.00% | F1=0.00%
+  Attack: N=6
+    TP=5 | TN=0 | FP=1 | FN=0
+    Accuracy=83.33% | Precision=83.33% | Recall=100.00%
+    Specificity=0.00% | F1=90.91%
+
+Movement:
+  Advance:
+    Attempts: 8 | Completed: 8 | Aborted: 0
+    Abort Reasons: None
+    Failure Signals: cantmove=2
+    Completed With Failure: 2
+    Closer: 0 | Farther: 4 | Unchanged: 0
+    Mean ΔDistance: -852.32
+  StrafeLeft:
+    Attempts: 4 | Completed: 3 | Aborted: 1
+    Abort Reasons: notseeplayer_rejected=1
+    Failure Signals: None
+    Completed With Failure: 0
+    Closer: 0 | Farther: 2 | Unchanged: 1
+    Mean ΔDistance: -90.90
+  StrafeRight:
+    Attempts: 14 | Completed: 14 | Aborted: 0
+    Abort Reasons: None
+    Failure Signals: cantmove=1
+    Completed With Failure: 1
+    Closer: 6 | Farther: 4 | Unchanged: 4
+    Mean ΔDistance: +9.10
+
+Search:
+  SearchTurnLeft:
+    Attempts: 4 | Completed: 4 | Aborted: 0
+    Reacquired: 0 | Failed: 2
+    Maintained: 2 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 160.81
+    Mean End Distance: 89.89
+  SearchTurnRight:
+    Attempts: 2 | Completed: 2 | Aborted: 0
+    Reacquired: 1 | Failed: 0
+    Maintained: 1 | Lost: 0
+    Reacquire Rate: 100.00%
+    Mean Start Distance: 604.76
+    Mean End Distance: 458.59
+  PatrolStepLeft:
+    Attempts: 0 | Completed: 0 | Aborted: 0
+    Reacquired: 0 | Failed: 0
+    Maintained: 0 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 0.00
+    Mean End Distance: 0.00
+  PatrolStepRight:
+    Attempts: 0 | Completed: 0 | Aborted: 0
+    Reacquired: 0 | Failed: 0
+    Maintained: 0 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 0.00
+    Mean End Distance: 0.00
+
+Ground Truth Coverage:
+  Advance: Measured=4 | Proxy=1 | Missing=3 | Completed=8 | Proxy Mean ΔDistance=+0.00
+  SearchTurnLeft: Measured=4 | Proxy=0 | Missing=0 | Completed=4 | Proxy Mean ΔDistance=+0.00
+  SearchTurnRight: Measured=2 | Proxy=0 | Missing=0 | Completed=2 | Proxy Mean ΔDistance=+0.00
+  StrafeLeft: Measured=3 | Proxy=0 | Missing=0 | Completed=3 | Proxy Mean ΔDistance=+0.00
+  StrafeRight: Measured=14 | Proxy=0 | Missing=0 | Completed=14 | Proxy Mean ΔDistance=+0.00
+
+Diagnostics:
+  Unmatched Status: 1
+  Unmatched Distance: 0
+  Unmatched Failure Signal: 0
+  Action Mismatch: 0
+
+========== Combat Evaluation ==========
+Attack1:
+  Attempts: 0 | Completed: 0 | Interrupted: 0
+  Attribution Coverage: 0/0
+  Hit Actions: 0 | Miss Actions: 0 | Attributed Hit Rate: N/A
+  Damage Dealt: 0.00 | Damage Taken: 0.00
+  Damage per Matched Attempt: N/A
+  Mean Start Distance: N/A | N=0
+  Mean Hit Start Distance: N/A
+  Mean Miss Start Distance: N/A
+  Mean Duration: N/A | N=0
+  Abort Reasons: None
+Attack2:
+  Attempts: 4 | Completed: 3 | Interrupted: 1
+  Attribution Coverage: 4/4
+  Hit Actions: 1 | Miss Actions: 2 | Attributed Hit Rate: 33.33%
+  Damage Dealt: 40.00 | Damage Taken: 0.00
+  Damage per Matched Attempt: 10.00
+  Mean Start Distance: 135.60 | N=4
+  Mean Hit Start Distance: 183.08
+  Mean Miss Start Distance: 145.07
+  Mean Duration: 2.36 sec | N=3
+  Abort Reasons: {'episode_terminal': 1}
+Attack3:
+  Attempts: 2 | Completed: 2 | Interrupted: 0
+  Attribution Coverage: 2/2
+  Hit Actions: 2 | Miss Actions: 0 | Attributed Hit Rate: 100.00%
+  Damage Dealt: 60.00 | Damage Taken: 20.00
+  Damage per Matched Attempt: 30.00
+  Mean Start Distance: 235.77 | N=2
+  Mean Hit Start Distance: 235.77
+  Mean Miss Start Distance: N/A
+  Mean Duration: 2.08 sec | N=2
+  Abort Reasons: None
+========== Policy Evaluation ==========
+Proposals: 38
+Overrides: 0
+Override Rate: 0.00%
+Dispatches: 38
+No Dispatch: 0
+Dispatched Overrides: 0
+Dispatch Override Rate: 0.00%
+
+Proposal Counts:
+  StrafeRight: 14
+  Advance: 8
+  Attack2: 4
+  SearchTurnLeft: 4
+  StrafeLeft: 4
+  SearchTurnRight: 2
+  Attack3: 2
+
+Override Counts:
+========================================
+
+========== Episode 2 Summary ==========
+Actor actor_0 | Policy Step: 56 | Opponent: Bot Level 1 |  Map: unknown | 
+Result: Boss Win | Steps: 250 | Duration: 357.55 sec | 
+Selected Return: -0.19 | 
+
+Reward Channels:
+  High: +5.00 |   Medium: +0.76 |   Low: -5.95 | 
+
+Actions:
+  Advance: 54
+  Hold: 0
+  StrafeLeft: 19
+  StrafeRight: 41
+  SearchTurnLeft: 39
+  SearchTurnRight: 19
+  EvadeBack: 12
+  PatrolRight: 23
+  PatrolLeft: 6
+  Attack1: 15
+  Attack2: 19
+  Attack3: 3
+=====================================
+Attributed Hits:
+  Boss -> Player: 6 |   Player -> Boss: 6 | 
+
+Unattributed Hits:
+  Boss -> Player: 0 |   Player -> Boss: 5 | 
+
+Raw UE Hit Events:
+  Boss -> Player: 6 |   Player -> Boss: 11 |
+=====================================
+Damage Audit:
+  Attributed Damage:
+    Boss -> Player: 120.00 | 
+    Player -> Boss: 120.00 | 
+  Unattributed Damage:
+    Boss -> Player: 0.00 | 
+    Player -> Boss: 100.00 | 
+  Raw Damage:
+    Boss -> Player: 120.00/ 100.00 | 
+    Player -> Boss: 220.00/ 500.00 | 
+  Normalized Damage:
+    Damage Dealt (Boss -> Player): 1.2000 | 
+    Damage Taken (Player -> Boss): 0.4400 | 
+    Net Damage (Dealt - Taken): 0.7600 | 
+
+========== Reward Damage Audit ==========
+  Policy Attributed Damage:
+    Boss -> Player: 120.00
+    Player -> Boss: 120.00
+  Runtime Reward Damage:
+    Boss -> Player: 0.00
+    Player -> Boss: 100.00
+  Total Reward Damage:
+    Boss -> Player: 120.00
+    Player -> Boss: 220.00
+  Excluded Damage (Raw - Reward):
+    Boss -> Player: +0.00
+    Player -> Boss: +0.00
+  Reward Damage Coverage:
+    Dealt: 100.00%
+    Taken: 100.00%
+  Medium Reward Consistency:
+    Expected: +0.7600
+    Actual: +0.7600
+    Difference: -0.0000
+    Status: PASS
+========================================
+
+========== Ground Truth Audit ==========
+Perception:
+  Overall: N=185
+    TP=61 | TN=67 | FP=37 | FN=20
+    Accuracy=69.19% | Precision=62.24% | Recall=75.31%
+    Specificity=64.42% | F1=68.16%
+  Movement: N=61
+    TP=45 | TN=0 | FP=16 | FN=0
+    Accuracy=73.77% | Precision=73.77% | Recall=100.00%
+    Specificity=0.00% | F1=84.91%
+  Search: N=87
+    TP=0 | TN=67 | FP=0 | FN=20
+    Accuracy=77.01% | Precision=N/A | Recall=0.00%
+    Specificity=100.00% | F1=0.00%
+  Attack: N=37
+    TP=16 | TN=0 | FP=21 | FN=0
+    Accuracy=43.24% | Precision=43.24% | Recall=100.00%
+    Specificity=0.00% | F1=60.38%
+
+Movement:
+  Advance:
+    Attempts: 54 | Completed: 54 | Aborted: 0
+    Abort Reasons: None
+    Failure Signals: cantmove=12
+    Completed With Failure: 12
+    Closer: 5 | Farther: 11 | Unchanged: 0
+    Mean ΔDistance: -249.62
+  StrafeLeft:
+    Attempts: 19 | Completed: 12 | Aborted: 7
+    Abort Reasons: notseeplayer_rejected=7
+    Failure Signals: cantmove=3
+    Completed With Failure: 3
+    Closer: 9 | Farther: 2 | Unchanged: 1
+    Mean ΔDistance: +106.16
+  StrafeRight:
+    Attempts: 41 | Completed: 22 | Aborted: 19
+    Abort Reasons: notseeplayer_rejected=19
+    Failure Signals: cantmove=6
+    Completed With Failure: 6
+    Closer: 10 | Farther: 8 | Unchanged: 4
+    Mean ΔDistance: +8.89
+
+Search:
+  SearchTurnLeft:
+    Attempts: 39 | Completed: 39 | Aborted: 0
+    Reacquired: 6 | Failed: 21
+    Maintained: 8 | Lost: 4
+    Reacquire Rate: 22.22%
+    Mean Start Distance: 933.29
+    Mean End Distance: 901.03
+  SearchTurnRight:
+    Attempts: 19 | Completed: 19 | Aborted: 0
+    Reacquired: 8 | Failed: 9
+    Maintained: 2 | Lost: 0
+    Reacquire Rate: 47.06%
+    Mean Start Distance: 616.81
+    Mean End Distance: 535.97
+  PatrolStepLeft:
+    Attempts: 6 | Completed: 6 | Aborted: 0
+    Reacquired: 0 | Failed: 4
+    Maintained: 0 | Lost: 1
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 519.01
+    Mean End Distance: 824.98
+  PatrolStepRight:
+    Attempts: 23 | Completed: 23 | Aborted: 0
+    Reacquired: 0 | Failed: 18
+    Maintained: 2 | Lost: 3
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 382.28
+    Mean End Distance: 751.05
+
+Ground Truth Coverage:
+  Advance: Measured=16 | Proxy=17 | Missing=21 | Completed=54 | Proxy Mean ΔDistance=-5.02
+  PatrolStepLeft: Measured=5 | Proxy=0 | Missing=1 | Completed=6 | Proxy Mean ΔDistance=+0.00
+  PatrolStepRight: Measured=23 | Proxy=0 | Missing=0 | Completed=23 | Proxy Mean ΔDistance=+0.00
+  SearchTurnLeft: Measured=39 | Proxy=0 | Missing=0 | Completed=39 | Proxy Mean ΔDistance=+0.00
+  SearchTurnRight: Measured=19 | Proxy=0 | Missing=0 | Completed=19 | Proxy Mean ΔDistance=+0.00
+  StrafeLeft: Measured=12 | Proxy=0 | Missing=0 | Completed=12 | Proxy Mean ΔDistance=+0.00
+  StrafeRight: Measured=22 | Proxy=0 | Missing=0 | Completed=22 | Proxy Mean ΔDistance=+0.00
+
+Diagnostics:
+  Unmatched Status: 14
+  Unmatched Distance: 0
+  Unmatched Failure Signal: 0
+  Action Mismatch: 0
+
+========== Combat Evaluation ==========
+Attack1:
+  Attempts: 15 | Completed: 15 | Interrupted: 0
+  Attribution Coverage: 15/15
+  Hit Actions: 1 | Miss Actions: 14 | Attributed Hit Rate: 6.67%
+  Damage Dealt: 20.00 | Damage Taken: 20.00
+  Damage per Matched Attempt: 1.33
+  Mean Start Distance: 528.96 | N=15
+  Mean Hit Start Distance: 71.87
+  Mean Miss Start Distance: 561.61
+  Mean Duration: 1.82 sec | N=15
+  Abort Reasons: None
+Attack2:
+  Attempts: 19 | Completed: 18 | Interrupted: 1
+  Attribution Coverage: 19/19
+  Hit Actions: 3 | Miss Actions: 15 | Attributed Hit Rate: 16.67%
+  Damage Dealt: 70.00 | Damage Taken: 20.00
+  Damage per Matched Attempt: 3.68
+  Mean Start Distance: 476.97 | N=19
+  Mean Hit Start Distance: 205.26
+  Mean Miss Start Distance: 558.49
+  Mean Duration: 2.38 sec | N=18
+  Abort Reasons: {'episode_terminal': 1}
+Attack3:
+  Attempts: 3 | Completed: 3 | Interrupted: 0
+  Attribution Coverage: 3/3
+  Hit Actions: 1 | Miss Actions: 2 | Attributed Hit Rate: 33.33%
+  Damage Dealt: 30.00 | Damage Taken: 0.00
+  Damage per Matched Attempt: 10.00
+  Mean Start Distance: 483.77 | N=3
+  Mean Hit Start Distance: 165.17
+  Mean Miss Start Distance: 643.07
+  Mean Duration: 2.06 sec | N=3
+  Abort Reasons: None
+========== Policy Evaluation ==========
+Proposals: 250
+Overrides: 0
+Override Rate: 0.00%
+Dispatches: 250
+No Dispatch: 0
+Dispatched Overrides: 0
+Dispatch Override Rate: 0.00%
+
+Proposal Counts:
+  Advance: 54
+  StrafeRight: 41
+  SearchTurnLeft: 39
+  PatrolStepRight: 23
+  StrafeLeft: 19
+  Attack2: 19
+  SearchTurnRight: 19
+  Attack1: 15
+  EvadeBack: 12
+  PatrolStepLeft: 6
+  Attack3: 3
+
+Override Counts:
+========================================
+
+========== Episode 3 Summary ==========
+Actor actor_0 | Policy Step: 56 | Opponent: Bot Level 1 |  Map: unknown | 
+Result: Boss Win | Steps: 29 | Duration: 55.41 sec | 
+Selected Return: +5.41 | 
+
+Reward Channels:
+  High: +5.00 |   Medium: +0.88 |   Low: -0.47 | 
+
+Actions:
+  Advance: 2
+  Hold: 0
+  StrafeLeft: 2
+  StrafeRight: 7
+  SearchTurnLeft: 6
+  SearchTurnRight: 1
+  EvadeBack: 1
+  PatrolRight: 1
+  PatrolLeft: 1
+  Attack1: 1
+  Attack2: 6
+  Attack3: 1
+=====================================
+Attributed Hits:
+  Boss -> Player: 5 |   Player -> Boss: 3 | 
+
+Unattributed Hits:
+  Boss -> Player: 0 |   Player -> Boss: 0 | 
+
+Raw UE Hit Events:
+  Boss -> Player: 5 |   Player -> Boss: 3 |
+=====================================
+Damage Audit:
+  Attributed Damage:
+    Boss -> Player: 100.00 | 
+    Player -> Boss: 60.00 | 
+  Unattributed Damage:
+    Boss -> Player: 0.00 | 
+    Player -> Boss: 0.00 | 
+  Raw Damage:
+    Boss -> Player: 100.00/ 100.00 | 
+    Player -> Boss: 60.00/ 500.00 | 
+  Normalized Damage:
+    Damage Dealt (Boss -> Player): 1.0000 | 
+    Damage Taken (Player -> Boss): 0.1200 | 
+    Net Damage (Dealt - Taken): 0.8800 | 
+
+========== Reward Damage Audit ==========
+  Policy Attributed Damage:
+    Boss -> Player: 100.00
+    Player -> Boss: 60.00
+  Runtime Reward Damage:
+    Boss -> Player: 0.00
+    Player -> Boss: 0.00
+  Total Reward Damage:
+    Boss -> Player: 100.00
+    Player -> Boss: 60.00
+  Excluded Damage (Raw - Reward):
+    Boss -> Player: +0.00
+    Player -> Boss: +0.00
+  Reward Damage Coverage:
+    Dealt: 100.00%
+    Taken: 100.00%
+  Medium Reward Consistency:
+    Expected: +0.8800
+    Actual: +0.8800
+    Difference: -0.0000
+    Status: PASS
+========================================
+
+========== Ground Truth Audit ==========
+Perception:
+  Overall: N=28
+    TP=18 | TN=4 | FP=1 | FN=5
+    Accuracy=78.57% | Precision=94.74% | Recall=78.26%
+    Specificity=80.00% | F1=85.71%
+  Movement: N=11
+    TP=11 | TN=0 | FP=0 | FN=0
+    Accuracy=100.00% | Precision=100.00% | Recall=100.00%
+    Specificity=N/A | F1=100.00%
+  Search: N=9
+    TP=0 | TN=4 | FP=0 | FN=5
+    Accuracy=44.44% | Precision=N/A | Recall=0.00%
+    Specificity=100.00% | F1=0.00%
+  Attack: N=8
+    TP=7 | TN=0 | FP=1 | FN=0
+    Accuracy=87.50% | Precision=87.50% | Recall=100.00%
+    Specificity=0.00% | F1=93.33%
+
+Movement:
+  Advance:
+    Attempts: 2 | Completed: 2 | Aborted: 0
+    Abort Reasons: None
+    Failure Signals: cantmove=1
+    Completed With Failure: 1
+    Closer: 0 | Farther: 1 | Unchanged: 0
+    Mean ΔDistance: -782.46
+  StrafeLeft:
+    Attempts: 2 | Completed: 2 | Aborted: 0
+    Abort Reasons: None
+    Failure Signals: None
+    Completed With Failure: 0
+    Closer: 0 | Farther: 2 | Unchanged: 0
+    Mean ΔDistance: -159.36
+  StrafeRight:
+    Attempts: 7 | Completed: 7 | Aborted: 0
+    Abort Reasons: None
+    Failure Signals: None
+    Completed With Failure: 0
+    Closer: 4 | Farther: 3 | Unchanged: 0
+    Mean ΔDistance: +56.58
+
+Search:
+  SearchTurnLeft:
+    Attempts: 6 | Completed: 6 | Aborted: 0
+    Reacquired: 1 | Failed: 1
+    Maintained: 4 | Lost: 0
+    Reacquire Rate: 50.00%
+    Mean Start Distance: 383.75
+    Mean End Distance: 172.53
+  SearchTurnRight:
+    Attempts: 1 | Completed: 1 | Aborted: 0
+    Reacquired: 0 | Failed: 1
+    Maintained: 0 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 211.56
+    Mean End Distance: 381.03
+  PatrolStepLeft:
+    Attempts: 1 | Completed: 1 | Aborted: 0
+    Reacquired: 0 | Failed: 1
+    Maintained: 0 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 376.13
+    Mean End Distance: 626.21
+  PatrolStepRight:
+    Attempts: 1 | Completed: 1 | Aborted: 0
+    Reacquired: 0 | Failed: 0
+    Maintained: 1 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 850.47
+    Mean End Distance: 841.41
+
+Ground Truth Coverage:
+  Advance: Measured=1 | Proxy=0 | Missing=1 | Completed=2 | Proxy Mean ΔDistance=+0.00
+  PatrolStepLeft: Measured=1 | Proxy=0 | Missing=0 | Completed=1 | Proxy Mean ΔDistance=+0.00
+  PatrolStepRight: Measured=1 | Proxy=0 | Missing=0 | Completed=1 | Proxy Mean ΔDistance=+0.00
+  SearchTurnLeft: Measured=6 | Proxy=0 | Missing=0 | Completed=6 | Proxy Mean ΔDistance=+0.00
+  SearchTurnRight: Measured=1 | Proxy=0 | Missing=0 | Completed=1 | Proxy Mean ΔDistance=+0.00
+  StrafeLeft: Measured=2 | Proxy=0 | Missing=0 | Completed=2 | Proxy Mean ΔDistance=+0.00
+  StrafeRight: Measured=7 | Proxy=0 | Missing=0 | Completed=7 | Proxy Mean ΔDistance=+0.00
+
+Diagnostics:
+  Unmatched Status: 1
+  Unmatched Distance: 0
+  Unmatched Failure Signal: 0
+  Action Mismatch: 0
+
+========== Combat Evaluation ==========
+Attack1:
+  Attempts: 1 | Completed: 1 | Interrupted: 0
+  Attribution Coverage: 1/1
+  Hit Actions: 1 | Miss Actions: 0 | Attributed Hit Rate: 100.00%
+  Damage Dealt: 20.00 | Damage Taken: 0.00
+  Damage per Matched Attempt: 20.00
+  Mean Start Distance: 69.03 | N=1
+  Mean Hit Start Distance: 69.03
+  Mean Miss Start Distance: N/A
+  Mean Duration: 1.88 sec | N=1
+  Abort Reasons: None
+Attack2:
+  Attempts: 6 | Completed: 5 | Interrupted: 1
+  Attribution Coverage: 6/6
+  Hit Actions: 2 | Miss Actions: 3 | Attributed Hit Rate: 40.00%
+  Damage Dealt: 50.00 | Damage Taken: 0.00
+  Damage per Matched Attempt: 8.33
+  Mean Start Distance: 278.33 | N=6
+  Mean Hit Start Distance: 143.20
+  Mean Miss Start Distance: 413.67
+  Mean Duration: 2.36 sec | N=5
+  Abort Reasons: {'episode_terminal': 1}
+Attack3:
+  Attempts: 1 | Completed: 1 | Interrupted: 0
+  Attribution Coverage: 1/1
+  Hit Actions: 1 | Miss Actions: 0 | Attributed Hit Rate: 100.00%
+  Damage Dealt: 30.00 | Damage Taken: 0.00
+  Damage per Matched Attempt: 30.00
+  Mean Start Distance: 69.03 | N=1
+  Mean Hit Start Distance: 69.03
+  Mean Miss Start Distance: N/A
+  Mean Duration: 2.05 sec | N=1
+  Abort Reasons: None
+========== Policy Evaluation ==========
+Proposals: 29
+Overrides: 0
+Override Rate: 0.00%
+Dispatches: 29
+No Dispatch: 0
+Dispatched Overrides: 0
+Dispatch Override Rate: 0.00%
+
+Proposal Counts:
+  StrafeRight: 7
+  Attack2: 6
+  SearchTurnLeft: 6
+  StrafeLeft: 2
+  Advance: 2
+  PatrolStepRight: 1
+  Attack1: 1
+  Attack3: 1
+  SearchTurnRight: 1
+  PatrolStepLeft: 1
+  EvadeBack: 1
+
+Override Counts:
+========================================
+
+========== Episode 4 Summary ==========
+Actor actor_0 | Policy Step: 56 | Opponent: Bot Level 1 |  Map: unknown | 
+Result: Boss Win | Steps: 141 | Duration: 210.62 sec | 
+Selected Return: +2.67 | 
+
+Reward Channels:
+  High: +5.00 |   Medium: +0.72 |   Low: -3.05 | 
+
+Actions:
+  Advance: 23
+  Hold: 0
+  StrafeLeft: 9
+  StrafeRight: 20
+  SearchTurnLeft: 27
+  SearchTurnRight: 18
+  EvadeBack: 6
+  PatrolRight: 8
+  PatrolLeft: 5
+  Attack1: 5
+  Attack2: 16
+  Attack3: 4
+=====================================
+Attributed Hits:
+  Boss -> Player: 5 |   Player -> Boss: 7 | 
+
+Unattributed Hits:
+  Boss -> Player: 0 |   Player -> Boss: 0 | 
+
+Raw UE Hit Events:
+  Boss -> Player: 5 |   Player -> Boss: 7 |
+=====================================
+Damage Audit:
+  Attributed Damage:
+    Boss -> Player: 100.00 | 
+    Player -> Boss: 140.00 | 
+  Unattributed Damage:
+    Boss -> Player: 0.00 | 
+    Player -> Boss: 0.00 | 
+  Raw Damage:
+    Boss -> Player: 100.00/ 100.00 | 
+    Player -> Boss: 140.00/ 500.00 | 
+  Normalized Damage:
+    Damage Dealt (Boss -> Player): 1.0000 | 
+    Damage Taken (Player -> Boss): 0.2800 | 
+    Net Damage (Dealt - Taken): 0.7200 | 
+
+========== Reward Damage Audit ==========
+  Policy Attributed Damage:
+    Boss -> Player: 100.00
+    Player -> Boss: 140.00
+  Runtime Reward Damage:
+    Boss -> Player: 0.00
+    Player -> Boss: 0.00
+  Total Reward Damage:
+    Boss -> Player: 100.00
+    Player -> Boss: 140.00
+  Excluded Damage (Raw - Reward):
+    Boss -> Player: +0.00
+    Player -> Boss: +0.00
+  Reward Damage Coverage:
+    Dealt: 100.00%
+    Taken: 100.00%
+  Medium Reward Consistency:
+    Expected: +0.7200
+    Actual: +0.7200
+    Difference: +0.0000
+    Status: PASS
+========================================
+
+========== Ground Truth Audit ==========
+Perception:
+  Overall: N=121
+    TP=40 | TN=45 | FP=23 | FN=13
+    Accuracy=70.25% | Precision=63.49% | Recall=75.47%
+    Specificity=66.18% | F1=68.97%
+  Movement: N=38
+    TP=29 | TN=0 | FP=9 | FN=0
+    Accuracy=76.32% | Precision=76.32% | Recall=100.00%
+    Specificity=0.00% | F1=86.57%
+  Search: N=58
+    TP=0 | TN=45 | FP=0 | FN=13
+    Accuracy=77.59% | Precision=N/A | Recall=0.00%
+    Specificity=100.00% | F1=0.00%
+  Attack: N=25
+    TP=11 | TN=0 | FP=14 | FN=0
+    Accuracy=44.00% | Precision=44.00% | Recall=100.00%
+    Specificity=0.00% | F1=61.11%
+
+Movement:
+  Advance:
+    Attempts: 23 | Completed: 23 | Aborted: 0
+    Abort Reasons: None
+    Failure Signals: cantmove=8
+    Completed With Failure: 8
+    Closer: 0 | Farther: 10 | Unchanged: 0
+    Mean ΔDistance: -521.50
+  StrafeLeft:
+    Attempts: 9 | Completed: 7 | Aborted: 2
+    Abort Reasons: notseeplayer_rejected=2
+    Failure Signals: cantmove=1
+    Completed With Failure: 1
+    Closer: 2 | Farther: 5 | Unchanged: 0
+    Mean ΔDistance: -43.88
+  StrafeRight:
+    Attempts: 20 | Completed: 13 | Aborted: 7
+    Abort Reasons: notseeplayer_rejected=7
+    Failure Signals: cantmove=3
+    Completed With Failure: 3
+    Closer: 7 | Farther: 4 | Unchanged: 2
+    Mean ΔDistance: +63.04
+
+Search:
+  SearchTurnLeft:
+    Attempts: 27 | Completed: 27 | Aborted: 0
+    Reacquired: 7 | Failed: 13
+    Maintained: 6 | Lost: 1
+    Reacquire Rate: 35.00%
+    Mean Start Distance: 233.44
+    Mean End Distance: 208.45
+  SearchTurnRight:
+    Attempts: 18 | Completed: 18 | Aborted: 0
+    Reacquired: 3 | Failed: 12
+    Maintained: 2 | Lost: 1
+    Reacquire Rate: 20.00%
+    Mean Start Distance: 441.48
+    Mean End Distance: 334.72
+  PatrolStepLeft:
+    Attempts: 5 | Completed: 5 | Aborted: 0
+    Reacquired: 0 | Failed: 3
+    Maintained: 0 | Lost: 2
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 434.38
+    Mean End Distance: 644.87
+  PatrolStepRight:
+    Attempts: 8 | Completed: 8 | Aborted: 0
+    Reacquired: 0 | Failed: 7
+    Maintained: 1 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 330.97
+    Mean End Distance: 791.60
+
+Ground Truth Coverage:
+  Advance: Measured=10 | Proxy=4 | Missing=9 | Completed=23 | Proxy Mean ΔDistance=+4.10
+  PatrolStepLeft: Measured=5 | Proxy=0 | Missing=0 | Completed=5 | Proxy Mean ΔDistance=+0.00
+  PatrolStepRight: Measured=8 | Proxy=0 | Missing=0 | Completed=8 | Proxy Mean ΔDistance=+0.00
+  SearchTurnLeft: Measured=27 | Proxy=0 | Missing=0 | Completed=27 | Proxy Mean ΔDistance=+0.00
+  SearchTurnRight: Measured=18 | Proxy=0 | Missing=0 | Completed=18 | Proxy Mean ΔDistance=+0.00
+  StrafeLeft: Measured=7 | Proxy=0 | Missing=0 | Completed=7 | Proxy Mean ΔDistance=+0.00
+  StrafeRight: Measured=13 | Proxy=0 | Missing=0 | Completed=13 | Proxy Mean ΔDistance=+0.00
+
+Diagnostics:
+  Unmatched Status: 6
+  Unmatched Distance: 0
+  Unmatched Failure Signal: 0
+  Action Mismatch: 0
+
+========== Combat Evaluation ==========
+Attack1:
+  Attempts: 5 | Completed: 5 | Interrupted: 0
+  Attribution Coverage: 5/5
+  Hit Actions: 1 | Miss Actions: 4 | Attributed Hit Rate: 20.00%
+  Damage Dealt: 20.00 | Damage Taken: 20.00
+  Damage per Matched Attempt: 4.00
+  Mean Start Distance: 467.62 | N=5
+  Mean Hit Start Distance: 69.04
+  Mean Miss Start Distance: 567.26
+  Mean Duration: 1.82 sec | N=5
+  Abort Reasons: None
+Attack2:
+  Attempts: 16 | Completed: 15 | Interrupted: 1
+  Attribution Coverage: 16/16
+  Hit Actions: 2 | Miss Actions: 13 | Attributed Hit Rate: 13.33%
+  Damage Dealt: 50.00 | Damage Taken: 20.00
+  Damage per Matched Attempt: 3.12
+  Mean Start Distance: 313.15 | N=16
+  Mean Hit Start Distance: 139.39
+  Mean Miss Start Distance: 354.80
+  Mean Duration: 2.39 sec | N=15
+  Abort Reasons: {'episode_terminal': 1}
+Attack3:
+  Attempts: 4 | Completed: 4 | Interrupted: 0
+  Attribution Coverage: 4/4
+  Hit Actions: 1 | Miss Actions: 3 | Attributed Hit Rate: 25.00%
+  Damage Dealt: 30.00 | Damage Taken: 0.00
+  Damage per Matched Attempt: 7.50
+  Mean Start Distance: 346.16 | N=4
+  Mean Hit Start Distance: 316.24
+  Mean Miss Start Distance: 356.13
+  Mean Duration: 2.04 sec | N=4
+  Abort Reasons: None
+========== Policy Evaluation ==========
+Proposals: 141
+Overrides: 0
+Override Rate: 0.00%
+Dispatches: 141
+No Dispatch: 0
+Dispatched Overrides: 0
+Dispatch Override Rate: 0.00%
+
+Proposal Counts:
+  SearchTurnLeft: 27
+  Advance: 23
+  StrafeRight: 20
+  SearchTurnRight: 18
+  Attack2: 16
+  StrafeLeft: 9
+  PatrolStepRight: 8
+  EvadeBack: 6
+  Attack1: 5
+  PatrolStepLeft: 5
+  Attack3: 4
+
+Override Counts:
+========================================
+
+========== Episode 5 Summary ==========
+Actor actor_0 | Policy Step: 56 | Opponent: Bot Level 1 |  Map: unknown | 
+Result: Boss Win | Steps: 35 | Duration: 56.91 sec | 
+Selected Return: +5.18 | 
+
+Reward Channels:
+  High: +5.00 |   Medium: +0.92 |   Low: -0.74 | 
+
+Actions:
+  Advance: 6
+  Hold: 0
+  StrafeLeft: 0
+  StrafeRight: 15
+  SearchTurnLeft: 0
+  SearchTurnRight: 2
+  EvadeBack: 1
+  PatrolRight: 1
+  PatrolLeft: 0
+  Attack1: 6
+  Attack2: 3
+  Attack3: 1
+=====================================
+Attributed Hits:
+  Boss -> Player: 5 |   Player -> Boss: 2 | 
+
+Unattributed Hits:
+  Boss -> Player: 0 |   Player -> Boss: 0 | 
+
+Raw UE Hit Events:
+  Boss -> Player: 5 |   Player -> Boss: 2 |
+=====================================
+Damage Audit:
+  Attributed Damage:
+    Boss -> Player: 100.00 | 
+    Player -> Boss: 40.00 | 
+  Unattributed Damage:
+    Boss -> Player: 0.00 | 
+    Player -> Boss: 0.00 | 
+  Raw Damage:
+    Boss -> Player: 100.00/ 100.00 | 
+    Player -> Boss: 40.00/ 500.00 | 
+  Normalized Damage:
+    Damage Dealt (Boss -> Player): 1.0000 | 
+    Damage Taken (Player -> Boss): 0.0800 | 
+    Net Damage (Dealt - Taken): 0.9200 | 
+
+========== Reward Damage Audit ==========
+  Policy Attributed Damage:
+    Boss -> Player: 100.00
+    Player -> Boss: 40.00
+  Runtime Reward Damage:
+    Boss -> Player: 0.00
+    Player -> Boss: 0.00
+  Total Reward Damage:
+    Boss -> Player: 100.00
+    Player -> Boss: 40.00
+  Excluded Damage (Raw - Reward):
+    Boss -> Player: +0.00
+    Player -> Boss: +0.00
+  Reward Damage Coverage:
+    Dealt: 100.00%
+    Taken: 100.00%
+  Medium Reward Consistency:
+    Expected: +0.9200
+    Actual: +0.9200
+    Difference: -0.0000
+    Status: PASS
+========================================
+
+========== Ground Truth Audit ==========
+Perception:
+  Overall: N=33
+    TP=27 | TN=1 | FP=3 | FN=2
+    Accuracy=84.85% | Precision=90.00% | Recall=93.10%
+    Specificity=25.00% | F1=91.53%
+  Movement: N=20
+    TP=19 | TN=0 | FP=1 | FN=0
+    Accuracy=95.00% | Precision=95.00% | Recall=100.00%
+    Specificity=0.00% | F1=97.44%
+  Search: N=3
+    TP=0 | TN=1 | FP=0 | FN=2
+    Accuracy=33.33% | Precision=N/A | Recall=0.00%
+    Specificity=100.00% | F1=0.00%
+  Attack: N=10
+    TP=8 | TN=0 | FP=2 | FN=0
+    Accuracy=80.00% | Precision=80.00% | Recall=100.00%
+    Specificity=0.00% | F1=88.89%
+
+Movement:
+  Advance:
+    Attempts: 6 | Completed: 6 | Aborted: 0
+    Abort Reasons: None
+    Failure Signals: cantmove=2
+    Completed With Failure: 2
+    Closer: 0 | Farther: 4 | Unchanged: 0
+    Mean ΔDistance: -860.36
+  StrafeLeft:
+    Attempts: 0 | Completed: 0 | Aborted: 0
+    Abort Reasons: None
+    Failure Signals: None
+    Completed With Failure: 0
+    Closer: 0 | Farther: 0 | Unchanged: 0
+    Mean ΔDistance: +0.00
+  StrafeRight:
+    Attempts: 15 | Completed: 14 | Aborted: 1
+    Abort Reasons: notseeplayer_rejected=1
+    Failure Signals: None
+    Completed With Failure: 0
+    Closer: 4 | Farther: 4 | Unchanged: 6
+    Mean ΔDistance: +4.74
+
+Search:
+  SearchTurnLeft:
+    Attempts: 0 | Completed: 0 | Aborted: 0
+    Reacquired: 0 | Failed: 0
+    Maintained: 0 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 0.00
+    Mean End Distance: 0.00
+  SearchTurnRight:
+    Attempts: 2 | Completed: 2 | Aborted: 0
+    Reacquired: 0 | Failed: 0
+    Maintained: 2 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 505.33
+    Mean End Distance: 499.16
+  PatrolStepLeft:
+    Attempts: 0 | Completed: 0 | Aborted: 0
+    Reacquired: 0 | Failed: 0
+    Maintained: 0 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 0.00
+    Mean End Distance: 0.00
+  PatrolStepRight:
+    Attempts: 1 | Completed: 1 | Aborted: 0
+    Reacquired: 0 | Failed: 1
+    Maintained: 0 | Lost: 0
+    Reacquire Rate: 0.00%
+    Mean Start Distance: 69.13
+    Mean End Distance: 889.63
+
+Ground Truth Coverage:
+  Advance: Measured=4 | Proxy=0 | Missing=2 | Completed=6 | Proxy Mean ΔDistance=+0.00
+  PatrolStepRight: Measured=1 | Proxy=0 | Missing=0 | Completed=1 | Proxy Mean ΔDistance=+0.00
+  SearchTurnRight: Measured=2 | Proxy=0 | Missing=0 | Completed=2 | Proxy Mean ΔDistance=+0.00
+  StrafeRight: Measured=14 | Proxy=0 | Missing=0 | Completed=14 | Proxy Mean ΔDistance=+0.00
+
+Diagnostics:
+  Unmatched Status: 1
+  Unmatched Distance: 0
+  Unmatched Failure Signal: 0
+  Action Mismatch: 0
+
+========== Combat Evaluation ==========
+Attack1:
+  Attempts: 6 | Completed: 6 | Interrupted: 0
+  Attribution Coverage: 6/6
+  Hit Actions: 3 | Miss Actions: 3 | Attributed Hit Rate: 50.00%
+  Damage Dealt: 60.00 | Damage Taken: 0.00
+  Damage per Matched Attempt: 10.00
+  Mean Start Distance: 320.84 | N=6
+  Mean Hit Start Distance: 312.84
+  Mean Miss Start Distance: 328.84
+  Mean Duration: 1.81 sec | N=6
+  Abort Reasons: None
+Attack2:
+  Attempts: 3 | Completed: 2 | Interrupted: 1
+  Attribution Coverage: 3/3
+  Hit Actions: 1 | Miss Actions: 1 | Attributed Hit Rate: 50.00%
+  Damage Dealt: 40.00 | Damage Taken: 0.00
+  Damage per Matched Attempt: 13.33
+  Mean Start Distance: 177.49 | N=3
+  Mean Hit Start Distance: 69.13
+  Mean Miss Start Distance: 394.11
+  Mean Duration: 2.39 sec | N=2
+  Abort Reasons: {'episode_terminal': 1}
+Attack3:
+  Attempts: 1 | Completed: 1 | Interrupted: 0
+  Attribution Coverage: 1/1
+  Hit Actions: 0 | Miss Actions: 1 | Attributed Hit Rate: 0.00%
+  Damage Dealt: 0.00 | Damage Taken: 0.00
+  Damage per Matched Attempt: 0.00
+  Mean Start Distance: 869.94 | N=1
+  Mean Hit Start Distance: N/A
+  Mean Miss Start Distance: 869.94
+  Mean Duration: 2.06 sec | N=1
+  Abort Reasons: None
+========== Policy Evaluation ==========
+Proposals: 35
+Overrides: 0
+Override Rate: 0.00%
+Dispatches: 35
+No Dispatch: 0
+Dispatched Overrides: 0
+Dispatch Override Rate: 0.00%
+
+Proposal Counts:
+  StrafeRight: 15
+  Attack1: 6
+  Advance: 6
+  Attack2: 3
+  SearchTurnRight: 2
+  EvadeBack: 1
+  PatrolStepRight: 1
+  Attack3: 1
+
+Override Counts:
+========================================
