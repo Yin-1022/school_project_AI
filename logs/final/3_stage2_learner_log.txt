@@ -1,0 +1,315 @@
+Actor: ['actor_0']
+Step: 24
+Policy steps: 23
+Loss: 0.044662244617938995
+Policy: -0.29980704188346863
+Action counts: [0, 10, 0, 9, 0, 0, 0, 10, 1, 4, 2, 2, 2]
+v(s): mean=-1.6981433629989624, min=-2.81496000289917, max=-0.7313210964202881
+Value: 0.704037070274353
+Entropy: 0.7549247145652771
+mean_rho: 1.0000001192092896
+min_rho: 0.999998927116394
+max_rho: 1.0000015497207642
+rho_clip_fraction: 0.32499998807907104
+grad_norm: 2.877387285232544
+Valid: 40.0
+Batch unrolls: 2
+Terminal transitions: 0
+Terminal results: wins=0, losses=0
+Reward priority counts: high=0, medium=8, low=32, none=0
+Reward sum: -1.5800800323486328
+Reward mean: -0.03950200229883194
+Reward min: -0.1330450028181076
+Reward max: 0.03328000009059906
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797470932230.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797470957904.npz']
+
+Actor: ['actor_0']
+Step: 25
+Policy steps: 23 -> 24
+Loss: 11.85440731048584
+Policy: 2.455211639404297
+Action counts: [0, 3, 1, 7, 1, 0, 8, 8, 0, 2, 0, 6, 0]
+v(s): mean=-1.709263563156128, min=-2.8668766021728516, max=-0.6347841024398804
+Value: 18.814918518066406
+Entropy: 0.8264039158821106
+mean_rho: 0.9977309107780457
+min_rho: 0.9429243206977844
+max_rho: 1.0132664442062378
+rho_clip_fraction: 0.4722222089767456
+grad_norm: 59.78742218017578
+Valid: 36.0
+Batch unrolls: 2
+Terminal transitions: 1
+Terminal results: wins=1, losses=0
+Reward priority counts: high=1, medium=10, low=25, none=0
+Reward sum: 5.253674507141113
+Reward mean: 0.14593540132045746
+Reward min: -0.13297000527381897
+Reward max: 5.150000095367432
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797470989462.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471023498.npz']
+
+
+Actor: ['actor_0']
+Step: 26
+Policy steps: 24 -> 25
+Loss: 0.30786165595054626
+Policy: -0.038540057837963104
+Action counts: [0, 15, 1, 4, 1, 0, 5, 4, 1, 5, 0, 3, 1]
+v(s): mean=-1.6864736080169678, min=-2.5857126712799072, max=-0.6881149411201477
+Value: 0.7098782062530518
+Entropy: 0.853737473487854
+mean_rho: 0.9979761242866516
+min_rho: 0.9333393573760986
+max_rho: 1.080364465713501
+rho_clip_fraction: 0.30000001192092896
+grad_norm: 5.01645565032959
+Valid: 40.0
+Batch unrolls: 2
+Terminal transitions: 0
+Terminal results: wins=0, losses=0
+Reward priority counts: high=0, medium=2, low=38, none=0
+Reward sum: -0.9446899890899658
+Reward mean: -0.023617248982191086
+Reward min: -0.13242501020431519
+Reward max: 0.031014999374747276
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471052927.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471078825.npz']
+
+Actor: ['actor_0']
+Step: 27
+Policy steps: 25 -> 26
+Loss: 0.0523005835711956
+Policy: -0.1092638149857521
+Action counts: [0, 5, 4, 4, 3, 0, 14, 3, 0, 0, 0, 6, 1]
+v(s): mean=-1.6776384115219116, min=-2.493713855743408, max=-0.8721895217895508
+Value: 0.33931252360343933
+Entropy: 0.8091863393783569
+mean_rho: 0.9997007250785828
+min_rho: 0.9551302790641785
+max_rho: 1.043200969696045
+rho_clip_fraction: 0.3499999940395355
+grad_norm: 2.6223056316375732
+Valid: 40.0
+Batch unrolls: 2
+Terminal transitions: 0
+Terminal results: wins=0, losses=0
+Reward priority counts: high=0, medium=3, low=37, none=0
+Reward sum: -0.9943749904632568
+Reward mean: -0.02485937438905239
+Reward min: -0.12632499635219574
+Reward max: 0.14734499156475067
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471113574.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471146182.npz']
+
+Actor: ['actor_0']
+Step: 28
+Policy steps: 26 -> 27
+Loss: 0.05989919602870941
+Policy: -0.1049288958311081
+Action counts: [0, 2, 5, 7, 3, 0, 17, 0, 1, 0, 0, 5, 0]
+v(s): mean=-1.8004125356674194, min=-2.6559078693389893, max=-0.8970662355422974
+Value: 0.3425063490867615
+Entropy: 0.6425083875656128
+mean_rho: 1.0006192922592163
+min_rho: 0.9726817607879639
+max_rho: 1.0395874977111816
+rho_clip_fraction: 0.574999988079071
+grad_norm: 4.787942409515381
+Valid: 40.0
+Batch unrolls: 2
+Terminal transitions: 0
+Terminal results: wins=0, losses=0
+Reward priority counts: high=0, medium=9, low=31, none=0
+Reward sum: -0.8837499618530273
+Reward mean: -0.022093748673796654
+Reward min: -0.13335999846458435
+Reward max: 0.18711000680923462
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471182526.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471216013.npz']
+
+Actor: ['actor_0']
+Step: 29
+Policy steps: 27 -> 28
+Loss: 0.05975569784641266
+Policy: -0.3505557179450989
+Action counts: [0, 12, 2, 6, 3, 0, 2, 5, 2, 2, 2, 3, 1]
+v(s): mean=-1.6176834106445312, min=-2.5024871826171875, max=-0.6850829124450684
+Value: 0.8415352702140808
+Entropy: 1.0456218719482422
+mean_rho: 1.0006242990493774
+min_rho: 0.9829455018043518
+max_rho: 1.036181926727295
+rho_clip_fraction: 0.4000000059604645
+grad_norm: 4.12989616394043
+Valid: 40.0
+Batch unrolls: 2
+Terminal transitions: 0
+Terminal results: wins=0, losses=0
+Reward priority counts: high=0, medium=7, low=33, none=0
+Reward sum: -1.1168749332427979
+Reward mean: -0.027921874076128006
+Reward min: -0.09320499747991562
+Reward max: 0.1876550018787384
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471246809.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471278407.npz']
+
+
+Actor: ['actor_0']
+Step: 30
+Policy steps: 28 -> 29
+Loss: 0.39732661843299866
+Policy: -0.12160875648260117
+Action counts: [0, 5, 3, 7, 5, 0, 14, 4, 1, 0, 3, 2, 0]
+v(s): mean=-1.6490097045898438, min=-2.6226577758789062, max=-0.7144988775253296
+Value: 1.0540015697479248
+Entropy: 0.8065401315689087
+mean_rho: 1.000972867012024
+min_rho: 0.9827209115028381
+max_rho: 1.0392072200775146
+rho_clip_fraction: 0.40909090638160706
+grad_norm: 6.843594551086426
+Valid: 44.0
+Batch unrolls: 3
+Terminal transitions: 1
+Terminal results: wins=0, losses=1
+Reward priority counts: high=1, medium=8, low=35, none=0
+Reward sum: -5.613750457763672
+Reward mean: -0.12758523225784302
+Reward min: -5.04562520980835
+Reward max: 0.18601500988006592
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471317765.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797471322605.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797472715030.npz']
+
+Actor: ['actor_0']
+Step: 31
+Policy steps: 29 -> 30
+Loss: 13.694557189941406
+Policy: 4.48189640045166
+Action counts: [0, 7, 2, 7, 1, 0, 0, 3, 4, 3, 1, 6, 2]
+v(s): mean=-1.552068829536438, min=-2.5260279178619385, max=-0.4614222049713135
+Value: 18.448190689086914
+Entropy: 1.1434825658798218
+mean_rho: 1.001394271850586
+min_rho: 0.9810643196105957
+max_rho: 1.0520219802856445
+rho_clip_fraction: 0.3333333432674408
+grad_norm: 84.396240234375
+Valid: 36.0
+Batch unrolls: 2
+Terminal transitions: 1
+Terminal results: wins=1, losses=0
+Reward priority counts: high=1, medium=7, low=28, none=0
+Reward sum: 4.8211750984191895
+Reward mean: 0.1339215338230133
+Reward min: -0.09328000247478485
+Reward max: 5.210000038146973
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797472750552.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797472956021.npz']
+
+Actor: ['actor_0']
+Step: 32
+Policy steps: 30 -> 31
+Loss: 0.17359770834445953
+Policy: -0.13716410100460052
+Action counts: [0, 2, 4, 3, 4, 0, 5, 14, 0, 2, 1, 5, 0]
+v(s): mean=-1.323204755783081, min=-2.48478102684021, max=-0.5529911518096924
+Value: 0.6392682194709778
+Entropy: 0.8872302174568176
+mean_rho: 1.001394510269165
+min_rho: 0.9800761938095093
+max_rho: 1.0907148122787476
+rho_clip_fraction: 0.4000000059604645
+grad_norm: 5.2835588455200195
+Valid: 40.0
+Batch unrolls: 2
+Terminal transitions: 0
+Terminal results: wins=0, losses=0
+Reward priority counts: high=0, medium=6, low=34, none=0
+Reward sum: -0.8678150177001953
+Reward mean: -0.021695375442504883
+Reward min: -0.1246899962425232
+Reward max: 0.18703000247478485
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797472986325.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797473016887.npz']
+
+Actor: ['actor_0']
+Step: 33
+Policy steps: 31 -> 32
+Loss: 0.2044132798910141
+Policy: 0.0979030579328537
+Action counts: [0, 12, 2, 16, 2, 0, 0, 0, 1, 1, 4, 1, 1]
+v(s): mean=-1.8142398595809937, min=-2.528075933456421, max=-0.8733659386634827
+Value: 0.23400792479515076
+Entropy: 1.0493745803833008
+mean_rho: 1.0004836320877075
+min_rho: 0.9869179725646973
+max_rho: 1.0225011110305786
+rho_clip_fraction: 0.5249999761581421
+grad_norm: 7.243635654449463
+Valid: 40.0
+Batch unrolls: 2
+Terminal transitions: 0
+Terminal results: wins=0, losses=0
+Reward priority counts: high=0, medium=7, low=33, none=0
+Reward sum: -0.7507050037384033
+Reward mean: -0.018767625093460083
+Reward min: -0.09375
+Reward max: 0.19008000195026398
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797473039688.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797473064935.npz']
+
+Actor: ['actor_0']
+Step: 34
+Policy steps: 32 -> 33
+Loss: -0.0753290131688118
+Policy: -0.21953439712524414
+Action counts: [0, 8, 2, 10, 2, 0, 4, 4, 0, 2, 4, 2, 2]
+v(s): mean=-1.634077787399292, min=-2.3867099285125732, max=-0.6131754517555237
+Value: 0.31064337491989136
+Entropy: 1.1116306781768799
+mean_rho: 1.0012799501419067
+min_rho: 0.9801715612411499
+max_rho: 1.046607494354248
+rho_clip_fraction: 0.5
+grad_norm: 3.3932321071624756
+Valid: 40.0
+Batch unrolls: 2
+Terminal transitions: 0
+Terminal results: wins=0, losses=0
+Reward priority counts: high=0, medium=6, low=34, none=0
+Reward sum: -0.9199198484420776
+Reward mean: -0.02299799583852291
+Reward min: -0.09367000311613083
+Reward max: 0.2891400158405304
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797473095938.npz', 'data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797473122491.npz']
+loading: data\rollouts\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\rollout_v4_train_rl_v2_actor_0_1797473135768.npz
+
+(同場剩下9 steps)
+Actor: ['actor_0']
+Step: 35
+Policy steps: 33
+Loss: 24.09354591369629
+Policy: 5.44730806350708
+Action counts: [0, 3, 1, 1, 0, 0, 2, 0, 0, 0, 0, 1, 1]
+v(s): mean=-1.5796006917953491, min=-2.041975975036621, max=-0.7400482296943665
+Value: 37.31395721435547
+Entropy: 1.0740289688110352
+mean_rho: 1.0016435384750366
+min_rho: 0.9860891103744507
+max_rho: 1.0343083143234253
+rho_clip_fraction: 0.4444444477558136
+grad_norm: 137.29852294921875
+Valid: 9.0
+Batch unrolls: 1
+Terminal transitions: 1
+Terminal results: wins=1, losses=0
+Reward priority counts: high=1, medium=2, low=6, none=0
+Reward sum: 4.71258020401001
+Reward mean: 0.5236200094223022
+Reward min: -0.1259399950504303
+Reward max: 5.095160007476807
+Reward nonzero ratio: 1.0
+Finished batch: ['data\\rollouts\\rollouts_explicit_attack_v2_rl_v2_reward_v3_bot_curriculum\\rollout_v4_train_rl_v2_actor_0_1797473135768.npz']
